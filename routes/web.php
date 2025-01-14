@@ -1,9 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\users\usersController;
+
+
+Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('project_dashboard');
 });
 
 Route::view('index', 'index')->name('index');
