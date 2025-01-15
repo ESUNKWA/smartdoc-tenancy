@@ -13,7 +13,7 @@
                     <div class="form-container ">
                         <div class="signup-content mt-4">
                 <span>
-                  <img src="{{asset('../assets/images/logo/1.png')}}" alt="" class="img-fluid ">
+                    <h1>Smart-DOC</h1>
                 </span>
                         </div>
 
@@ -25,7 +25,27 @@
                 </div>
                 <div class="col-lg-6 form-contentbox">
                     <div class="form-container">
-                        <form class="app-form">
+
+                        @if (session('success'))
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
+                                <p> {{ session('success') }}</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
+                            </div>
+                        @endif
+
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form class="app-form" action="{{ route('login.store') }}" method="POST">
+                            @csrf
                             <div class="row">
                                 <div class="col-12">
                                     <div class="mb-5 text-center text-lg-start">
@@ -35,15 +55,15 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <label for="username" class="form-label">Username</label>
-                                        <input type="text" class="form-control" placeholder="Enter Your Username" id="username">
+                                        <label for="email" class="form-label">Username</label>
+                                        <input type="text" class="form-control" name="email" placeholder="Enter Your Username" id="username">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
                                         <label for="password" class="form-label">Password</label>
                                         <a href="{{route('password_reset')}}" class="link-primary float-end">Forgot Password ?</a>
-                                        <input type="password" class="form-control" placeholder="Enter Your Password" id="password">
+                                        <input type="password" name="password" class="form-control" placeholder="Enter Your Password" id="password">
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -56,7 +76,7 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <a href="{{route('index')}}" role="button" class="btn btn-primary w-100">Sign In</a>
+                                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -68,16 +88,7 @@
                                 <div class="app-divider-v justify-content-center">
                                     <p>Or sign in with</p>
                                 </div>
-                                <div class="col-12">
-                                    <div class="text-center">
-                                        <button type="button" class="btn btn-facebook icon-btn b-r-22 m-1"><i
-                                                class="ti ti-brand-facebook text-white"></i></button>
-                                        <button type="button" class="btn btn-gmail icon-btn b-r-22 m-1"><i
-                                                class="ti ti-brand-google text-white"></i></button>
-                                        <button type="button" class="btn btn-github icon-btn b-r-22 m-1"><i
-                                                class="ti ti-brand-github text-white"></i></button>
-                                    </div>
-                                </div>
+
                             </div>
                         </form>
                     </div>

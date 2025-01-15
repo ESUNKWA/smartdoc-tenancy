@@ -13,7 +13,7 @@ class LoginController extends Controller
 
     public function index(){
         try {
-            return view('pages.login.login');
+            return view('sign_in');
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
         }
@@ -55,7 +55,7 @@ class LoginController extends Controller
                     ->withInput($request->except('password'));
                 }
                 // Redirection si l'authentification réussit
-                return redirect('/dashboard');
+                return redirect('/project_dashboard');
             }
 
             // Retour en cas d'échec

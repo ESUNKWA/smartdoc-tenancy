@@ -2,13 +2,92 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\users\usersController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\configuration\DossierController;
+use App\Http\Controllers\configuration\SousDossierController;
+use App\Http\Controllers\configuration\DroitAccesController;
+use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+use App\Http\Controllers\configuration\ConteneurController;
+use App\Http\Controllers\document\DocumentController;
+use App\Http\Controllers\document\PartageDocController;
+use App\Http\Controllers\document\ValidationDocController;
 
 
-Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
+Route::middleware(['auth'])->group(function () {
+    Route::get('nestable', function(){
+        $filePath = 'uploads/2/woiiQYwL8Pa55Xk2g6FnliJkl86oPN7qsZWr4YAf.pdf';
+        $url = Storage::url($filePath);
 
-Route::get('/', function () {
-    return view('project_dashboard');
+        return view('pages.nestable');
+    });
+    //Dashboard
+    Route::match(['get', 'post'], '/dashboard', function(){
+        return view('dashboard');
+    });
+    //user
+    Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
+    Route::get('/users/create', [usersController::class, 'create'])->name('create.users');
+    Route::post('/users/store', [usersController::class, 'store'])->name('store.users');
+    Route::get('/users/edit/{id}', [usersController::class, 'edit'])->name('edit.users');
+
+    //Login
+    Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+
+    //Dossiers
+    Route::get('/config/dossier', [DossierController::class, 'index'])->name('dossier.list');
+    Route::get('/config/dossier/create', [DossierController::class, 'create'])->name('dossier.create');
+    Route::post('/config/dossier/store', [DossierController::class, 'store'])->name('dossier.store');
+    Route::get('/config/dossier/edit/{id}', [DossierController::class, 'edit'])->name('dossier.edit');
+    Route::put('/config/dossier/update/{id}', [DossierController::class, 'update'])->name('dossier.update');
+
+    //Sous dossiers
+    Route::get('/config/sousdossier', [SousDossierController::class, 'index'])->name('sousdossier.list');
+    Route::get('/config/sousdossier/create', [SousDossierController::class, 'create'])->name('sousdossier.create');
+    Route::post('/config/sousdossier/store', [SousDossierController::class, 'store'])->name('sousdossier.store');
+    Route::get('/config/sousdossier/edit/{id}', [SousDossierController::class, 'edit'])->name('sousdossier.edit');
+    Route::put('/config/sousdossier/update/{id}', [SousDossierController::class, 'update'])->name('sousdossier.update');
+
+    //Droit d'accès
+    Route::get('/config/droit/acces', [DroitAccesController::class, 'index'])->name('droit.acces.list');
+    Route::get('/config/droit/acces/create', [DroitAccesController::class, 'create'])->name('droit.acces.create');
+    Route::post('/config/droit/acces/store', [DroitAccesController::class, 'store'])->name('droit.acces.store');
+    Route::get('/config/droit/acces/edit/{id}', [DroitAccesController::class, 'edit'])->name('droit.acces.edit');
+    Route::put('/config/droit/acces/update/{id}', [DroitAccesController::class, 'update'])->name('droit.acces.update');
+
+    //Emplacement physique des documents
+    Route::get('/config/emplacement/physique', [EmplacementPhysiqueController::class, 'index'])->name('emplacement.physique');
+    Route::get('/config/emplacement/physique/create', [EmplacementPhysiqueController::class, 'create'])->name('emplacement.physique.create');
+    Route::post('/config/emplacement/physique/store', [EmplacementPhysiqueController::class, 'store'])->name('emplacement.physique.store');
+    Route::get('/config/emplacement/physique/edit/{id}', [EmplacementPhysiqueController::class, 'edit'])->name('emplacement.physique.edit');
+    Route::put('/config/emplacement/physique/update/{id}', [EmplacementPhysiqueController::class, 'update'])->name('emplacement.physique.update');
+
+    //Conteurs
+    Route::get('/config/conteneur', [ConteneurController::class, 'index'])->name('conteneur');
+    Route::get('/config/conteneur/create', [ConteneurController::class, 'create'])->name('conteneur.create');
+    Route::post('/config/conteneur/store', [ConteneurController::class, 'store'])->name('conteneur.store');
+    Route::get('/config/conteneur/edit/{id}', [ConteneurController::class, 'edit'])->name('conteneur.edit');
+    Route::put('/config/conteneur/update/{id}', [ConteneurController::class, 'update'])->name('conteneur.update');
+
+    Route::get('/document/user', [DocumentController::class, 'index'])->name('document.list');
+    Route::get('/document/create', [DocumentController::class, 'create'])->name('document.create');
+    Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
+    Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
+    Route::get('/document/view/{dossier}/{sousdossier}/{id_document}', [DocumentController::class, 'list_docs_by_dossier2'])->name('list_docs_by_dossier2');
+
+    //Partage
+    Route::post('/document/partage', [PartageDocController::class, 'store'])->name('partage.document');
+    Route::get('/document/partage', [PartageDocController::class, 'index'])->name('show.partage.document');
+    Route::get('/document/partager/check', [PartageDocController::class, 'documentPartages'])->name('check.document.partage');
+    Route::get('/document/traitement/{id_document}', [PartageDocController::class, 'show'])->name('traitement.document');
+
+    //Validation doc partagés
+    Route::post('/document/validate', [ValidationDocController::class, 'validation'])->name('validation.document.partager');
+
+
 });
+Route::get('/login', [LoginController::class, 'index'])->name('login');
+Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+
 
 Route::view('index', 'index')->name('index');
 Route::view('project_dashboard', 'project_dashboard')->name('project_dashboard');
