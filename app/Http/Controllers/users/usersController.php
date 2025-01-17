@@ -18,7 +18,6 @@ class usersController extends Controller
     {
         try {
             $users = User::all();
-
             return view('pages.users.users', ['users' => $users]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());

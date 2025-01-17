@@ -50,8 +50,6 @@
 </div>
 </body>
 
-<!--customizer-->
-<div id="customizer"></div>
 
 <!-- scripts start-->
 @include('layout.script')
