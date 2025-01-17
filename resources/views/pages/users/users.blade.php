@@ -38,7 +38,7 @@
                 <div class="card ">
                     <div class="card-header">
                         <h5>Liste des utilisateurs</h5>
-
+                        <a href="" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
                     </div>
                     <div class="card-body p-0">
                         <div class="app-datatable-default overflow-auto">
