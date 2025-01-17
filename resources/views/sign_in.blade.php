@@ -10,16 +10,18 @@
         <div class="container">
             <div class="row sign-in-content-bg">
                 <div class="col-lg-6 image-contentbox d-none d-lg-block">
-                    <div class="form-container ">
-                        <div class="signup-content mt-4">
-                <span>
-                    <h1>Smart-DOC</h1>
-                </span>
+                    <div class="form-container text-center">
+                        <div class="signup-content mt-4 text-center">
+                            <span>
+                                <h1>Smart-DOC</h1>
+                            </span>
                         </div>
 
                         <div class="signup-bg-img">
-                            <img src="{{asset('../assets/images/login/04.png')}}" alt="" class="img-fluid">
+                            <img src="{{asset('assets/images/smart_doc/logo_editik.png')}}" height="300" width="300" alt="" class="img-responsive">
                         </div>
+
+                        <small><b>Consulter et éditer vos états</b></small>
                     </div>
 
                 </div>
@@ -49,46 +51,29 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="mb-5 text-center text-lg-start">
-                                        <h2 class="text-primary f-w-600">Welcome To RA-ADMIN! </h2>
-                                        <p>Sign in with your data that you enterd during your registration</p>
+                                        <h2 class="text-primary f-w-600">Bienvenue Smart-doc</h2>
+                                        <p>Connectez-vous avec vos données que vous avez saisies lors de votre inscription</p>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <label for="email" class="form-label">Username</label>
+                                        <label for="email" class="form-label">Adresse email</label>
                                         <input type="text" class="form-control" name="email" placeholder="Enter Your Username" id="username">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <label for="password" class="form-label">Password</label>
+                                        <label for="password" class="form-label">Mot de passe</label>
                                         <a href="{{route('password_reset')}}" class="link-primary float-end">Forgot Password ?</a>
                                         <input type="password" name="password" class="form-control" placeholder="Enter Your Password" id="password">
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="form-check mb-3">
-                                        <input class="form-check-input" type="checkbox" value="" id="checkDefault">
-                                        <label class="form-check-label text-secondary" for="checkDefault">
-                                            Remember me
-                                        </label>
-                                    </div>
-                                </div>
+
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                                        <button type="submit" class="btn btn-primary w-100">Se connecter</button>
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="text-center text-lg-start">
-                                        Don't Have Your Account yet? <a href="{{route('sign_up')}}"
-                                                                        class="link-primary text-decoration-underline"> Sign up</a>
-                                    </div>
-                                </div>
-                                <div class="app-divider-v justify-content-center">
-                                    <p>Or sign in with</p>
-                                </div>
-
                             </div>
                         </form>
                     </div>
