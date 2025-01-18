@@ -11,7 +11,8 @@
             <div class="col-6 col-sm-8 d-flex align-items-center justify-content-end header-right p-0">
 
                 <ul class="d-flex align-items-center">
-                    <li class="header-profile">
+
+                    <li class="header-profile header-dark">
                         <a href="#" class="d-block head-icon" role="button" data-bs-toggle="offcanvas"
                            data-bs-target="#profilecanvasRight" aria-controls="profilecanvasRight">
                             <img src="{{asset('../assets/images/avtar/woman.jpg')}}" alt="avtar" class="b-r-10 h-35 w-35">
@@ -43,7 +44,7 @@
                                     <li class="app-divider-v dotted py-1"></li>
 
                                     <li>
-                                        <a class="mb-0 text-danger" href="{{route('sign_in')}}">
+                                        <a class="mb-0 text-danger" href="{{route('logout')}}">
                                             <i class="ph-duotone  ph-sign-out pe-1 f-s-20"></i> Log Out
                                         </a>
                                     </li>

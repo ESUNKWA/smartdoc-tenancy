@@ -14,12 +14,7 @@ use App\Http\Controllers\document\ValidationDocController;
 
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('nestable', function(){
-        $filePath = 'uploads/2/woiiQYwL8Pa55Xk2g6FnliJkl86oPN7qsZWr4YAf.pdf';
-        $url = Storage::url($filePath);
 
-        return view('pages.nestable');
-    });
     //Dashboard
     Route::match(['get', 'post'], '/dashboard', function(){
         return view('dashboard');

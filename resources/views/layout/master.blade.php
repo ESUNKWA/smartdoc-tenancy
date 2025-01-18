@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <!-- All meta and title start-->
@@ -51,7 +51,6 @@
 </body>
 
 
-<!-- scripts start-->
 @include('layout.script')
 <!-- scripts end-->
 

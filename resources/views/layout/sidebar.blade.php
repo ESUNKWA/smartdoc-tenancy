@@ -2,7 +2,8 @@
 <nav>
     <div class="app-logo">
         <a class="logo d-inline-block" href="{{ route('index') }}">
-            <img src="{{asset('../assets/images/logo/1.png')}}" alt="#">
+            <img src="{{asset('assets/images/smart_doc/logo_editik.png')}}"
+            class="img-responsive" style="width: 70px;" alt="#">
         </a>
 
         <span class="bg-light-primary toggle-semi-nav">
