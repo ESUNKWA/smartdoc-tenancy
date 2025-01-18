@@ -20,6 +20,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'status',
+        'firstname'
     ];
 
     /**
@@ -43,5 +45,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Déclare une relation "one-to-many" avec les enfants
+    public function partage()
+    {
+        return $this->hasMany(Partage::class, 'r_envoyer_par', 'id');
+    }
+
+    // Déclare une relation "one-to-many" avec les enfants
+    public function destinaire()
+    {
+        return $this->hasMany(Partage::class, 'r_destinataire', 'id');
     }
 }

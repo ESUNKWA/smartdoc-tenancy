@@ -2,8 +2,7 @@
 <nav>
     <div class="app-logo">
         <a class="logo d-inline-block" href="{{ route('index') }}">
-            <img src="{{asset('assets/images/smart_doc/logo_editik.png')}}"
-            class="img-responsive" style="width: 70px;" alt="#">
+            <i class="ph-duotone  ph-folder-open"></i>Smart-Doc
         </a>
 
         <span class="bg-light-primary toggle-semi-nav">
@@ -38,11 +37,11 @@
                     Configuration
                 </a>
                 <ul class="collapse" id="configuration">
-                    <li><a href="">Dossiers</a></li>
-                    <li><a href="">Sous-dossiers</a></li>
-                    <li><a href="">Sous-dossiers</a></li>
-                    <li><a href="">Boîte/Conteneurs</a></li>
-                    <li><a href="">Accès documents</a></li>
+                    <li><a href="{{ route('dossier.list') }}">Dossiers</a></li>
+                    <li><a href="{{ route('sousdossier.list') }}">Sous-dossiers</a></li>
+                    <li><a href="{{ route('emplacement.physique') }}">Emplacement physique</a></li>
+                    <li><a href="{{ route('conteneur') }}">Boîte/Conteneurs</a></li>
+                    <li><a href="{{ route('droit.acces.list') }}">Accès documents</a></li>
                 </ul>
 
             </li>

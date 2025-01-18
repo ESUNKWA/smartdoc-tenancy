@@ -1,5 +1,5 @@
 @extends('layout.master')
-@section('title', 'Data Table')
+@section('title', 'Liste des utilisateurs')
 @section('css')
     <!--font-awesome-css-->
     <link rel="stylesheet" href="{{asset('assets/vendor/fontawesome/css/all.css')}}">
@@ -12,25 +12,6 @@
 
   <!-- Page Content -->
   <div class="container-fluid">
-        <!-- Breadcrumb start -->
-        <div class="row m-1">
-            <div class="col-12 ">
-                <ul class="app-line-breadcrumbs mb-3">
-                    <li class="">
-                        <a href="#" class="f-s-14 f-w-500">
-                    <span>
-                        <i class="ph-duotone  ph-table f-s-16"></i> Table
-                    </span>
-                        </a>
-                    </li>
-                    <li class="active">
-                        <a href="#" class="f-s-14 f-w-500">Data Table</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Breadcrumb end -->
 
         <div class="row">
             <!-- Default Datatable start -->
@@ -67,7 +48,7 @@
                                             </td>
                                             <td class="text-center">
                                                 <div class="btn-group">
-                                                    <a type="button" class="btn btn-light-success icon-btn b-r-4" href="{{-- {{ route('edit.users', ['id' => $user]) }} --}}" data-bs-toggle="tooltip" title="Edit">
+                                                    <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{-- {{ route('edit.users', ['id' => $user]) }} --}}" data-bs-toggle="tooltip" title="Edit">
                                                     <i class="fa fa-pencil-alt"></i>
                                                     </a>
                                                     <a type="button" class="btn btn-light-danger icon-btn b-r-4 delete-btn" data-bs-toggle="tooltip" title="Delete">
@@ -93,9 +74,9 @@
 
 @section('script')
 
-<!-- data table js -->
-<script src="{{asset('assets/vendor/datatable/jquery.dataTables.min.js')}}"></script>
+    <!-- data table js -->
+    <script src="{{asset('assets/vendor/datatable/jquery.dataTables.min.js')}}"></script>
 
-<!-- js-->
-<script src="{{asset('assets/js/data_table.js')}}"></script>
+    <!-- js-->
+    <script src="{{asset('assets/js/data_table.js')}}"></script>
 @endsection

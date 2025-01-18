@@ -1,29 +1,10 @@
 @extends('layout.master')
-@section('title', 'Form Validation')
+@section('title', 'Saisie un nouveau utilisateur')
 @section('css')
 
 @endsection
 @section('main-content')
     <div class="container-fluid">
-
-        <!-- Breadcrumb start -->
-        <div class="row m-1">
-            <div class="col-12 ">
-                <ul class="app-line-breadcrumbs mb-3">
-                    <li class="">
-                        <a href="#" class="f-s-14 f-w-500">
-                      <span>
-                        <i class="ph-duotone  ph-cardholder f-s-16"></i>  Forms elements
-                      </span>
-                        </a>
-                    </li>
-                    <li class="active">
-                        <a href="#" class="f-s-14 f-w-500">Form Validation</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <!-- Breadcrumb end -->
 
         <!-- Form Validation start -->
         <div class="row">

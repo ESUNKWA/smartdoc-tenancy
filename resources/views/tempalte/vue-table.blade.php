@@ -12,26 +12,6 @@
 
   <!-- Page Content -->
   <div class="container-fluid">
-        <!-- Breadcrumb start -->
-        <div class="row m-1">
-            <div class="col-12 ">
-                <ul class="app-line-breadcrumbs mb-3">
-                    <li class="">
-                        <a href="#" class="f-s-14 f-w-500">
-                    <span>
-                        <i class="ph-duotone  ph-table f-s-16"></i> Table
-                    </span>
-                        </a>
-                    </li>
-                    <li class="active">
-                        <a href="#" class="f-s-14 f-w-500">Data Table</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Breadcrumb end -->
-
         <div class="row">
             <!-- Default Datatable start -->
             <div class="col-12">
