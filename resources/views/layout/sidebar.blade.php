@@ -24,9 +24,9 @@
                     Gestion document
                 </a>
                 <ul class="collapse" id="dashboard">
-                    <li><a href="">Ajout document</a></li>
-                    <li><a href="">Voir les documents</a></li>
-                    <li><a href="">Partage</a></li>
+                    <li><a href="{{ route('document.create') }}">Ajout document</a></li>
+                    <li><a href="{{ route('document.list') }}">Voir les documents</a></li>
+                    <li><a href="{{ route('show.partage.document') }}">Partage et collaboration</a></li>
                 </ul>
 
             </li>

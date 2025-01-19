@@ -19,4 +19,10 @@
 <!-- App js-->
 <script src="{{asset('assets/js/script.js')}}"></script>
 
+<script>
+    $(function() {
+        $('.dd').nestable({ /* config options */ });
+    })
+</script>
+
 @yield('script')

@@ -53,7 +53,7 @@
                             <select class="select-basic-multiple-four w-100 select_primary " id="r_emplacement" name="r_emplacement" style="width: 100%;" data-placeholder="">
                                 <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                   @foreach ($emplacementPhysique as $value)
-                                      <option value="{{ $value->id }}" {{$value->id == $conteneur->r_emplacement ? 'selected' : '' }}>{{ $value->r_nom }}</option>
+                                      <option value="{{ $value->id }}" {{$value->id == optional($conteneur)->r_emplacement ? 'selected' : '' }}>{{ $value->r_nom }}</option>
                                   @endforeach
                             </select>
                         </div>
