@@ -90,28 +90,31 @@
                                 <h5>Dossiers</h5>
                             </div>
                             <div class="card-body">
-                                <div class="js-nestable-treeview dd">
-                                    @foreach ($sous_dossiers as $sous_dossier)
+                                @isset($sous_dossiers)
+                                    <div class="js-nestable-treeview dd">
+                                        @foreach ($sous_dossiers as $sous_dossier)
 
-                                        <ol class="dd-list">
-                                            <li class="dd-item" data-id="1">
-                                            <div class="dd-handle">
-                                                <i class="fa fa-folder text-warning me-1"></i> {{ $sous_dossier->r_nom }}
-                                            </div>
-                                                <ol class="dd-list">
-                                                    @foreach ($documents as $document)
+                                            <ol class="dd-list">
+                                                <li class="dd-item" data-id="1">
+                                                <div class="dd-handle">
+                                                    <i class="fa fa-folder text-warning me-1"></i> {{ $sous_dossier->r_nom }}
+                                                </div>
+                                                    <ol class="dd-list">
+                                                        @foreach ($documents as $document)
 
-                                                        @if ($sous_dossier->id == $document->r_sous_dossier)
-                                                            <li class="dd-item" data-id="{{ $document->id }}">
-                                                                <i class="fa fa-file me-1"></i> <a href="{{ route('list_docs_by_dossier2', ['dossier' => $document->r_dossier,'sousdossier' => $document->r_sous_dossier, 'id_document' => $document->id]) }}" >{{ $document->r_nom_fichier }}</a>
-                                                            </li>
-                                                        @endif
-                                                    @endforeach
-                                                </ol>
-                                            </li>
-                                        </ol>
-                                    @endforeach
-                                </div>
+                                                            @if ($sous_dossier->id == $document->r_sous_dossier)
+                                                                <li class="dd-item" data-id="{{ $document->id }}">
+                                                                    <i class="fa fa-file me-1"></i> <a href="{{ route('list_docs_by_dossier2', ['dossier' => $document->r_dossier,'sousdossier' => $document->r_sous_dossier, 'id_document' => $document->id]) }}" >{{ $document->r_nom_fichier }}</a>
+                                                                </li>
+                                                            @endif
+                                                        @endforeach
+                                                    </ol>
+                                                </li>
+                                            </ol>
+                                        @endforeach
+                                    </div>
+                                @endisset()
+
                             </div>
                         </div>
                     </div>
