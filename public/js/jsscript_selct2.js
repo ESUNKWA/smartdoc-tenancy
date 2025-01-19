@@ -3,9 +3,9 @@ $(function(){
 
 });
 
-$('#modal-normal').on('shown.bs.modal', function () {
+$('#exampleModal').on('shown.bs.modal', function () {
   $('.select2Modal').select2({
-      dropdownParent: $('#modal-normal') // Fixe l'affichage à l'intérieur de la modal
+      dropdownParent: $('#exampleModal') // Fixe l'affichage à l'intérieur de la modal
   });
 });
 

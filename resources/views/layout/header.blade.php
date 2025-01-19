@@ -9,7 +9,10 @@
             </div>
 
             <div class="col-6 col-sm-8 d-flex align-items-center justify-content-end header-right p-0">
-
+                <div class="text-center mt-2">
+                    <h6 class="mb-0">{{ Auth::user()->name }} {{ Auth::user()->firstname }}</h6>
+                    <p class="f-s-12 mb-0 text-secondary">{{ Auth::user()->email }}</p>
+                </div>
                 <ul class="d-flex align-items-center">
 
                     <li class="header-profile header-dark">
@@ -21,6 +24,7 @@
                         <div class="offcanvas offcanvas-end header-profile-canvas" tabindex="-1" id="profilecanvasRight"
                              aria-labelledby="profilecanvasRight">
                             <div class="offcanvas-body app-scroll">
+
                                 <ul class="">
                                     <li>
                                         <div class="d-flex-center">
@@ -29,8 +33,8 @@
                                             </span>
                                         </div>
                                         <div class="text-center mt-2">
-                                            <h6 class="mb-0"> Laura Monaldo</h6>
-                                            <p class="f-s-12 mb-0 text-secondary">lauradesign@gmail.com</p>
+                                            <h6 class="mb-0">{{ Auth::user()->name }} {{ Auth::user()->firstname }}</h6>
+                                            <p class="f-s-12 mb-0 text-secondary">{{ Auth::user()->email }}</p>
                                         </div>
                                     </li>
 

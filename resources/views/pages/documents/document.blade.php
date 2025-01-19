@@ -41,41 +41,45 @@
                             </div>
                         @endif
 
-                        <!-- Default Datatable end -->
-                        <form class="row row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('list_docs_by_dossier') }}" method="GET">
-                            @csrf
-                            <div class="row">
-                                <div class="col-lg-4 mb-4">
-                                    <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
-                                    <select class="select2 form-select" id="dossier" name="dossier" style="width: 100%;" data-placeholder="">
-                                        <option value="0">--Selectionnez le dossier--</option>
-                                        @foreach ($dossiers as $dossier)
-                                            <option value="{{ $dossier }}" {{ $dossier->id == $selectedDossier ? 'selected' : ''}}>{{ $dossier->r_nom }}</option>
-                                        @endforeach
-                                    </select>
+                        <div class="container">
+                            <form class="row row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('list_docs_by_dossier') }}" method="GET">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-lg-4 mb-4">
+                                        <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
+                                        <select class="select2 form-select" id="dossier" name="dossier" style="width: 100%;" data-placeholder="">
+                                            <option value="0">--Selectionnez le dossier--</option>
+                                            @foreach ($dossiers as $dossier)
+                                                <option value="{{ $dossier }}" {{ $dossier->id == $selectedDossier ? 'selected' : ''}}>{{ $dossier->r_nom }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-4 mb-4">
+                                        <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
+                                        <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
+                                            <option value="0">--Selectionnez le sous-dossier--</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-4" >
+                                        <label class="form-label text-white" for="dossier">Dossiers de stockage</label>
+                                        <button type="submit" class="btn btn-primary btn-sm">Recherche</button>
+                                    </div>
                                 </div>
-                                <div class="col-lg-4 mb-4">
-                                    <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
-                                    <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
-                                        <option value="0">--Selectionnez le sous-dossier--</option>
-                                    </select>
-                                </div>
-                                <div class="col-lg-4" >
-                                    <label class="form-label text-white" for="dossier">Dossiers de stockage</label>
-                                    <button type="submit" class="btn btn-primary">Recherche</button>
-                                </div>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
+
 
                     </div>
                 </div>
 
                 @if($documents)
-                    @isset($user_create_file)
+                    <div class="container">
+                        @isset($user_create_file)
                         <h5 class="content-heading text-success">Document enregistrer par {{ $user_create_file->name }} {{ $user_create_file->firstname }} le {{ $current_file['created_at']->format('d-M-Y à H:i:s') }}</h5>
-                    @else
-                    <br>
-                    @endisset
+                        @else
+                        <br>
+                        @endisset
+                    </div>
                 @endif
 
                 <!-- Filemanager start -->
@@ -118,33 +122,191 @@
                                 <div class="card">
                                     <div class="card-header">
                                         @isset($current_file)
-                                        <span><small><b>{{ $current_file['r_libelle'] }}</b></small></span>
-                                        <button type="button" class="btn btn-alt-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-normal">Partager le document</button>
-
-                                        <span class="float-end" > <small> <span class="badge bg-info" >{{ $current_file['r_num_doc'] }}</span></small></span>
-                                    @endisset
+                                            <span><small><b>{{ $current_file['r_libelle'] }}</b></small></span>
+                                            <button type="button" class="btn btn-light-reddit b-r-22 d-inline-flex-center btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                                Partager le document
+                                            </button>
+                                            <span class="float-end" > <small> <span class="badge bg-info" >{{ $current_file['r_num_doc'] }}</span></small></span>
+                                        @endisset
                                     </div>
                                     <div class="card-body" id="rename_keybody">
-                                        <blockquote class="blockquote mb-0">
-                                            <iframe src=" @isset ($current_file)
-                                            {{ asset('storage/'.$current_file['r_chemin']) }}
-                                            @endisset" width="100%" height="600px">
-                                                Ce navigateur ne supporte pas l'affichage des PDF.
-                                            </iframe>
-                                        </blockquote>
+                                        @isset($current_file)
+                                            <div class="accordion app-accordion accordion-flush accordion-secondary"
+                                                id="accordionappflushExample">
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header">
+                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                                data-bs-target="#appflush-collapseOne" aria-expanded="false"
+                                                                aria-controls="appflush-collapseOne">
+                                                                <i class="fa fa-home"></i> &nbsp;Emplacement physique
+                                                        </button>
+                                                    </h2>
+                                                    <div id="appflush-collapseOne" class="accordion-collapse collapse"
+                                                        data-bs-parent="#accordionappflushExample">
+                                                        <div class="accordion-body">
+                                                            <div class="row">
+                                                                <div class="col-lg-6">
+                                                                    <span class="fs-sm fw-medium text-muted" ><i class="fa fa-home"></i> &nbsp;Localisation:</span>
+                                                                    <div class="fw-semibold mb-1">
+                                                                        @isset($conteneur)
+                                                                            {{ $conteneur->emplacement_physqiue->r_localisation }}
+                                                                        @endisset
+                                                                    </div>
+
+                                                                    <div class="clearfix">&nbsp;</div>
+
+                                                                    <span class="fs-sm fw-medium text-muted" ><i class="fa fa-align-justify"></i> &nbsp;Emplacement:</span>
+                                                                    <div class="fw-semibold mb-1">
+                                                                        @isset($conteneur)
+                                                                            {{ $conteneur->emplacement_physqiue->r_nom }}
+                                                                        @endisset
+                                                                    </div>
+
+                                                                    <div class="clearfix">&nbsp;</div>
+
+                                                                    <span class="fs-sm fw-medium text-muted" ><i class="fa fa-folder-open"></i> &nbsp;Conteneur:</span>
+                                                                    <div class="fw-semibold mb-1">
+                                                                        @isset($conteneur)
+                                                                            {{ $conteneur->r_nom }}
+                                                                        @endisset
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-lg-6">
+                                                                    <div class="row">
+                                                                        @isset ($current_file)
+                                                                            <div class="col-lg-6">
+                                                                                <div class="mb-4">
+                                                                                    <label class="form-label">Accéssibilité</label>
+                                                                                    <div class="space-x-2">
+                                                                                        <div class="form-check form-check-inline">
+                                                                                            <input class="form-check-input" disabled type="radio" id="accessibilite1" name="accessibilite" value="prive" @if ($current_file->r_accessibilite == 'prive')
+                                                                                                @checked(true) @endif >
+                                                                                            <label class="form-check-label" for="accessibilite1">Privé</label>
+                                                                                        </div>
+                                                                                        <div class="form-check form-check-inline">
+                                                                                            <input class="form-check-input" disabled type="radio" id="accessibilite2" name="accessibilite" value="public" @if ($current_file->r_accessibilite == 'public')
+                                                                                            @checked(true) @endif>
+                                                                                            <label class="form-check-label" for="accessibilite2">Public</label>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        @endisset
+
+                                                                        @isset ($curent_file_acces)
+                                                                            <div class="col-lg-6">
+                                                                                <label class="form-label">Droits</label>
+
+                                                                                @foreach ($curent_file_acces as $acces)
+                                                                                    <div class="form-check form-check-inline">
+                                                                                        <input class="form-check-input" disabled type="checkbox" value="{{ $acces['id'] }}" name="droit_acces[]"
+                                                                                            @checked($acces['authorize'])>
+                                                                                        <label class="form-check-label text-{{ $acces['r_color'] }}" for="droit-acces{{ $acces['id'] }}">{{ $acces['droit'] }}</label>
+                                                                                    </div>
+                                                                                @endforeach
+                                                                            </div>
+                                                                        @endisset
+                                                                    </div>
+
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <a type="button" class="btn btn-light-primary icon-btn b-r-22" title="Editer le document">
+                                                                                <i class="fa fa-pencil-alt"></i>
+                                                                            </a>
+                                                                            <a type="button" class="btn btn-light-danger icon-btn b-r-22 me-1" title="Suprimer le document">
+                                                                                <i class="fa fa-times"></i>
+                                                                            </a>
+                                                                            <a type="button" class="btn btn-light-success icon-btn b-r-22 me-1" title="Archiver">
+                                                                                <i class="fa fa-folder-open"></i>
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="clearfix">&nbsp;</div>
+
+                                            <blockquote class="blockquote mb-0">
+                                                <iframe src=" @isset ($current_file)
+                                                {{ asset('storage/'.$current_file['r_chemin']) }}
+                                                @endisset" width="100%" height="600px">
+                                                    Ce navigateur ne supporte pas l'affichage des PDF.
+                                                </iframe>
+                                            </blockquote>
+                                        @endisset
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Filemanager end -->
             </div>
-
-
         </div>
   </div>
+
+
+
+  @isset ($users)
+    <div class="modal fade" id="exampleModal" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary-800">
+                    <h1 class="modal-title fs-5 text-white" id="exampleModal2">&nbsp;Partager le document à d'autres utilisateurs</h1>
+                    <button type="button" class="fs-5 border-0 bg-none  text-white" data-bs-dismiss="modal"
+                            aria-label="Close"><i class="fa-solid fa-xmark fs-3"></i></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ route('partage.document') }}" method="POST">
+                        @csrf
+                        <div class="row" hidden>
+                            <div class="col-lg-12 mb-4">
+                                <label class="form-label" for="document_id">document</label>
+                                <input class="form-control" type="text" name="document_id" id="document_id" value="{{ $current_file['id'] }}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 mb-4">
+                                <label class="form-label" for="user">Transmètre à</label>
+                                <select class="select2Modal form-select" id="user" name="user" style="width: 100%;" data-placeholder="">
+                                    <option value="0">--Selectionnez le destinataire--</option>
+                                    @foreach ($users as $user)
+                                        <option value="{{ $user->id }}">{{ $user->name }} {{ $user->firstname }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 mb-4">
+                                <label class="form-label" for="commentaire">Action à faire</label>
+                                <textarea class="form-control" name="commentaire" id="commentaire" cols="30" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <blockquote class="blockquote mb-0">
+                            <iframe src=" @isset ($current_file)
+                            {{ asset('storage/'.$current_file['r_chemin']) }}
+                            @endisset" width="100%" height="600px">
+                                Ce navigateur ne supporte pas l'affichage des PDF.
+                            </iframe>
+                        </blockquote>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-light-danger"
+                                    data-bs-dismiss="modal">Fermer</button>
+                            <button type="submit" class="btn btn-light-primary">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    @endisset
   <!-- END Page Content -->
 @endsection
 
