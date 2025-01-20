@@ -1,6 +1,5 @@
 @extends('layouts.backend')
 
-
 @section('css')
     <!-- Select 2 -->
   <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -17,166 +16,123 @@
 @endsection
 
 @section('content')
-  <!-- Page Content -->
-  <div class="content">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="#">Home</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Library</li>
-      </ol>
-    </nav>
 
+    <div class="content">
+        <div class="block block-rounded">
+            <div class="block-header block-header-default">
+                <h3 class="block-title">
+                Traitement du document [ <b>{{ $document->document->r_libelle }}</b> ]
+                </h3>
+                <x-btnretour url="{{ route('show.partage.document') }}" ></x-btnretour>
 
-    <div class="block block-rounded">
-      <div class="block-header block-header-default">
-        <h3 class="block-title">
-            Enregistrer un nouveau document
-        </h3>
-        <x-btnretour url="{{ route('droit.acces.list') }}" ></x-btnretour>
-      </div>
-      <div class="block-content block-content-full">
-       {{--  <div class="row justify-content-center px-1">
-          <div class="col-sm-8 col-md-8 col-xl-8"> --}}
-
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
-                    <p> {{ session('success') }}</p>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
-                </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-            {{-- @if ($droit == null)
-                <form class="js-validation-signup" action="{{ route('droit.acces.store') }}" method="POST">
-
-            @else
-                <form class="js-validation-signup" action="{{ route('droit.acces.update', ['id' => $droit->id]) }}" method="POST">
-
-                    @method('PUT')
-            @endif --}}
-            <form class="js-validation-signup" action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-
+            </div>
+            <div class="block-content block-content-full">
                 <div class="row">
 
-                    <div class="col-lg-4">
-                        <div class="mb-4">
-                            <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
-                            <select class="select2 form-select" id="dossier" name="dossier" style="width: 100%;" >
-                              <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
-                                @foreach ($dossiers as $dossier)
-                                    <option value="{{ $dossier }}" class="test" data-id="{{ $dossier }}">{{ $dossier->r_nom }}</option>
-                                @endforeach
-                            </select>
-                          </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="mb-4">
-                            <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
-                            <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
+                    <div class="col-lg-5">
 
-                            </select>
-                          </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="mb-4">
-                          <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
-                          <input type="text" class="form-control" id="libelle" name="libelle" placeholder="">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                            <label class="form-label" for="emplacement">Emplacement physique <span class="text-danger">*</span></label>
-                            <select class="select2 form-select" id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
-                              <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
-                                @foreach ($emplacements as $emplacement)
-                                    <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
-                                @endforeach
-                            </select>
-                          </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                            <label class="form-label" for="conteneur">Conteneur <span class="text-danger">*</span></label>
-                            <select class="select2 form-select" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
-                            </select>
-                          </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                          <label class="form-label" for="fichier">Charger le document <span class="text-danger">*</span></label>
-                          <input type="file" class="form-control" id="fichier" name="fichier" placeholder="">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                          <label class="form-label" for="version">Version <span class="text-danger">*</span></label>
-                          <input type="text" class="form-control" id="version" name="version" placeholder="version">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mb-4">
-                    <div class="col-lg-12">
-                        <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
-                        <textarea class="form-control" name="description" id="" cols="30" rows="5"></textarea>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                            <label class="form-label">Accéssibilité</label>
-                            <div class="space-x-2">
-                              <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
-                                <label class="form-check-label" for="accessibilite1">Privé</label>
-                              </div>
-                              <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
-                                <label class="form-check-label" for="accessibilite2">Public</label>
-                              </div>
-                            </div>
-                          </div>
-                    </div>
-                    <div class="col-lg-6">
-                            <label class="form-label">Droit d'accès au document</label>
-                            <div class="space-x-2">
-                                @foreach ($droits as $droit)
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" value="{{ $droit->id }}" id="droit-acces{{ $droit->id }}" name="droit_acces[]" @if ($droit->r_type_droit=='Lecture')
-                                            @checked(true)
-                                        @endif>
-                                        <label class="form-check-label text-{{ $droit->r_color }}" for="droit-acces{{ $droit->id }}">{{ $droit->r_type_droit }}</label>
+                        <div class="block block-rounded">
+                            <div class="block-content block-content-full block-content-sm bg-body-light">
+                                    <span class="fs-sm fw-medium text-muted" >Transmit par:</span>
+                                    <div class="fw-semibold mb-1"><span>{{ $document->emetteur_partage->name }} {{ $document->emetteur_partage->firstname }}</span></div>
+                                    <div class="fs-sm fw-medium">le <b>{{ $document->created_at }}</b></div>
+                                    <div class="fs-sm fw-medium text-muted">Fonction: <b>Product Designer</b></div>
+                                    <div class="col-lg-12">
+                                        <span class="float-left" >Traitement à faire:</span>
+                                        <textarea class="form-control" disabled>{{ $document->r_commentaire }}</textarea>
                                     </div>
-                                @endforeach
 
+                                    <div class="mt-4" id="accordion" role="tablist" aria-multiselectable="true">
+                                        <div class="block block-bordered block-rounded mb-2">
+                                          <div class="block-header" role="tab" id="accordion_h1">
+                                            <a class="fw-semibold" data-bs-toggle="collapse" data-bs-parent="#accordion" href="#accordion_q1" aria-expanded="true" aria-controls="accordion_q1">Emplacement physique</a>
+                                          </div>
+                                          <div id="accordion_q1" class="collapse show" role="tabpanel" aria-labelledby="accordion_h1" data-bs-parent="#accordion">
+                                            <div class="block-content">
+                                                <span class="fs-sm fw-medium text-muted" ><i class="fa fa-home"></i> &nbsp;Localisation:</span>
+                                                <div class="fw-semibold mb-1">{{ $conteneur->emplacement_physqiue->r_localisation }} </div>
+
+                                                <div class="clearfix">&nbsp;</div>
+
+                                                <span class="fs-sm fw-medium text-muted" ><i class="fa fa-align-justify"></i> &nbsp;Emplacement:</span>
+                                                <div class="fw-semibold mb-1">{{ $conteneur->emplacement_physqiue->r_nom }} </div>
+
+                                                <div class="clearfix">&nbsp;</div>
+
+                                                <span class="fs-sm fw-medium text-muted" ><i class="fa fa-folder-open"></i> &nbsp;Conteneur:</span>
+                                                <div class="fw-semibold mb-1">{{ $conteneur->r_nom }} </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                    </div>
                             </div>
+                        </div>
+
+
+
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        @if (session('success'))
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <span class="alert-icon"><span class="visually-hidden">Succès</span></span>
+                                <p> {{ session('success') }}</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
+                            </div>
+                        @endif
+                        <form class="mt-4" action="{{ route('validation.document.partager') }}" method="POST">
+                            @csrf
+                            <div class="col-lg-12" hidden>
+                               <input type="number" name="id" value="{{ $document->id }}">
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="mb-4">
+                                    <label class="form-label" for="statut">Statut <span class="text-danger">*</span></label>
+                                    <select class="select2 form-select" id="statut" name="statut" style="width: 100%;" data-placeholder="">
+                                      <option>--Selectionner le statut--</option>
+                                        <option value="valider" {{ $document->r_status == 'valider' ? 'selected' : ''}}>Valider</option>
+                                        <option value="rejeter" {{ $document->r_status == 'rejeter' ? 'selected' : ''}}>Rejeter</option>
+                                    </select>
+                                  </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <label class="form-label" for="commentaire">Commentaire <span class="text-danger">*</span></label>
+                                <textarea class="form-control" name="commentaire" rows="3">@isset($document->r_commentaire_destinataire)
+                                    {{ trim($document->r_commentaire_destinataire) }}
+                                @endisset</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-2" @if ($document->r_status !== 'en attente')
+                                hidden
+                            @endif >Enregistrer</button>
+
+                        </form>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="block block-rounded">
+                            <div class="block-content block-content-full block-content-sm bg-body-light">
+                                <span><small><b>{{ $document->document->created_at }}</b></small></span>
+                                <span class="float-end" > <small> <span class="badge bg-info" >{{ $document->document->r_num_doc }}</span></small></span>
+                            </div>
+                        </div>
+                        <blockquote class="blockquote mb-0">
+                            <iframe src=" @isset ($document->document)
+                            {{ asset('storage/'.$document->document->r_chemin) }}
+                            @endisset" width="100%" height="600px">
+                                Ce navigateur ne supporte pas l'affichage des PDF.
+                            </iframe>
+                        </blockquote>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary mt-2" >Enregistrer</button>
-
-            </form>
-         {{--  </div> --}}
+            </div>
         </div>
-      </div>
     </div>
 
-  </div>
-  <!-- END Page Content -->
 @endsection
