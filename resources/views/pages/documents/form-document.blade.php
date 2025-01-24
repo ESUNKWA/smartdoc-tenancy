@@ -18,7 +18,8 @@
                 <div class="card-body">
 
                     @if (session('success'))
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{-- <div class="alert alert-success alert-dismissible fade show" role="alert"> --}}
+                        <div class="alert alert-light-border-success d-flex align-items-center justify-content-between" role="alert">
                             <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
                             <p> {{ session('success') }}</p>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
@@ -26,12 +27,13 @@
                     @endif
 
                     @if ($errors->any())
-                        <div class="alert alert-danger">
+                        <div class="alert alert-light-border-danger d-flex align-items-center justify-content-between">
                             <ul>
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
                                 @endforeach
                             </ul>
+                            <i class="ti ti-x" data-bs-dismiss="alert"></i>
                         </div>
                     @endif
 
@@ -41,7 +43,7 @@
 
                         <div class="col-md-4">
                             <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
-                            <select class="select-basic-multiple-four w-100 select_primary" id="dossier" name="dossier" style="width: 100%;" >
+                            <select class="select-basic-multiple-four w-100 select_primary form-control" id="dossier" name="dossier" style="width: 100%;" >
                               <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                 @foreach ($dossiers as $dossier)
                                     <option value="{{ $dossier }}" class="test" data-id="{{ $dossier }}">{{ $dossier->r_nom }}</option>
@@ -140,8 +142,8 @@
     <script src="{{asset('assets/js/formvalidation.js')}}"></script>
     <!-- select2 -->
     <script src="{{asset('assets/vendor/select/select2.min.js')}}"></script>
-
     <!--js-->
     <script src="{{asset('assets/js/select.js')}}"></script>
+
     <script src="{{ asset('js/jsscript.js') }}" ></script>
   @endsection

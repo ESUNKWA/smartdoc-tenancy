@@ -147,7 +147,7 @@
                             <div class="col-md-6 col-xl-4">
                                 <div class="mt-4">
                                     <label class="form-label">Basic</label>
-                                    <select class="select-example form-select select-basic" name="state">
+                                    <select class="select-example form-select" name="state">
                                         <option value="AL">Alabama</option>
                                         <option value="AL">Wyoming</option>
                                         <option value="WY">Coming</option>

@@ -13,40 +13,37 @@
   <!-- Page Content -->
   <div class="container-fluid">
 
-        <div class="container">
-            <form class="row row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('check.document.partage') }}" method="GET">
-                @csrf
-                <div class="col-lg-4">
-                    <label class="form-label">Rechercher les documents que j'ai:</label>
-                    <div class="space-x-2">
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="partager" name="checkdoc" value="partager" >
-                            <label class="form-check-label" for="partager">Partagés</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="recu" name="checkdoc" value="recu">
-                            <label class="form-check-label" for="recu">Réçu</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4" >
-                    <label class="form-label text-white" for="dossier">Dossiers de stockage</label>
-                    <button type="submit" class="btn btn-primary">Recherche</button>
-                </div>
-            </form>
-        </div>
-
-        <div class="clearfix">&nbsp;</div>
-
         <div class="row">
             <!-- Default Datatable start -->
             <div class="col-12">
                 <div class="card ">
                     <div class="card-header">
+                        <form class="row row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('check.document.partage') }}" method="GET">
+                            @csrf
+                            <div class="col-lg-4">
+                                <label class="form-label">Rechercher les documents que j'ai:</label>
+                                <div class="space-x-2">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" id="partager" name="checkdoc" value="partager" >
+                                        <label class="form-check-label" for="partager">Partagés</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" id="recu" name="checkdoc" value="recu">
+                                        <label class="form-check-label" for="recu">Réçu</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4" >
+                                <label class="form-label text-white" for="dossier">Dossiers de stockage</label>
+                                <button type="submit" class="btn btn-primary">Recherche</button>
+                            </div>
+                        </form>
+
+                        <div class="clearfix">&nbsp;</div>
                         <h5> Liste des documents partagés</h5>
                     </div>
                     <div class="card-body p-0">
-                        <div class="app-datatable-default overflow-auto">
+                        <div class="app-datatable-default overflow-auto ">
                             <table id="example" class="display app-data-table default-data-table">
                                 <caption style="caption-side: top;
                                     text-align: left;
