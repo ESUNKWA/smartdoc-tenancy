@@ -1,0 +1,142 @@
+<?php
+
+namespace App\Http\Controllers\document;
+
+use App\Models\RechercheAvancee;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Http\Controllers\configuration\DossierController;
+use App\Http\Controllers\configuration\DroitAccesController;
+use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+use App\Models\Document;
+use Illuminate\Support\Facades\DB;
+use App\Models\DroitAcces;
+use App\Models\User;
+
+class RechercheAvanceeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        try {
+
+            $dossiers = ( new DossierController )->list();
+            $droits   = ( new DroitAccesController )->list();
+            $emplacements = (new EmplacementPhysiqueController)->list();
+            return view('pages.documents.recherche-document', [
+                'dossiers' => $dossiers,
+                'droits' => $droits,
+                'emplacements' => $emplacements,
+
+            ]);
+        } catch (\Throwable $e) {
+            Log::debug($e->getMessage());
+            dd($e->getMessage());
+        }
+    }
+
+
+    public function search_documents(Request $request){
+        try {
+
+            $searchTerm = 'fac';
+
+            $documents = Document::with('emplacement', 'conteneur')
+            ->where(DB::raw('LOWER(r_libelle)'), 'LIKE', '%' . strtolower($searchTerm) . '%') // LIKE insensible à la casse
+            ->whereBetween('created_at', ['2024-01-01', '2025-12-31']) // Filtrage entre deux dates
+            ->get();
+
+            return view('pages.documents.recherche-document', ['documents' => $documents]);
+
+        } catch (\Throwable $e) {
+            throw $e->getMessag();
+        }
+    }
+
+    public function show_document($id_document)
+    {
+        try {
+
+            $searchTerm = 'fac';
+
+            $documents = Document::with('emplacement', 'conteneur')
+            ->where(DB::raw('LOWER(r_libelle)'), 'LIKE', '%' . strtolower($searchTerm) . '%') // LIKE insensible à la casse
+            ->whereBetween('created_at', ['2024-01-01', '2025-12-31']) // Filtrage entre deux dates
+            ->get();
+
+            $tab = [];
+
+            $current_file = Document::with('emplacement', 'conteneur')
+            ->where('id',intval($id_document))
+            ->first();
+
+            //$users = (new usersController)->list(Auth::user()->id);
+
+            //$dossiers   = (new DossierController)->list();
+            //$sous_dossiers = (new SousDossierController)->list($id_dossier, $id_sous_dossier);
+
+            //$documents  = Document::where('r_dossier', $id_dossier)->where('r_utilisateur', Auth::user()->id)->get();
+
+
+            if( isset($current_file) ){
+
+                /*$filteredElement = $documents->firstWhere('id', $id_document); */
+                $user = User::find($current_file->r_utilisateur);
+
+                //$conteneur = Conteneur::with(['document', 'emplacement_physqiue'])->where('id', $filteredElement->r_conteneur)->first();
+
+                //Récupération des droits d'accès du fichier courant
+                $curent_file_acces = explode(',', $current_file->r_droit_acces);
+
+                // Nettoyer les ID dans $curent_file_acces
+                $curent_file_acces = array_map('trim', $curent_file_acces);
+
+                $droits = DroitAcces::select('id', 'r_type_droit as droit', 'r_color')->get();
+                $droits = $droits->toArray();
+
+                // Parcourir le tableau des droits pour ajouter une clé `match`
+                $droits = array_map(function ($droits) use ($curent_file_acces) {
+                    $droits['authorize'] = in_array($droits['id'], $curent_file_acces) ? true : false;
+                    return $droits;
+                }, $droits);
+
+                $tab['curent_file_acces'] = $droits;
+                $tab['user_create_file'] = $user;
+                //$tab['users'] = $users;
+                $tab['current_file'] = $current_file;
+                $tab['documents'] = $documents;
+                //dd($tab);
+                return view('pages.documents.recherche-document', $tab);
+            }
+
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(RechercheAvancee $rechercheAvancee)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, RechercheAvancee $rechercheAvancee)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(RechercheAvancee $rechercheAvancee)
+    {
+        //
+    }
+}

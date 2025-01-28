@@ -11,6 +11,7 @@ use App\Http\Controllers\configuration\ConteneurController;
 use App\Http\Controllers\document\DocumentController;
 use App\Http\Controllers\document\PartageDocController;
 use App\Http\Controllers\document\ValidationDocController;
+use App\Http\Controllers\document\RechercheAvanceeController;
 
 
 Route::middleware(['auth'])->group(function () {
@@ -68,6 +69,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
     Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
     Route::get('/document/view/{dossier}/{sousdossier}/{id_document}', [DocumentController::class, 'list_docs_by_dossier2'])->name('list_docs_by_dossier2');
+
+    Route::get('/recherche/avancee', [RechercheAvanceeController::class, 'index'])->name('recherche.avancee');
+    Route::post('/recherche/avancee', [RechercheAvanceeController::class, 'search_documents'])->name('recherche.avancee');
+    Route::get('/view/document/{id_document}', [RechercheAvanceeController::class, 'show_document'])->name('document.view');
 
     //Partage
     Route::post('/document/partage', [PartageDocController::class, 'store'])->name('partage.document');

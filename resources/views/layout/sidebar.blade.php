@@ -27,7 +27,7 @@
                     <li><a href="{{ route('document.create') }}">Ajout document</a></li>
                     <li><a href="{{ route('document.list') }}">Voir les documents</a></li>
                     <li><a href="{{ route('show.partage.document') }}">Partage et collaboration</a></li>
-                    <li><a href="{{ route('show.partage.document') }}">Recherche avancée</a></li>
+                    <li><a href="{{ route('recherche.avancee') }}">Recherche avancée</a></li>
                 </ul>
 
             </li>
