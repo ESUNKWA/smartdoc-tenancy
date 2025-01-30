@@ -29,6 +29,7 @@ class RechercheAvanceeController extends Controller
                 'dossiers' => $dossiers,
                 'droits' => $droits,
                 'emplacements' => $emplacements,
+                'libelle' => null
 
             ]);
         } catch (\Throwable $e) {
@@ -41,25 +42,26 @@ class RechercheAvanceeController extends Controller
     public function search_documents(Request $request){
         try {
 
-            $searchTerm = 'fac';
+            $searchTerm = $request->libelle;
 
             $documents = Document::with('emplacement', 'conteneur')
             ->where(DB::raw('LOWER(r_libelle)'), 'LIKE', '%' . strtolower($searchTerm) . '%') // LIKE insensible à la casse
             ->whereBetween('created_at', ['2024-01-01', '2025-12-31']) // Filtrage entre deux dates
             ->get();
 
-            return view('pages.documents.recherche-document', ['documents' => $documents]);
+            return view('pages.documents.recherche-document', [
+                'documents' => $documents,
+                'libelle' => $searchTerm
+            ]);
 
         } catch (\Throwable $e) {
             throw $e->getMessag();
         }
     }
 
-    public function show_document($id_document)
+    public function show_document($id_document, $searchTerm)
     {
         try {
-
-            $searchTerm = 'fac';
 
             $documents = Document::with('emplacement', 'conteneur')
             ->where(DB::raw('LOWER(r_libelle)'), 'LIKE', '%' . strtolower($searchTerm) . '%') // LIKE insensible à la casse
@@ -107,7 +109,9 @@ class RechercheAvanceeController extends Controller
                 //$tab['users'] = $users;
                 $tab['current_file'] = $current_file;
                 $tab['documents'] = $documents;
-                //dd($tab);
+                //$tab['libelle'] = null;
+                $tab['libelle'] = $searchTerm;
+
                 return view('pages.documents.recherche-document', $tab);
             }
 

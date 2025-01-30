@@ -5,8 +5,8 @@
     <link rel="stylesheet" href="{{asset('assets/vendor/fontawesome/css/all.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('assets/vendor/select/select2.min.css')}}">
 
-      <link rel="stylesheet" href="{{ asset('assets/js/nestable2/jquery.nestable.min.css') }}">
-
+{{--       <link rel="stylesheet" href="{{ asset('assets/js/nestable2/jquery.nestable.min.css') }}">
+ --}}
 @endsection
 
 @section('main-content')
@@ -40,7 +40,8 @@
                                 <div class="row">
                                     <div class="col-lg-5 mb-4">
                                         <label class="form-label" for="libelle">Recherche avancée<span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" id="libelle" name="libelle" autocomplete="off" placeholder="titre, nom de fichier">
+                                        <input type="text" class="form-control" id="libelle" name="libelle" autocomplete="off"
+                                        placeholder="titre, nom de fichier" value="{{ $libelle }}">
                                     </div>
                                     <div class="col-lg-2 mb-4">
                                         <label class="form-label" for="date_debut">Période du <span class="text-danger">*</span></label>
@@ -83,9 +84,11 @@
                                 <div class="card-body">
                                     <div class="js-nestable-treeview dd">
                                         <ol class="dd-list">
+
                                             @foreach ($documents as $document)
                                                     <li class="dd-item" data-id="{{ $document->id }}">
-                                                        <i class="fa fa-file me-1"></i> <a href="{{ route('document.view', ['id_document' => $document->id]) }}" >{{ $document->r_nom_fichier }}</a>
+                                                        <i class="fa fa-file me-1"></i>
+                                                        <a href="{{ route('document.view', ['id_document' => $document->id, 'search' => $libelle]) }}" >{{ $document->r_nom_fichier }}</a>
                                                     </li>
                                             @endforeach
                                         </ol>
@@ -301,5 +304,5 @@
     <!--js-->
    <script src="{{asset('assets/js/select.js')}}"></script>
    <!-- Page JS Plugins -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/nestable2/1.6.0/jquery.nestable.min.js" ></script>
-@endsection
+{{--     <script src="https://cdnjs.cloudflare.com/ajax/libs/nestable2/1.6.0/jquery.nestable.min.js" ></script>
+ --}}@endsection

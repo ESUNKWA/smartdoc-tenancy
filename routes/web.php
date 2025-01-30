@@ -72,7 +72,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/recherche/avancee', [RechercheAvanceeController::class, 'index'])->name('recherche.avancee');
     Route::post('/recherche/avancee', [RechercheAvanceeController::class, 'search_documents'])->name('recherche.avancee');
-    Route::get('/view/document/{id_document}', [RechercheAvanceeController::class, 'show_document'])->name('document.view');
+    Route::get('/view/document/{id_document}/{search}', [RechercheAvanceeController::class, 'show_document'])->name('document.view');
 
     //Partage
     Route::post('/document/partage', [PartageDocController::class, 'store'])->name('partage.document');
