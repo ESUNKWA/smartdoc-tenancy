@@ -1,32 +1,41 @@
-name: 🚀 SSH Deployment
+name: Deploy Smart-doc App
 
 on:
   push:
     branches:
-      - main  # Déclenchement du workflow sur push dans la branche principale
+      - main  # Déclenchement lors de l'envoi sur la branche `main`
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest  # Utiliser l'environnement Ubuntu pour exécuter le job
 
     steps:
-      - name: 🛒 Cloner le dépôt
+      - name: 🚀 Cloner le dépôt
         uses: actions/checkout@v4
 
-      - name: 🔑 Configurer SSH
+      - name: 🔑 Configurer l'accès SSH
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
 
-      - name: 🔍 Tester la connexion SSH
+      - name: 🔑 Tester la connexion SSH
         run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} "echo 'Connexion réussie !'"
 
-      - name: 📂 Exécuter une commande sur le serveur
+      - name: 📂 Déployer l'application Laravel
         run: |
           ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
-          echo "Bienvenue sur le serveur !"
-          uname -a   # Affiche les infos du serveur
-          df -h      # Vérifie l'espace disque
+            cd /var/www/html/smartdoc
+            git pull origin main
+            composer install --no-dev --optimize-autoloader
+            php artisan migrate --force
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            chmod -R 775 storage bootstrap/cache
+            sudo systemctl restart apache2
           EOF
+
+      - name: ✅ Fin du déploiement
+        run: echo "Déploiement terminé avec succès !"
