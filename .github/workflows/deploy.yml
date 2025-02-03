@@ -16,8 +16,8 @@ jobs:
 
       - name: 🚀 Cloner le dépôt dans le repertoire smart doc
         run: |
-          mkdir -p /var/www/html/smartdoc
-          cd /var/www/html/smartdoc
+         sudo mkdir -p /var/www/html/smartdoc
+          sudo chown -R $USER:$USER /var/www/html/smartdoc
           git clone https://github.com/ESUNKWA/smartdoc.git
 
       - name: 🔑 Configurer l'accès SSH
