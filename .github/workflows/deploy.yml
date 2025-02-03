@@ -30,7 +30,7 @@ jobs:
       - name: 📂 Déployer le code sur le serveur
         run: |
           ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
-          cd /var/www/monprojet
+          cd /var/www/html/smartdoc
           git pull origin main
           composer install --no-dev --optimize-autoloader
           php artisan migrate --force
