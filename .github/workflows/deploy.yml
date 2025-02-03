@@ -13,11 +13,6 @@ jobs:
       - name: 🚀 Cloner le dépôt
         uses: actions/checkout@v4
 
-      - name: Vérifier le dépôt Git
-        run: |
-          cd /var/www/html/smartdoc || exit 1
-          git status || exit 1
-
 
       - name: 🚀 Cloner le dépôt dans le repertoire smart doc
         run: |
