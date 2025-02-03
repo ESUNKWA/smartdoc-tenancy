@@ -24,10 +24,13 @@ jobs:
       - name: 🛠️ Corriger les permissions de la clé SSH
         run: chmod 600 ~/.ssh/id_rsa
 
+      - name: 🔑 Se connecter au serveur
+        run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no rot@${{ secrets.SERVER_IP }} "echo 'Connexion réussie !'"
+
       - name: 📂 Déployer le code sur le serveur
         run: |
           ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
-          cd /var/www/html/smartdoc
+          cd /var/www/monprojet
           git pull origin main
           composer install --no-dev --optimize-autoloader
           php artisan migrate --force
