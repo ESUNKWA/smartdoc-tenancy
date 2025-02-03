@@ -18,7 +18,7 @@ jobs:
         run: |
          sudo mkdir -p /var/www/html/smartdoc
           sudo chown -R $USER:$USER /var/www/html/smartdoc
-          git clone https://github.com/ESUNKWA/smartdoc.git
+          git clone git@github.com:ESUNKWA/smartdoc.git
 
       - name: 🔑 Configurer l'accès SSH
         run: |
