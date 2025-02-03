@@ -21,11 +21,11 @@ jobs:
           ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
 
       - name: 🔑 Tester la connexion SSH
-        run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@38.242.232.151 "echo 'Connexion réussie !'"
+        run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} "echo 'Connexion réussie !'"
 
       - name: 📂 Déployer le code sur le serveur
         run: |
-          ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@38.242.232.151 << 'EOF'
+          ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
           cd /var/www/html/smartdoc
           git pull origin main
           composer install --no-dev --optimize-autoloader
