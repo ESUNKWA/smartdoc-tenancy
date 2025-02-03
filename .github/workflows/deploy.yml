@@ -24,9 +24,6 @@ jobs:
       - name: 🛠️ Corriger les permissions de la clé SSH
         run: chmod 600 ~/.ssh/id_rsa
 
-      - name: 🔑 Se connecter au serveur
-        run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no rot@${{ secrets.SERVER_IP }} "echo 'Connexion réussie !'"
-
       - name: 🔑 Tester la connexion SSH
         run: ssh -o StrictHostKeyChecking=no ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} "echo 'Connexion SSH réussie !'"
 
