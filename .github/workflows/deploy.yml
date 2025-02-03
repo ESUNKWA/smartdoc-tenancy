@@ -3,7 +3,7 @@ name: Deploy Laravel App
 on:
   push:
     branches:
-      - main  # Déclenchement lorsque du code est poussé sur la branche principale
+      - main  # Déclenchement sur la branche principale
 
 jobs:
   deploy:
@@ -13,22 +13,19 @@ jobs:
       - name: 🚀 Cloner le dépôt
         uses: actions/checkout@v4
 
-      - name: 🔍 Vérifier la clé SSH
-        run: cat ~/.ssh/id_rsa
-
       - name: 🔑 Configurer l'accès SSH
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
 
-      - name: 🔑 Se connecter au serveur
+      - name: 🔑 Tester la connexion SSH
         run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} "echo 'Connexion réussie !'"
 
       - name: 📂 Déployer le code sur le serveur
         run: |
-          ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} << 'EOF'
           cd /var/www/html/smartdoc
           git pull origin main
           composer install --no-dev --optimize-autoloader
