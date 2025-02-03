@@ -13,6 +13,9 @@ jobs:
       - name: 🚀 Cloner le dépôt
         uses: actions/checkout@v4
 
+      - name: 🔍 Vérifier la clé SSH
+        run: cat ~/.ssh/id_rsa
+
       - name: 🔑 Configurer l'accès SSH
         run: |
           mkdir -p ~/.ssh
@@ -20,6 +23,8 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.SERVER_IP }} >> ~/.ssh/known_hosts
 
+      - name: 🔑 Se connecter au serveur
+        run: ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no root@${{ secrets.SERVER_IP }} "echo 'Connexion réussie !'"
 
       - name: 📂 Déployer le code sur le serveur
         run: |
