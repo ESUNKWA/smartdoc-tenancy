@@ -13,6 +13,18 @@ jobs:
       - name: 🚀 Cloner le dépôt
         uses: actions/checkout@v4
 
+      - name: Vérifier le dépôt Git
+        run: |
+          cd /var/www/html/smartdoc || exit 1
+          git status || exit 1
+
+
+      - name: 🚀 Cloner le dépôt dans le repertoire smart doc
+        run: |
+          mkdir -p /var/www/html/smartdoc
+          cd /var/www/html/smartdoc
+          git clone https://github.com/ESUNKWA/smartdoc.git
+
       - name: 🔑 Configurer l'accès SSH
         run: |
           mkdir -p ~/.ssh
