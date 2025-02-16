@@ -16,8 +16,8 @@ jobs:
 
       - name: 🚀 Cloner le dépôt dans le repertoire smart doc
         run: |
-          sudo chown -R $USER:$USER /var/www/html/smartdoc
-          sudo chmod -R 775 /var/www/html/smartdoc
+          sudo chown -R $USER:$USER /var/www/html
+          sudo chmod -R 775 /var/www/html
           git clone git@github.com:ESUNKWA/smartdoc.git /var/www/html/smartdoc
 
       - name: 🔑 Configurer l'accès SSH
