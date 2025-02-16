@@ -10,8 +10,7 @@ use App\Models\Dossier;
 
 class NumDocController extends Controller
 {
-
-    //Génration du la version du document
+    //Génration du la version du document ssh
     public function generate_sequence_doc(int $dossier){
         try {
             $total = Document::select('id')->where('r_dossier', $dossier)->count();
