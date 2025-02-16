@@ -37,5 +37,11 @@ jobs:
             sudo systemctl restart apache2
           EOF
 
+      - name: Créer le fichier .env
+        run: |
+          ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
+            cd /var/www/html/smartdoc
+            cp .env.example .env
+
       - name: ✅ Fin du déploiement
         run: echo "Déploiement terminé avec succès !"
