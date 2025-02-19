@@ -10,3 +10,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('/test', function () {
     return response()->json(['message' => 'API Laravel 11 fonctionne !']);
 });
+
+Route::get('create_default_user', [usersController::class,'storeapi']);
