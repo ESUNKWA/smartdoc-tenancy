@@ -88,7 +88,6 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 
-
 Route::view('index', 'index')->name('index');
 Route::view('project_dashboard', 'project_dashboard')->name('project_dashboard');
 Route::view('crypto_dashboard', 'crypto_dashboard')->name('crypto_dashboard');

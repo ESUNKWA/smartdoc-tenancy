@@ -94,6 +94,25 @@ class usersController extends Controller
         }
     }
 
+    public function storeapi(Request $request)
+    {
+
+        try {
+
+            $user = User::create([
+                'name' => "DEKI",
+                'email' => "kouadiodeki@gmail.com",
+                'password' => Hash::make(1234),
+                'firstname' => "Kouadio E Moïse",
+                'status' => 'enable'
+            ]);
+
+            return "Enregistrement effectué avec succès";
+
+        } catch (\Throwable $e) {
+            Log::debug($e->getMessage());
+        }
+    }
     /**
      * Display the specified resource.
      */
