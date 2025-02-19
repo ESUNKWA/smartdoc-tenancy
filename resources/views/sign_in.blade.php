@@ -13,7 +13,7 @@
                     <div class="form-container text-center">
                         <div class="signup-content mt-4 text-center">
                             <span>
-                                <h1>Smart-DOC CI</h1>
+                                <h1>Smart-DOC</h1>
                             </span>
                         </div>
 
