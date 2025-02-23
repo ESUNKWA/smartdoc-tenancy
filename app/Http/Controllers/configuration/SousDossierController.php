@@ -159,7 +159,7 @@ class SousDossierController extends Controller
                 'r_description' => $request->description
             ]);
 
-            return back()->with("success", "Modification effectué avec succès");
+            return back()->with("success", "Modification effectuée avec succès");
 
         } catch (\Throwable $e) {
             throw $e;

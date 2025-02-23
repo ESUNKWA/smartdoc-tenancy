@@ -35,7 +35,7 @@
                                 </div>
                             @endif
 
-                            <form class="row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('recherche.avancee') }}" method="POST">
+                            <form class="row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('recherche.avancee.post') }}" method="POST">
                                 @csrf
                                 <div class="row">
                                     <div class="col-lg-5 mb-4">

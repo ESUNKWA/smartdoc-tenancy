@@ -19,11 +19,11 @@
             </li>
 
             <li>
-                <a class="" data-bs-toggle="collapse" href="#dashboard" aria-expanded="false">
+                <a class="" data-bs-toggle="collapse" href="#document" aria-expanded="false">
                     <i class="ph-duotone  ph-folder-open"></i>
                     Gestion document
                 </a>
-                <ul class="collapse" id="dashboard">
+                <ul class="collapse" id="document">
                     <li><a href="{{ route('document.create') }}">Ajout document</a></li>
                     <li><a href="{{ route('document.list') }}">Voir les documents</a></li>
                     <li><a href="{{ route('show.partage.document') }}">Partage et collaboration</a></li>
