@@ -1,9 +1,13 @@
 <!-- Menu Navigation starts -->
 <nav>
     <div class="app-logo">
-        <a class="logo d-inline-block" href="{{ route('index') }}">
+
+        <img src="{{ asset('assets/images/smart_doc/logo_editik.png') }}"
+        class="img-responsive" alt="" srcset="" style="height: 80px;
+        width: 80px;" >Smart-Doc
+        {{-- <a class="logo d-inline-block" href="{{ route('index') }}">
             <i class="ph-duotone  ph-folder-open"></i>Smart-Doc
-        </a>
+        </a> --}}
 
         <span class="bg-light-primary toggle-semi-nav">
           <i class="ti ti-chevrons-right f-s-20"></i>
