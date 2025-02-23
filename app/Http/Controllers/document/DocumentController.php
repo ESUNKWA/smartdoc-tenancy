@@ -147,7 +147,7 @@ class DocumentController extends Controller
             $dossiers = ( new DossierController )->list();
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
-            return view('pages.documents.form-document', [
+            return view('pages.documents.add-document', [
                 'dossiers' => $dossiers,
                 'droits' => $droits,
                 'emplacements' => $emplacements,
@@ -229,8 +229,7 @@ class DocumentController extends Controller
             return back()->with("success", "Enregistrement effectué avec succès");
 
         } catch (\Throwable $e) {
-            throw $e;
-            Log::debug($e->getMessage());
+            throw $e->getMessage();
         }
     }
 
@@ -247,15 +246,101 @@ class DocumentController extends Controller
      */
     public function edit(Document $document)
     {
-        //
+        try {
+
+            $dossiers = ( new DossierController )->list();
+            $droits   = ( new DroitAccesController )->list();
+            $emplacements = (new EmplacementPhysiqueController)->list();
+            $curent_droit = explode(',', trim($document->r_droit_acces));
+
+            return view('pages.documents.update-document', [
+                'dossiers' => $dossiers,
+                'droits' => $droits,
+                'emplacements' => $emplacements,
+                'document' => $document,
+                'curent_droit' => $curent_droit,
+            ]);
+
+        } catch (\Throwable $e) {
+            throw $e->getMessage();
+        }
+
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Document $document)
+    public function update(Request $request, int $document)
     {
-        //
+        try {
+
+            // Définir les règles de validation
+            $rules = [
+                'libelle' => 'required|string|max:255',
+                'dossier' => 'required',
+                'fichier' => 'required',
+                'emplacement' => 'required',
+                'conteneur' => 'required',
+                //'droit-acces' => 'required'
+            ];
+
+            // Personnaliser les messages d'erreurs (optionnel)
+            $messages = [
+                'libelle.required' => 'Le champ libellé est obligatoire.',
+                'libelle.max' => 'Le libellé doit avoit 255 carractères maximum.',
+                'dossier.required' => 'Veuillez selectionner le dossier de stockage',
+                'fichier.required' => 'Veuillez selectionner le document à archiver',
+                'emplacement.required' => 'Veuillez selectionner l\'emplacement physique',
+                'conteneur.required' => 'Veuillez selectionner le conteneur du document',
+            ];
+
+            // Créer une instance de Validator
+            $validator = Validator::make($request->all(), $rules, $messages);
+
+            // Vérifier si la validation échoue
+            if ($validator->fails()) {
+                return redirect()->back()
+                    ->withErrors($validator) // Retourne les erreurs
+                    ->withInput(); // Garde les anciennes valeurs
+            }
+
+            $folder = json_decode($request->dossier)->id;
+            $checkboxValues = $request->input('droit_acces', []);
+
+            // Stockage du fichier
+            if ($request->hasFile('fichier')) {
+                $file = $request->file('fichier');
+                $fileName = $file->getClientOriginalName(); // Nom original
+                $filePath = $file->store('uploads/'.$folder.'/'.$request->sousdossiers, 'public');
+                //$path = $request->file('fichier')->store('uploads/'.$request->dossier); // Sauvegarde dans storage/app/uploads
+            }
+
+            $doc = new NumDocController;
+            $seqence = $doc->generate_sequence_doc(intval($request->dossier));
+            $numero = $doc->generate_num_doc(intval(json_decode($request->dossier)->id)).'-'.$seqence;
+
+            $upd_doc = Document::find($document);
+            $upd_doc->update([
+                'r_libelle' => $request->libelle,
+                'r_chemin' => $filePath,
+                'r_version' => $seqence,
+                'r_dossier' => json_decode($request->dossier)->id,
+                'r_sous_dossier' => $request->sousdossiers,
+                'r_num_doc' => $numero,
+                'r_description' => $request->description,
+                'r_droit_acces' => implode(",",$checkboxValues),
+                'r_nom_fichier' => $fileName,
+                'r_accessibilite' => $request->accessibilite,
+                'r_utilisateur' => Auth::user()->id,
+                'r_emplacement' => json_decode($request->emplacement)->id,
+                'r_conteneur' => $request->conteneur,
+            ]);
+
+            return redirect()->to('/document');
+
+        } catch (\Throwable $e) {
+            throw $e->getMessage();
+        }
     }
 
     /**

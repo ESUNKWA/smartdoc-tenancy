@@ -51,7 +51,7 @@
                         <div class="col-md-12">
                             <label for="description" class="form-label">Description</label>
                             <textarea class="form-control" id="description" name="description"
-                                autocomplete="off" value="{{ old('description', optional($dossier)->r_description) }}"></textarea>
+                                autocomplete="off" >{{ old('description', optional($dossier)->r_description) }}</textarea>
 
                         </div>
 

@@ -206,7 +206,7 @@
 
                                                                         <div class="row">
                                                                             <div class="col-lg-12">
-                                                                                <a type="button" class="btn btn-light-primary icon-btn b-r-22" title="Editer le document">
+                                                                                <a type="button" href="{{ route('document.edit', ['document' => $current_file->id]) }}" class="btn btn-light-primary icon-btn b-r-22" title="Editer le document">
                                                                                     <i class="fa fa-pencil-alt"></i>
                                                                                 </a>
                                                                                 <a type="button" class="btn btn-light-danger icon-btn b-r-22 me-1" title="Suprimer le document">
