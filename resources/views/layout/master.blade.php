@@ -50,7 +50,6 @@
 </div>
 </body>
 
-
 @include('layout.script')
 <!-- scripts end-->
 
