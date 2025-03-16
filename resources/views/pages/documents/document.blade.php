@@ -19,7 +19,7 @@
                 <div class="card ">
                     <div class="card-header">
                         <h5> Affichage document</h5>
-                        <a href="{{ route('dossier.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
+                        <a href="{{ route('document.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
                     </div>
                     <div class="card-body p-0">
 
