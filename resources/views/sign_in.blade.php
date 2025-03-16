@@ -50,22 +50,22 @@
                             @csrf
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="mb-5 text-center text-lg-start">
-                                        <h2 class="text-primary f-w-600">Bienvenue Smart-doc</h2>
+                                    <div class="mb-5 text-center">
+                                        <h2 class="text-primary f-w-600">Bienvenue sur Smart-doc</h2>
                                         <p>Connectez-vous avec vos données que vous avez saisies lors de votre inscription</p>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
                                         <label for="email" class="form-label">Adresse email</label>
-                                        <input type="text" class="form-control" name="email" placeholder="Enter Your Username" id="username">
+                                        <input type="text" class="form-control" name="email" placeholder="" id="username">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
                                         <label for="password" class="form-label">Mot de passe</label>
-                                        <a href="{{route('password_reset')}}" class="link-primary float-end">Forgot Password ?</a>
-                                        <input type="password" name="password" class="form-control" placeholder="Enter Your Password" id="password">
+                                        <a href="{{route('password_reset')}}" class="link-primary float-end" hidden>Forgot Password ?</a>
+                                        <input type="password" name="password" class="form-control" placeholder="" id="password">
                                     </div>
                                 </div>
 
