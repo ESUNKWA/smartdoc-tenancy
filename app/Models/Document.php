@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\EmplacementPhysique;
 use App\Models\Conteneur;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Document extends Model
 {
+    use SoftDeletes;
+
     protected $table = 't_documents';
     protected $fillable = [
         'r_libelle',

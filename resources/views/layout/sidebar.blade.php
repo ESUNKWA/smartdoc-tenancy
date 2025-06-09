@@ -17,7 +17,7 @@
         <ul class="main-nav p-0 mt-2">
 
             <li class="no-sub">
-                <a class="" href="{{route('widget')}}">
+                <a class="" href="{{route('dash')}}">
                     <i class="ph-duotone  ph-squares-four"></i> Tableau de bord
                 </a>
             </li>

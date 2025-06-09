@@ -209,7 +209,7 @@
                                                                                 <a type="button" href="{{ route('document.edit', ['document' => $current_file->id]) }}" class="btn btn-light-primary icon-btn b-r-22" title="Editer le document">
                                                                                     <i class="fa fa-pencil-alt"></i>
                                                                                 </a>
-                                                                                <a type="button" class="btn btn-light-danger icon-btn b-r-22 me-1" title="Suprimer le document">
+                                                                                <a type="button" onclick="confirmDelete({{ $current_file->id }})" {{-- href="{{ route('document.destroy', ['document' => $current_file->id]) }}" --}} class="btn btn-light-danger icon-btn b-r-22 me-1" title="Suprimer le document">
                                                                                     <i class="fa fa-times"></i>
                                                                                 </a>
                                                                                 <a type="button" class="btn btn-light-success icon-btn b-r-22 me-1" title="Archiver">
@@ -312,6 +312,8 @@
 
 @section('script')
 
+
+
     <script src="{{ asset('js/jsscript.js') }}" ></script>
     <script src="{{ asset('js/jsscript_selct2.js') }}" ></script>
     <!-- select2 -->
@@ -319,5 +321,7 @@
     <!--js-->
    <script src="{{asset('assets/js/select.js')}}"></script>
 <!-- Page JS Plugins -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/nestable2/1.6.0/jquery.nestable.min.js" ></script>
 @endsection

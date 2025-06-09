@@ -55,7 +55,7 @@ class LoginController extends Controller
                     ->withInput($request->except('password'));
                 }
                 // Redirection si l'authentification réussit
-                return redirect('/project_dashboard');
+                return redirect('/dash');
             }
 
             // Retour en cas d'échec

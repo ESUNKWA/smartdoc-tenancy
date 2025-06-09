@@ -12,14 +12,14 @@ use App\Http\Controllers\document\DocumentController;
 use App\Http\Controllers\document\PartageDocController;
 use App\Http\Controllers\document\ValidationDocController;
 use App\Http\Controllers\document\RechercheAvanceeController;
+use App\Http\Controllers\Dashboard;
 
 
 Route::middleware(['auth'])->group(function () {
 
     //Dashboard
-    Route::match(['get', 'post'], '/dashboard', function(){
-        return view('dashboard');
-    });
+    Route::get('/dash', [Dashboard::class, 'dash'])->name('dash');
+
     //user
     Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
     Route::get('/users/create', [usersController::class, 'create'])->name('create.users');
@@ -69,6 +69,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
     Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
     Route::get('/document/edit/{document}', [DocumentController::class, 'edit'])->name('document.edit');
+    Route::delete('/document/delete/{document}', [DocumentController::class, 'destroy'])->name('document.destroy');
     Route::put('/document/update/{document}', [DocumentController::class, 'update'])->name('document.update');
     Route::get('/document/view/{dossier}/{sousdossier}/{id_document}', [DocumentController::class, 'list_docs_by_dossier2'])->name('list_docs_by_dossier2');
 

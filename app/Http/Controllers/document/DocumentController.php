@@ -43,11 +43,11 @@ class DocumentController extends Controller
                         ->withInput();
             }
 
-
             //$id_dossier = intval($request->dossier);
-            $id_dossier = json_decode($request->dossier)->id;
+            $id_dossier =  isset(json_decode($request->dossier)->id)? json_decode($request->dossier)->id : $request->dossier;
             $dossiers = (new DossierController)->list();
             $sous_dossiers = (new SousDossierController)->list($id_dossier, $request->sousdossiers);
+
 
             /* $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
             ->where('r_dossier', $id_dossier)
@@ -103,7 +103,6 @@ class DocumentController extends Controller
 
 
             if(  count($documents) !== 0 ){
-
                 $filteredElement = $documents->firstWhere('id', $id_document);
                 $user = User::find($filteredElement->r_utilisateur);
 
@@ -348,6 +347,31 @@ class DocumentController extends Controller
      */
     public function destroy(Document $document)
     {
-        //
+        try {
+
+            $upddoc = Document::findOrFail($document->id);
+            $upddoc->update(['r_status' => 'deleted']);
+
+            $params = new Request([
+                'dossier' => $document->r_dossier,
+                'sousdossiers' => $document->r_sous_dossier,
+            ]);
+            $doc = Document::findOrFail($document->id);
+            $doc->delete(); // soft delete : la ligne reste en base avec deleted_at non nul
+            return $params;
+
+        } catch (\Throwable $e) {
+            return $e->getMessage();
+        }
+
+    }
+
+    public function archive(Document $document){
+        try {
+            $upddoc = Document::findOrFail($document->id);
+            $upddoc->update(['r_status' => 'archive']);
+        } catch (\Throwable $e) {
+            Log::info($e->getMessage());
+        }
     }
 }
