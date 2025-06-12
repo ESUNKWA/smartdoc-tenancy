@@ -17,7 +17,7 @@
             <div class="col-12">
                 <div class="card ">
                     <div class="card-header">
-                        <h5>Liste des utilisateurs</h5>
+                        <h5>Liste des dossiers</h5>
                         <a href="{{ route('dossier.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
                     </div>
                     <div class="card-body p-0">
@@ -25,7 +25,6 @@
                             <table id="example" class="display app-data-table default-data-table">
                                 <thead>
                                 <tr>
-                                    <th>id</th>
                                     <th>Nom du dossier</th>
                                     <th>Dossier parent</th>
                                     <th>Description</th>
@@ -35,7 +34,6 @@
                                 <tbody>
                                     @foreach ($dossiers as $dossier)
                                         <tr>
-                                            <td>{{ $dossier->id }}</td>
                                             <td>{{ $dossier->r_nom }}</td>
                                             <td>
                                                 @if ($dossier->parents)

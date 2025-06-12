@@ -25,7 +25,6 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('services', ServiceController::class);
     Route::resource('type-document', TypeDocumentController::class);
 
-
     //user
     Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
     Route::get('/users/create', [usersController::class, 'create'])->name('create.users');
@@ -42,13 +41,6 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/config/dossier/store', [DossierController::class, 'store'])->name('dossier.store');
     Route::get('/config/dossier/edit/{id}', [DossierController::class, 'edit'])->name('dossier.edit');
     Route::put('/config/dossier/update/{id}', [DossierController::class, 'update'])->name('dossier.update');
-
-    //Sous dossiers
-    Route::get('/config/sousdossier', [SousDossierController::class, 'index'])->name('sousdossier.list');
-    Route::get('/config/sousdossier/create', [SousDossierController::class, 'create'])->name('sousdossier.create');
-    Route::post('/config/sousdossier/store', [SousDossierController::class, 'store'])->name('sousdossier.store');
-    Route::get('/config/sousdossier/edit/{id}', [SousDossierController::class, 'edit'])->name('sousdossier.edit');
-    Route::put('/config/sousdossier/update/{id}', [SousDossierController::class, 'update'])->name('sousdossier.update');
 
     //Droit d'accès
     Route::get('/config/droit/acces', [DroitAccesController::class, 'index'])->name('droit.acces.list');

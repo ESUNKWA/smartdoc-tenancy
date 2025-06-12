@@ -42,10 +42,8 @@
                     Configuration
                 </a>
                 <ul class="collapse" id="configuration">
-                    <li><a href="{{ route('dossier.list') }}">Dossiers</a></li>
-                    
+                    <li><a href="{{ route('dossier.list') }}">Dossiers</a></li>                    
                     <li><a href="{{ url('type-document') }}">types de documents</a></li>
-                    <li><a href="{{ route('sousdossier.list') }}">Sous-dossiers</a></li>
                     <li><a href="{{ route('emplacement.physique') }}">Emplacement physique</a></li>
                     <li><a href="{{ route('conteneur') }}">Boîte/Conteneurs</a></li>
                     <li><a href="{{ route('droit.acces.list') }}">Accès documents</a></li>

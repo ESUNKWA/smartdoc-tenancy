@@ -85,7 +85,12 @@ class DossierController extends Controller
         try {
             $dossiers = Dossier::all();
             $services = Service::all();
-            return view('pages.configuration.dossier.form-dossier', ['dossier' => null, 'folders' => $dossiers, 'services' => $services]);
+            return view('pages.configuration.dossier.form-dossier', [
+                'dossier' => null, 
+                'folders' => $dossiers, 
+                'services' => $services,
+                'title' => 'Saisir un nouveau dossier '
+            ]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
             return $e->getMessage();
@@ -151,7 +156,13 @@ class DossierController extends Controller
     {
         try {
             $dossiers = Dossier::all();
-            return view('pages.configuration.dossier.form-dossier', ['dossier' => $id, 'folders' => $dossiers]);
+            $services = Service::all();
+            return view('pages.configuration.dossier.form-dossier', [
+                'dossier' => $id, 
+                'folders' => $dossiers, 
+                'services' => $services,
+                'title' => 'Modification du dossier '.$id->r_nom,
+            ]);
         } catch (\Throwable $e) {
             throw $e;
             Log::debug($e->getMessage());

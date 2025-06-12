@@ -12,7 +12,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header d-flex flex-column gap-2">
-                    <h5>Saisie un nouveau dossier</h5>
+                    <h5>{{$title}}</h5>
 
                 </div>
                 <div class="card-body">
@@ -43,7 +43,7 @@
                     @endif
                         @csrf
 
-                        <div class="col-md-2">
+                        <div class="col-md-6">
                             <label for="firstname" class="form-label">Services</label>
                             <select name="service_id" class="form-control">
                                 <option value="">---Sélectionner un service---</option>
@@ -56,7 +56,7 @@
                             </select>
                         </div>
 
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <label for="r_nom" class="form-label">Nom du dossier</label>
                             <input type="text" class="form-control" id="r_nom" name="r_nom"
                                 autocomplete="off"  value="{{ old('r_nom', optional($dossier)->r_nom) }}" required>
