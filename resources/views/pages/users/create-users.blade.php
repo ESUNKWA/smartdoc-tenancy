@@ -58,7 +58,7 @@
                                     <option value="">---Slectionner un service---</option>
                                     @foreach ($services as $service)
                                         <option value="{{ $service->id }}">
-                                            {{ $service->r_nom }}
+                                            {{ $service->r_nom}}
                                         </option>
                                     @endforeach
                                 </select>
