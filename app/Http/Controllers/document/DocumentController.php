@@ -27,7 +27,8 @@ class DocumentController extends Controller
     public function index()
     {
         try {
-            $dossiers = (new DossierController)->list2(null,null);
+          
+            $dossiers = (new DossierController)->list2(Auth::user()->service_id, null,null);
             $allDossiers = (new DossierController)->list();
             $services = Service::all();
             
@@ -55,8 +56,8 @@ class DocumentController extends Controller
 
             //$id_dossier = intval($request->dossier);
             $id_dossier =  isset(json_decode($request->dossier)->id)? json_decode($request->dossier)->id : $request->dossier;
-            $dossiersByService = (new DossierController)->list2($request->service_id,$id_dossier,2);
             $allDossiers = (new DossierController)->list();
+            $dossiersByService = (new DossierController)->list2($request->service_id,$id_dossier,2);
             
             $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
             ->where('r_dossier', $id_dossier)
@@ -92,14 +93,14 @@ class DocumentController extends Controller
             
             $users = (new usersController)->list(Auth::user()->id);
             
-            $dossiers = (new DossierController)->list2($id_dossier,$id_sousdossier);
+            $dossiersByService = (new DossierController)->list2(Auth::user()->service_id, $id_dossier,$id_sousdossier);
             $allDossiers = (new DossierController)->list();
             
             $documents  = Document::where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
             
             $tab = [
                 'documents' => $documents,
-                'dossiers' => $dossiers,
+                'dossiers' => $dossiersByService,
                 'allDossiers' => $allDossiers,
                 'selectedDossier' => $id_dossier,
             ];
