@@ -13,7 +13,7 @@ class TypeDocumentController extends Controller
     }
 
     public function create() {
-        return view('pages.configuration.type-document.form-type-document', ['type' => null]);
+        return view('pages.configuration.type-document.form-type-document', ['type_document' => null]);
     }
 
     public function store(Request $request) {
