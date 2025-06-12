@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Models\EmplacementPhysique;
+use App\Models\Dossier;
 use App\Models\Conteneur;
+use App\Models\EmplacementPhysique;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Document extends Model
@@ -44,4 +45,10 @@ class Document extends Model
     {
         return $this->belongsTo(Conteneur::class, 'r_conteneur', 'id');
     }
+
+    public function dossier()
+    {
+        return $this->belongsTo(Dossier::class, 'r_dossier', 'id');
+    }
+
 }

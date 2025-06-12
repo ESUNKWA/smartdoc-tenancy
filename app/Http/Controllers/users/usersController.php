@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\users;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use App\Models\User;
+use App\Models\Service;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class usersController extends Controller
@@ -17,10 +18,12 @@ class usersController extends Controller
     public function index()
     {
         try {
-            $users = User::all();
+            $users = User::with('service')->get();
+             
             return view('pages.users.users', ['users' => $users]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
+            return $e->getMessage();
         }
     }
 
@@ -40,7 +43,8 @@ class usersController extends Controller
     public function create()
     {
         try {
-            return view('pages.users.create-users', ['user' => null]);
+            $services = Service::all();
+            return view('pages.users.create-users', ['services' => $services]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
         }
@@ -124,12 +128,12 @@ class usersController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(User $user)
     {
         try {
-            $user = User::find($id);
-
-            return view('pages.users.create-users', ['user' => $user]);
+         
+            $services = Service::all();
+            return view('pages.users.edit-users', ['user' => $user, 'services' => $services]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
         }
@@ -138,9 +142,41 @@ class usersController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $user)
     {
-        //
+        try {
+
+            // Définir les règles de validation
+            $rules = [
+                'username' => 'required|string|max:255'
+            ];
+
+            // Personnaliser les messages d'erreurs (optionnel)
+            $messages = [
+                'username.required' => 'Le champ nom est obligatoire.'
+            ];
+
+            // Créer une instance de Validator
+            $validator = Validator::make($request->all(), $rules, $messages);
+
+            // Vérifier si la validation échoue
+            if ($validator->fails()) {
+                return redirect()->back()
+                    ->withErrors($validator) // Retourne les erreurs
+                    ->withInput(); // Garde les anciennes valeurs
+            }
+            $user = User::find($user);
+
+            $user->update([
+                'name' => $request->username,
+                'service_id' => $request->service_id
+            ]);
+
+            return back()->with("success", "Modification effectuée avec succès");
+
+        } catch (\Throwable $e) {
+            Log::debug($e->getMessage());
+        }
     }
 
     /**

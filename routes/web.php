@@ -1,18 +1,20 @@
 <?php
 
+use App\Http\Controllers\Dashboard;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\users\usersController;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\configuration\DossierController;
-use App\Http\Controllers\configuration\SousDossierController;
-use App\Http\Controllers\configuration\DroitAccesController;
-use App\Http\Controllers\configuration\EmplacementPhysiqueController;
-use App\Http\Controllers\configuration\ConteneurController;
+use App\Http\Controllers\users\usersController;
+use App\Http\Controllers\TypeDocumentController;
 use App\Http\Controllers\document\DocumentController;
 use App\Http\Controllers\document\PartageDocController;
+use App\Http\Controllers\configuration\DossierController;
+use App\Http\Controllers\configuration\ServiceController;
 use App\Http\Controllers\document\ValidationDocController;
+use App\Http\Controllers\configuration\ConteneurController;
+use App\Http\Controllers\configuration\DroitAccesController;
+use App\Http\Controllers\configuration\SousDossierController;
 use App\Http\Controllers\document\RechercheAvanceeController;
-use App\Http\Controllers\Dashboard;
+use App\Http\Controllers\configuration\EmplacementPhysiqueController;
 
 
 Route::middleware(['auth'])->group(function () {
@@ -20,11 +22,16 @@ Route::middleware(['auth'])->group(function () {
     //Dashboard
     Route::get('/dash', [Dashboard::class, 'dash'])->name('dash');
 
+    Route::resource('services', ServiceController::class);
+    Route::resource('type-document', TypeDocumentController::class);
+
+
     //user
     Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
     Route::get('/users/create', [usersController::class, 'create'])->name('create.users');
     Route::post('/users/store', [usersController::class, 'store'])->name('store.users');
-    Route::get('/users/edit/{id}', [usersController::class, 'edit'])->name('edit.users');
+    Route::put('/users/update/{user}', [usersController::class, 'update'])->name('update.users');
+    Route::get('/users/edit/{user}', [usersController::class, 'edit'])->name('edit.users');
 
     //Login
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');

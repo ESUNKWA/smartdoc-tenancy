@@ -26,6 +26,7 @@
                             <table id="example" class="display app-data-table default-data-table">
                                 <thead>
                                 <tr>
+                                    <th>Service</th>
                                     <th class="text-center" style="width: 80px;">Nom</th>
                                     <th>Prenoms</th>
                                     <th class="d-none d-sm-table-cell" style="width: 30%;">Email</th>
@@ -36,6 +37,7 @@
                                 <tbody>
                                     @foreach ($users as $user)
                                         <tr>
+                                            <td class="text-center">{{ $user->service? $user->service->r_nom: null}}</td>
                                             <td class="text-center">{{ $user->name }}</td>
                                             <td class="fw-semibold">{{ $user->firstname }}</td>
                                             <td class="fw-semibold">{{ $user->email }}</td>
@@ -48,7 +50,7 @@
                                             </td>
                                             <td class="text-center">
                                                 <div class="btn-group">
-                                                    <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{-- {{ route('edit.users', ['id' => $user]) }} --}}" data-bs-toggle="tooltip" title="Edit">
+                                                    <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{ route('edit.users', ['user' => $user]) }}" data-bs-toggle="tooltip" title="Edit">
                                                     <i class="fa fa-pencil-alt"></i>
                                                     </a>
                                                     <a type="button" class="btn btn-light-danger icon-btn b-r-4 delete-btn" data-bs-toggle="tooltip" title="Delete">

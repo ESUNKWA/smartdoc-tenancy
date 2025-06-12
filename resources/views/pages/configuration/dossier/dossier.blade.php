@@ -25,7 +25,9 @@
                             <table id="example" class="display app-data-table default-data-table">
                                 <thead>
                                 <tr>
+                                    <th>id</th>
                                     <th>Nom du dossier</th>
+                                    <th>Dossier parent</th>
                                     <th>Description</th>
                                     <th style="width: 15%;">Action</th>
                                 </tr>
@@ -33,7 +35,13 @@
                                 <tbody>
                                     @foreach ($dossiers as $dossier)
                                         <tr>
+                                            <td>{{ $dossier->id }}</td>
                                             <td>{{ $dossier->r_nom }}</td>
+                                            <td>
+                                                @if ($dossier->parents)
+                                                   <h6>{{$dossier->parents['r_nom']}}</h6>
+                                                @endif
+                                            </td>
                                             <td class="fw-semibold">{{ $dossier->r_description }}</td>
 
                                             <td class="text-center">

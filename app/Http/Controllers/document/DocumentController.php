@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers\document;
 
+use App\Models\User;
+use App\Models\Service;
 use App\Models\Document;
-use App\Http\Controllers\Controller;
+use App\Models\Conteneur;
+use App\Models\DroitAcces;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use App\Http\Controllers\NumDocController;
+use App\Http\Controllers\users\usersController;
 use App\Http\Controllers\configuration\DossierController;
 use App\Http\Controllers\configuration\DroitAccesController;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\NumDocController;
-use App\Models\User;
-use App\Models\DroitAcces;
-use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\configuration\SousDossierController;
-use App\Http\Controllers\users\usersController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
-use App\Models\Conteneur;
 
 class DocumentController extends Controller
 {
@@ -26,8 +27,17 @@ class DocumentController extends Controller
     public function index()
     {
         try {
-            $dossiers = (new DossierController)->list();
-            return view('pages.documents.document', ['dossiers' => $dossiers, 'documents' => null, 'selectedDossier' => null]);
+            $dossiers = (new DossierController)->list2(null,null);
+            $allDossiers = (new DossierController)->list();
+            $services = Service::all();
+            
+            return view('pages.documents.document', [
+                'dossiers' => $dossiers, 
+                'allDossiers' => $allDossiers, 
+                'documents' => null, 
+                'selectedDossier' => null,
+                'services' => $services
+            ]);
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -37,38 +47,33 @@ class DocumentController extends Controller
     {
         try {
 
-            if ($request->dossier == "0" || $request->sousdossiers == "0") {
+            /* if ($request->dossier == "0") {
                 return redirect()->back()
                         ->withErrors("Veuillez selectionner le dossier et le sous-dossier") // Retourne les erreurs
                         ->withInput();
-            }
+            } */
 
             //$id_dossier = intval($request->dossier);
             $id_dossier =  isset(json_decode($request->dossier)->id)? json_decode($request->dossier)->id : $request->dossier;
-            $dossiers = (new DossierController)->list();
-            $sous_dossiers = (new SousDossierController)->list($id_dossier, $request->sousdossiers);
-
-
-            /* $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
-            ->where('r_dossier', $id_dossier)
-            ->orWhere('r_utilisateur', Auth::user()->id)
-            ->orWhere('r_accessibilite', 'public')
-            ->get(); */
-
+            $dossiers = (new DossierController)->list2($id_dossier,2);
+            $allDossiers = (new DossierController)->list();
+            
             $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
             ->where('r_dossier', $id_dossier)
             //->orWhere('r_utilisateur', Auth::user()->id)
             ->get();
 
+            $services = Service::all();
 
             return view('pages.documents.document', [
                 'documents' => $documents,
                 'dossiers' => $dossiers,
-                'sous_dossiers' => $sous_dossiers,
+                'allDossiers' => $allDossiers,
                 'current_file' => null,
                 'curent_file_acces' => null,
                 'user' => null,
-                'selectedDossier' => $id_dossier
+                'selectedDossier' => $id_dossier,
+                'services' => $services
 
             ]);
 
@@ -77,33 +82,32 @@ class DocumentController extends Controller
         }
     }
 
-    public function list_docs_by_dossier2($id_dossier, $id_sous_dossier, $id_document)
+    public function list_docs_by_dossier2($id_dossier, $id_sousdossier, $id_document)
     {
         try {
 
+            //dd($id_dossier, $id_sousdossier, $id_document);
             $tab = [];
-
             $id_dossier = intval($id_dossier);
-
+            
             $users = (new usersController)->list(Auth::user()->id);
-
-            $dossiers   = (new DossierController)->list();
-            $sous_dossiers = (new SousDossierController)->list($id_dossier, $id_sous_dossier);
-
-            //$documents  = Document::where('r_dossier', $id_dossier)->where('r_utilisateur', Auth::user()->id)->get();
-            $documents  = Document::where('r_dossier', $id_dossier)->get();
-
+            
+            $dossiers = (new DossierController)->list2($id_dossier,$id_sousdossier);
+            $allDossiers = (new DossierController)->list();
+            
+            $documents  = Document::where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
+            
             $tab = [
                 'documents' => $documents,
                 'dossiers' => $dossiers,
-                'sous_dossiers' => $sous_dossiers,
+                'allDossiers' => $allDossiers,
                 'selectedDossier' => $id_dossier,
             ];
-
-
+            
 
             if(  count($documents) !== 0 ){
                 $filteredElement = $documents->firstWhere('id', $id_document);
+
                 $user = User::find($filteredElement->r_utilisateur);
 
                 $conteneur = Conteneur::with(['document', 'emplacement_physqiue'])->where('id', $filteredElement->r_conteneur)->first();
@@ -122,11 +126,14 @@ class DocumentController extends Controller
                     return $droits;
                 }, $droits);
 
+                $services = Service::all();
+                
                 $tab['curent_file_acces'] = $droits;
                 $tab['user_create_file'] = $user;
                 $tab['users'] = $users;
                 $tab['current_file'] = $filteredElement;
                 $tab['conteneur'] = $conteneur;
+                $tab['services'] = $services;
             }
 
             return view('pages.documents.document', $tab);
@@ -213,8 +220,7 @@ class DocumentController extends Controller
                 'r_libelle' => $request->libelle,
                 'r_chemin' => $filePath,
                 'r_version' => $seqence,
-                'r_dossier' => json_decode($request->dossier)->id,
-                'r_sous_dossier' => $request->sousdossiers,
+                'r_dossier' =>  isset($request->sousdossiers)? $request->sousdossiers : json_decode($request->dossier)->id,
                 'r_num_doc' => $numero,
                 'r_description' => $request->description,
                 'r_droit_acces' => implode(",",$checkboxValues),

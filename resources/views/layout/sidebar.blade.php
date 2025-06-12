@@ -43,6 +43,8 @@
                 </a>
                 <ul class="collapse" id="configuration">
                     <li><a href="{{ route('dossier.list') }}">Dossiers</a></li>
+                    
+                    <li><a href="{{ url('type-document') }}">types de documents</a></li>
                     <li><a href="{{ route('sousdossier.list') }}">Sous-dossiers</a></li>
                     <li><a href="{{ route('emplacement.physique') }}">Emplacement physique</a></li>
                     <li><a href="{{ route('conteneur') }}">Boîte/Conteneurs</a></li>
@@ -57,6 +59,7 @@
                     Gestion des utilisateurs
                 </a>
                 <ul class="collapse" id="users">
+                    <li><a href="{{ url('services') }}">Services</a></li>
                     <li><a href="">Profil</a></li>
                     <li><a href="{{ url('/users/list') }}">Utilisateurs</a></li>
                 </ul>

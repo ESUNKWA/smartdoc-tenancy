@@ -35,7 +35,7 @@
                         @endif
                         <form class="row g-3 needs-validation" action="{{ route('store.users') }}" method="POST" novalidate>
                             @csrf
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="username" class="form-label">Nom</label>
                                 <input type="text" class="form-control" id="username" name="username" value="{{ old('username') }}"
                                 autocomplete="off"  required>
@@ -43,7 +43,7 @@
                                     Looks good!
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="firstname" class="form-label">Prenoms</label>
                                 <input type="text" class="form-control" id="firstname" name="firstname" value="{{ old('firstname') }}"
                                 autocomplete="off" required>
@@ -53,12 +53,25 @@
                             </div>
 
                             <div class="col-md-4">
+                                <label for="firstname" class="form-label">Prenoms</label>
+                                <select name="service_id" class="form-control">
+                                    <option value="">---Slectionner un service---</option>
+                                    @foreach ($services as $service)
+                                        <option value="{{ $service->id }}" {{ $user->service_id == $service->id ? 'selected' : '' }}>
+                                            {{ $service->r_nom }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
                                 <label for="email" class="form-label">Adresse email</label>
                                 <input type="text" class="form-control" id="email" name="email" autocomplete="off" required>
                                 <div class="invalid-feedback">
                                     Veuillez saisir l'adresse email.
                                 </div>
                             </div>
+
                             <div class="col-md-4">
                                 <label for="password" class="form-label">Mot de passe</label>
                                 <input type="password" class="form-control" id="password" name="password" autocomplete="off" required>

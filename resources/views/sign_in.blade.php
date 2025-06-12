@@ -8,7 +8,7 @@
     <div class="main-container">
         <!-- Body main section starts -->
         <div class="container">
-            <div class="row sign-in-content-bg">
+            <div class="row sign-in-content-bg" style="width: 900px; margin: auto;">
                 <div class="col-lg-6 image-contentbox d-none d-lg-block">
                     <div class="form-container text-center">
                         <div class="signup-content mt-4 text-center">
@@ -51,7 +51,7 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="mb-5 text-center">
-                                        <h2 class="text-primary f-w-600">Bienvenue sur Smart-doc</h2>
+                                        <h3 class="text-primary f-w-600">Bienvenue sur Smart-doc</h3>
                                         <p>Connectez-vous avec vos données que vous avez saisies lors de votre inscription</p>
                                     </div>
                                 </div>

@@ -39,23 +39,38 @@
                             <form class="row app-form row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('list_docs_by_dossier') }}" method="GET">
                                 @csrf
                                 <div class="row">
-                                    <div class="col-lg-4 mb-4">
+
+                                    <div class="col-md-2">
+                                        <label for="firstname" class="form-label">Services</label>
+                                        <select name="service_id" class="form-control">
+                                            <option value="">---Sélectionner un service---</option>
+                                            @foreach ($services as $service)
+                                                <option value="{{ $service->id }}" 
+                                                    {{ Auth::user()->service_id == $service->id ? 'selected' : '' }} >
+                                                    {{ $service->r_nom }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4 mb-3">
                                         <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="dossier" name="dossier" data-placeholder="">
                                             <option value="0">--Selectionnez le dossier--</option>
-                                            @foreach ($dossiers as $dossier)
+                                            @foreach ($allDossiers as $dossier)
                                                 <option value="{{ $dossier }}" {{ $dossier->id == $selectedDossier ? 'selected' : ''}}>{{ $dossier->r_nom }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-lg-4 mb-4">
+                                    <div class="col-md-4 mb-3">
                                         <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
                                             <option value="0">--Selectionnez le sous-dossier--</option>
                                         </select>
                                     </div>
-                                    <div class="col-lg-4" >
-                                        <label class="form-label text-white" for="dossier">Dossiers de stockage</label><br>
+                                    
+                                    <div class="col-md-2" >
+                                        <label class="form-label text-white" for="dossier">Recherche</label><br>
                                         <button type="submit" class="btn btn-primary btn-md"><i class="fa fa-search" ></i>&nbsp;Recherche</button>
                                     </div>
                                 </div>
@@ -66,6 +81,7 @@
                     </div>
                 </div>
 
+               
                 @if($documents)
                     <div class="container">
                         @isset($user_create_file)
@@ -83,25 +99,51 @@
                                     <h5>Dossiers</h5>
                                 </div>
                                 <div class="card-body">
-                                    @isset($sous_dossiers)
+                                    @isset($dossiers)
                                         <div class="js-nestable-treeview dd">
-                                            @foreach ($sous_dossiers as $sous_dossier)
+                                            @foreach ($dossiers as $dossier)
 
                                                 <ol class="dd-list">
                                                     <li class="dd-item" data-id="1">
                                                     <div class="dd-handle">
-                                                        <i class="fa fa-folder text-warning me-1"></i> {{ $sous_dossier->r_nom }}
+                                                        <i class="fa fa-folder text-warning me-1"></i> {{ $dossier->r_nom }}
                                                     </div>
-                                                        <ol class="dd-list">
-                                                            @foreach ($documents as $document)
 
-                                                                @if ($sous_dossier->id == $document->r_sous_dossier)
-                                                                    <li class="dd-item" data-id="{{ $document->id }}">
-                                                                        <i class="fa fa-file me-1"></i> <a href="{{ route('list_docs_by_dossier2', ['dossier' => $document->r_dossier,'sousdossier' => $document->r_sous_dossier, 'id_document' => $document->id]) }}" >{{ $document->r_nom_fichier }}</a>
-                                                                    </li>
-                                                                @endif
+                                                        @if($dossier->childrenRecursive->count())
+                                                            <ol class="dd-list">
+                                                                @foreach ($dossier->childrenRecursive as $child)
+
+                                                                 <li class="dd-item" data-id="1">
+                                                                    <div class="dd-handle">
+                                                                        <i class="fa fa-folder text-warning me-1"></i> {{ $child->r_nom }}
+                                                                    </div>
+                                                                  
+                                                                    <ol class="dd-list">
+                                                                         @foreach ($child->documents as $doc)
+                                                                            <li class="dd-item" data-id="{{ $child->id }}">
+                                                                                <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_libelle }}</a>
+                                                                            </li>
+                                                                         @endforeach
+                                                                    </ol>
+
+
+                                                                 </li>
+                                                                    
+                                                                @endforeach
+                                                            </ol>
+                                                        @endif
+
+                                                        @if($dossier->documents)
+                                                            <ol class="dd-list">
+                                                                @foreach ($dossier->documents as $doc)
+                                                               
+                                                                <li class="dd-item" data-id="{{ $doc->id }}">
+                                                                    <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_libelle }}</a>
+                                                                </li>
                                                             @endforeach
-                                                        </ol>
+                                                            </ol>
+                                                        @endif
+                                                        
                                                     </li>
                                                 </ol>
                                             @endforeach

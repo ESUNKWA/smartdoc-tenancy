@@ -26,7 +26,7 @@
 
         <div class="row widget-container">
             <!-- Ecommerce card start -->
-            <div class="col-lg-7 col-xxl-6">
+            <div class="col-md-7">
                 <div class="row">
                     <div class="col-sm-6">
                         <div class="card eshop-cards">
@@ -107,7 +107,7 @@
             <!-- Ecommerce card end -->
 
             <!-- Income card start -->
-            <div class="col-md-5 col-lg-4 col-xxl-3 col-order-lg-2">
+            <div class="col-md-5">
                 <div class="card">
                     <div class="card-body p-0">
                         <div class="p-3">

@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\configuration;
 
 use App\Models\Dossier;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class DossierController extends Controller
 {
@@ -16,9 +17,12 @@ class DossierController extends Controller
     public function index()
     {
         try {
-            $dossiers = Dossier::with('sous_dossiers')->get();
 
-            return view('pages.configuration.dossier.dossier', ['dossiers' => $dossiers]);
+            $folders = Dossier::with('parents')->where('service_id', Auth::user()->service_id)->get();
+           
+            //$dossiers = Dossier::whereNull('parent')->with('allChildren')->get();
+            //dd($folders);
+            return view('pages.configuration.dossier.dossier', ['dossiers' => $folders]);
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -27,9 +31,48 @@ class DossierController extends Controller
     public function list()
     {
         try {
-            $dossiers = Dossier::with('sous_dossiers')->get();
 
+            $where = [];
+            $where['service_id'] = Auth::user()->service_id;
+
+           $dossiers = Dossier::whereNull('parent')
+                ->with(['childrenRecursive', 'childrenRecursive.documents'])
+                ->where($where)
+                ->get();
+           
+            // Ensuite, tu peux faire ça pour chaque dossier racine
+            foreach ($dossiers as $dossier) {
+                $dossier->all_docs = $dossier->allDocuments(); // documents + ceux des sous-dossiers
+            }
             return $dossiers;
+
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    public function list2($id_dossier, $id_sous_dossier)
+    {
+        try {
+
+            $where = [];
+            $where['service_id'] = Auth::user()->service_id;
+
+            if(isset($id_dossier) && $id_dossier !== '0'){
+                $where['id'] = $id_dossier;
+            }
+
+           $dossiers = Dossier::whereNull('parent')
+                ->with(['childrenRecursive', 'childrenRecursive.documents'])
+                ->where($where)
+                ->get();
+           
+            // Ensuite, tu peux faire ça pour chaque dossier racine
+            foreach ($dossiers as $dossier) {
+                $dossier->all_docs = $dossier->allDocuments(); // documents + ceux des sous-dossiers
+            }
+            return $dossiers;
+
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -41,7 +84,8 @@ class DossierController extends Controller
     public function create()
     {
         try {
-            return view('pages.configuration.dossier.form-dossier', ['dossier' => null]);
+            $dossiers = Dossier::all();
+            return view('pages.configuration.dossier.form-dossier', ['dossier' => null, 'folders' => $dossiers]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
         }
@@ -56,7 +100,8 @@ class DossierController extends Controller
 
             // Définir les règles de validation
             $rules = [
-                'r_nom' => 'required|string|max:255|unique:t_dossiers'
+                'r_nom' => 'required|string|max:255|unique:t_dossiers',
+                'parent' => 'nullable|exists:t_dossiers,id'
             ];
 
             // Personnaliser les messages d'erreurs (optionnel)
@@ -77,6 +122,8 @@ class DossierController extends Controller
 
             $user = Dossier::create([
                 'r_nom' => $request->r_nom,
+                'parent' => $request->parent,
+                'service_id' => Auth::user()->service_id,
                 'r_description' => $request->description
             ]);
 
@@ -102,8 +149,8 @@ class DossierController extends Controller
     public function edit(Dossier $id)
     {
         try {
-            $dossier = Dossier::find($id);
-            return view('pages.configuration.dossier.form-dossier', ['dossier' => $dossier[0]]);
+            $dossiers = Dossier::all();
+            return view('pages.configuration.dossier.form-dossier', ['dossier' => $id, 'folders' => $dossiers]);
         } catch (\Throwable $e) {
             throw $e;
             Log::debug($e->getMessage());
@@ -141,6 +188,8 @@ class DossierController extends Controller
             $dossier = Dossier::find($id);
             $dossier[0]->update([
                 'r_nom' => $request->r_nom,
+                'parent' => $request->parent,
+                 'service_id' => Auth::user()->service_id,
                 'r_description' => $request->description
             ]);
 

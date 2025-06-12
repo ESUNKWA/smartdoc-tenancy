@@ -48,6 +48,18 @@
                             <input type="text" class="form-control" id="r_nom" name="r_nom"
                                 autocomplete="off"  value="{{ old('r_nom', optional($dossier)->r_nom) }}" required>
                         </div>
+
+                        <div>
+                            <label>Dossier parent (facultatif) :</label>
+                            <select name="parent" class="form-control">
+                                <option value="">Aucun</option>
+                                @foreach($folders as $folder)
+                                    {{-- <option value="{{ $folder->id }}">{{ $folder->r_nom }}</option> --}}
+                                    <option value="{{ $folder->id }}" {{$folder->id == optional($dossier)->parent ? 'selected' : '' }}>{{ $folder->r_nom }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <div class="col-md-12">
                             <label for="description" class="form-label">Description</label>
                             <textarea class="form-control" id="description" name="description"

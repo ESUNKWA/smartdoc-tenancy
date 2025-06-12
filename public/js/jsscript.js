@@ -8,8 +8,8 @@ $(function(){
       $('#sousdossiers').empty();
       let data = $(this).val();
 
-      sous_dossiers = JSON.parse(data).sous_dossiers;
-
+      sous_dossiers = JSON.parse(data).children_recursive;
+      
       sous_dossiers.forEach(elt => {
         $('#sousdossiers').append($('<option>', {
           value: elt.id,
