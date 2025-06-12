@@ -55,9 +55,9 @@
                             <div class="col-md-4">
                                 <label for="firstname" class="form-label">Prenoms</label>
                                 <select name="service_id" class="form-control">
-                                    <option value="">---Slectionner un service---</option>
+                                    <option value="">---Sélectionner un service---</option>
                                     @foreach ($services as $service)
-                                        <option value="{{ $service->id }}">
+                                        <option value="{{ $service->id }} ">
                                             {{ $service->r_nom}}
                                         </option>
                                     @endforeach
