@@ -55,7 +55,7 @@ class DocumentController extends Controller
 
             //$id_dossier = intval($request->dossier);
             $id_dossier =  isset(json_decode($request->dossier)->id)? json_decode($request->dossier)->id : $request->dossier;
-            $dossiers = (new DossierController)->list2($id_dossier,2);
+            $dossiersByService = (new DossierController)->list2($request->service_id,$id_dossier,2);
             $allDossiers = (new DossierController)->list();
             
             $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
@@ -67,7 +67,7 @@ class DocumentController extends Controller
 
             return view('pages.documents.document', [
                 'documents' => $documents,
-                'dossiers' => $dossiers,
+                'dossiers' => $dossiersByService,
                 'allDossiers' => $allDossiers,
                 'current_file' => null,
                 'curent_file_acces' => null,

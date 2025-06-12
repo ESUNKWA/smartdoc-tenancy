@@ -50,12 +50,12 @@ class DossierController extends Controller
         }
     }
 
-    public function list2($id_dossier, $id_sous_dossier)
+    public function list2($id_service, $id_dossier, $id_sous_dossier)
     {
         try {
 
             $where = [];
-            $where['service_id'] = Auth::user()->service_id;
+            $where['service_id'] = $id_service;
 
             if(isset($id_dossier) && $id_dossier !== '0'){
                 $where['id'] = $id_dossier;
@@ -124,7 +124,7 @@ class DossierController extends Controller
             $user = Dossier::create([
                 'r_nom' => $request->r_nom,
                 'parent' => $request->parent,
-                'service_id' => Auth::user()->service_id,
+                'service_id' => $request->service_id,
                 'r_description' => $request->description
             ]);
 
@@ -190,7 +190,7 @@ class DossierController extends Controller
             $dossier[0]->update([
                 'r_nom' => $request->r_nom,
                 'parent' => $request->parent,
-                 'service_id' => Auth::user()->service_id,
+                 'service_id' => $request->service_id,
                 'r_description' => $request->description
             ]);
 
