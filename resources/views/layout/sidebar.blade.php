@@ -38,7 +38,7 @@
 
             <li>
                 <a class="" data-bs-toggle="collapse" href="#configuration" aria-expanded="false">
-                    <i class="ph-duotone  ph-folder-open"></i>
+                    <i class="ph-duotone  ph-sliders"></i>
                     Configuration
                 </a>
                 <ul class="collapse" id="configuration">

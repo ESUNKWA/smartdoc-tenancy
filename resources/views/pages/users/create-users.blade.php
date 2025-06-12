@@ -57,7 +57,7 @@
                                 <select name="service_id" class="form-control">
                                     <option value="">---Slectionner un service---</option>
                                     @foreach ($services as $service)
-                                        <option value="{{ $service->id }}" {{ $user->service_id == $service->id ? 'selected' : '' }}>
+                                        <option value="{{ $service->id }}">
                                             {{ $service->r_nom }}
                                         </option>
                                     @endforeach
