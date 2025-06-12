@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-    protected $fillable = ['r_nom',];
+    protected $fillable = ['r_nom', 'r_description'];
 
     public function utilisateur()
     {

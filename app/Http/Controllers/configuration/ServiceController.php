@@ -28,6 +28,7 @@ class ServiceController extends Controller
     }
 
     public function update(Request $request, Service $service) {
+      
         $request->validate(['r_nom' => 'required|unique:services,r_nom,' . $service->id]);
         $service->update($request->all());
         return redirect()->route('services.index')->with('success', 'Service modifié.');
