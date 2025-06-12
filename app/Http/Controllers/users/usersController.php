@@ -172,6 +172,7 @@ class usersController extends Controller
                 'service_id' => $request->service_id
             ]);
 
+            return redirect()->to('config/dossier');
             return back()->with("success", "Modification effectuée avec succès");
 
         } catch (\Throwable $e) {
