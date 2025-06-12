@@ -43,6 +43,19 @@
                     @endif
                         @csrf
 
+                        <div class="col-md-2">
+                            <label for="firstname" class="form-label">Services</label>
+                            <select name="service_id" class="form-control">
+                                <option value="">---Sélectionner un service---</option>
+                                @foreach ($services as $service)
+                                    <option value="{{ $service->id }}" 
+                                        {{ Auth::user()->service_id == $service->id ? 'selected' : '' }} >
+                                        {{ $service->r_nom }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <div class="col-md-12">
                             <label for="r_nom" class="form-label">Nom du dossier</label>
                             <input type="text" class="form-control" id="r_nom" name="r_nom"

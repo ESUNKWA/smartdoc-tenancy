@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\configuration;
 
 use App\Models\Dossier;
+use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
@@ -19,7 +20,7 @@ class DossierController extends Controller
         try {
 
             $folders = Dossier::with('parents')->where('service_id', Auth::user()->service_id)->get();
-            
+
             return view('pages.configuration.dossier.dossier', ['dossiers' => $folders]);
         } catch (\Throwable $th) {
             throw $th;
@@ -83,9 +84,11 @@ class DossierController extends Controller
     {
         try {
             $dossiers = Dossier::all();
-            return view('pages.configuration.dossier.form-dossier', ['dossier' => null, 'folders' => $dossiers]);
+            $services = Service::all();
+            return view('pages.configuration.dossier.form-dossier', ['dossier' => null, 'folders' => $dossiers, 'services' => $services]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
+            return $e->getMessage();
         }
     }
 
