@@ -172,9 +172,13 @@ class DossierController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Dossier $id)
+    public function update(Request $request, int $id)
     {
         try {
+
+            if( $request->parent == $id ){
+                 return back()->with("error", "Un dossier ne peut être parent de lui-même");
+            }
 
             // Définir les règles de validation
             $rules = [

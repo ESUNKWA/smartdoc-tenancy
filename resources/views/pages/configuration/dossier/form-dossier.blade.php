@@ -18,9 +18,19 @@
                 <div class="card-body">
 
                     @if (session('success'))
+                        
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
+                            <span class="alert-icon"><span class="visually-hidden">Success</span></span>
                             <p> {{ session('success') }}</p>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
+                        </div>
+                        
+                    @endif
+
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
+                            <p> {{ session('error') }}</p>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
                         </div>
                     @endif
