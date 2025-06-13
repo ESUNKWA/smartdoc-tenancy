@@ -177,7 +177,7 @@ class DossierController extends Controller
         try {
 
             if( $request->parent == $id ){
-                 return back()->with("error", "Un dossier ne peut être parent de lui-même");
+                 return back()->with("error", "Un dossier ne peut être parent de lui-même.");
             }
 
             // Définir les règles de validation
