@@ -1,5 +1,5 @@
 @extends('layout.master')
-@section('title', 'Saisie un nouveau dossier')
+    @section('title', 'Saisie un nouveau dossier')
 @section('css')
 
 @endsection
