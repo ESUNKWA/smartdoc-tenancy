@@ -12,6 +12,7 @@ class Dossier extends Model
     protected $table = 't_dossiers';
     protected $fillable = ['r_nom', 'parent', 'service_id', 'r_description'];
 
+    
     // Déclare une relation "one-to-many" avec les enfants
     public function sous_dossiers()
     {
