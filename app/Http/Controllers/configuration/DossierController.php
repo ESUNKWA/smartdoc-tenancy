@@ -202,7 +202,8 @@ class DossierController extends Controller
             }
 
             $dossier = Dossier::find($id);
-            $dossier[0]->update([
+            
+            $dossier->update([
                 'r_nom' => $request->r_nom,
                 'parent' => $request->parent,
                  'service_id' => $request->service_id,
