@@ -25,7 +25,6 @@
                             <table id="example" class="display app-data-table default-data-table">
                                 <thead>
                                 <tr>
-                                    <th>id</th>
                                     <th>Nom du dossier</th>
                                     <th>Dossier parent</th>
                                     <th>Description</th>
@@ -35,7 +34,6 @@
                                 <tbody>
                                     @foreach ($dossiers as $dossier)
                                         <tr>
-                                            <td>{{ $dossier->id }}</td>
                                             <td>{{ $dossier->r_nom }}</td>
                                             <td>
                                                 @if ($dossier->parents)
@@ -64,8 +62,6 @@
                 </div>
             </div>
             <!-- Default Datatable end -->
-
-
         </div>
   </div>
   <!-- END Page Content -->

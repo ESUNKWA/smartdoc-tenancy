@@ -46,6 +46,7 @@
                     @endif
 
                     @if ($dossier == null)
+                    
                         <form class="row g-3 needs-validation" action="{{ route('dossier.store') }}" method="POST" novalidate>
                     @else
                         <form class="row g-3 needs-validation" action="{{ route('dossier.update', ['id' => $dossier->id]) }}" method="POST" novalidate>
