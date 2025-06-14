@@ -102,11 +102,10 @@
     <!-- Form Validation end -->
 
 </div>
-
   <!-- END Page Content -->
 @endsection
 
 @section('script')
     <!--js-->
     <script src="{{asset('assets/js/formvalidation.js')}}"></script>
-  @endsection
+@endsection
