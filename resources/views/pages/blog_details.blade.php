@@ -18,20 +18,14 @@
         <!-- Breadcrumb start -->
         <div class="row m-1">
             <div class="col-12 ">
-                <h4 class="main-title">Blog Details</h4>
+                <h4 class="main-title">Application de gestion électronique de document</h4>
                 <ul class="app-line-breadcrumbs mb-3">
                     <li class="">
                         <a href="#" class="f-s-14 f-w-500">
                       <span>
-                        <i class="ph-duotone  ph-stack f-s-16"></i> Apps
+                        <i class="ph-duotone  ph-stack f-s-16"></i> Démo
                       </span>
                         </a>
-                    </li>
-                    <li>
-                        <a href="#" class="f-s-14 f-w-500">Blog Page</a>
-                    </li>
-                    <li class="active">
-                        <a href="#" class="f-s-14 f-w-500">Blog Details</a>
                     </li>
                 </ul>
             </div>
@@ -46,7 +40,7 @@
                         <div class="post-div mb-3">
                             <div class="row g-2">
                                 <div class="col-12">
-                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/demo/1.png')}}" class="img-fluid" alt="image" >
+                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/logo_editik/1.png')}}" class="img-fluid" alt="image" >
                                     
                                 </div>
                                 <div class="col-6 col-sm-3">
