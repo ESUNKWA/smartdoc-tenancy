@@ -22,6 +22,9 @@
                         </div>
 
                         <small><b>Centralisez, gérez, retrouvez vos documents en un clic.</b></small>
+                        <br>
+                        <br>
+                        <a href="{{url('demo')}}">Voir la démo</a>
                     </div>
 
                 </div>
