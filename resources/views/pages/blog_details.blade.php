@@ -40,12 +40,12 @@
                         <div class="post-div mb-3">
                             <div class="row g-2">
                                 <div class="col-12">
-                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/logo_editik/1.png')}}" class="img-fluid" alt="image" >
+                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/smart_doc/1.png')}}" class="img-fluid" alt="image" >
                                     
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <a href="{{asset('assets/images/demo/1.png')}}" class="glightbox img-fluid" data-glightbox="type: image;">
-                                        <img src="{{asset('assets/images/demo/1.png')}}" class="img-fluid" alt="image" >
+                                    <a href="{{asset('assets/images/smart_doc/1.png')}}" class="glightbox img-fluid" data-glightbox="type: image;">
+                                        <img src="{{asset('assets/images/smart_doc/1.png')}}" class="img-fluid" alt="image" >
                                     </a>
                                 </div>
                                 <div class="col-6 col-sm-3">
