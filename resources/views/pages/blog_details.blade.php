@@ -33,6 +33,7 @@
         <!-- Breadcrumb end -->
 
         <!-- Blog Details start -->
+        
         <div class="row">
             <div class="col-lg-8 col-xxl-8">
                 <div class="card">
@@ -40,27 +41,28 @@
                         <div class="post-div mb-3">
                             <div class="row g-2">
                                 <div class="col-12">
-                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/smart_doc/1.png')}}" class="img-responsive" alt="image" >
+                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/smart_doc/1.png')}}" class="img-fluid" alt="image" >
                                     
                                 </div>
+                                <h6>Cliquer sur les images en dessous pour visualiser</h6>
                                 <div class="col-6 col-sm-3">
-                                    <a href="{{asset('assets/images/smart_doc/1.png')}}" class="glightbox img-responsive" data-glightbox="type: image;">
-                                        <img src="{{asset('assets/images/smart_doc/1.png')}}" class="img-responsive" alt="image" >
+                                    <a href="{{asset('assets/images/smart_doc/1.png')}}" class="glightbox img-fluid" data-glightbox="type: image;">
+                                        <img src="{{asset('assets/images/smart_doc/1.png')}}" class="img-fluid" alt="image" >
                                     </a>
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <a href="{{asset('assets/images/smart_doc/2.png')}}" class="glightbox img-responsive" data-glightbox="type: image;">
-                                        <img src="{{asset('assets/images/smart_doc/2.png')}}" class="img-responsive" alt="image" >
+                                    <a href="{{asset('assets/images/smart_doc/2.png')}}" class="glightbox img-fluid" data-glightbox="type: image;">
+                                        <img src="{{asset('assets/images/smart_doc/2.png')}}" class="img-fluid" alt="image" >
                                     </a>
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <a href="{{asset('assets/images/smart_doc/3.png')}}" class="glightbox img-responsive" data-glightbox="type: image;">
-                                        <img src="{{asset('assets/images/smart_doc/3.png')}}" class="img-responsive" alt="image" >
+                                    <a href="{{asset('assets/images/smart_doc/3.png')}}" class="glightbox img-fluid" data-glightbox="type: image;">
+                                        <img src="{{asset('assets/images/smart_doc/3.png')}}" class="img-fluid" alt="image" >
                                     </a>
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <a href="{{asset('assets/images/smart_doc/4.png')}}" class="glightbox img-responsive" data-glightbox="type: image;">
-                                        <img src="{{asset('assets/images/smart_doc/4.png')}}" class="img-responsive" alt="image" >
+                                    <a href="{{asset('assets/images/smart_doc/4.png')}}" class="glightbox img-fluid" data-glightbox="type: image;">
+                                        <img src="{{asset('assets/images/smart_doc/4.png')}}" class="img-fluid" alt="image" >
                                     </a>
                                 </div>
                                 
