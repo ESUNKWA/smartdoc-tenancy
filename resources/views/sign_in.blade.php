@@ -8,7 +8,7 @@
     <div class="main-container">
         <!-- Body main section starts -->
         <div class="container">
-            <div class="row sign-in-content-bg" style="width: 900px; margin: auto;">
+            <div class="row sign-in-content-bg" {{-- style="width: 900px; margin: auto;" --}}>
                 <div class="col-lg-6 image-contentbox d-none d-lg-block">
                     <div class="form-container text-center">
                         <div class="signup-content mt-4 text-center">
