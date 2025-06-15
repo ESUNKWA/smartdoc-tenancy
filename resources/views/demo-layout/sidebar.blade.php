@@ -17,18 +17,13 @@
         <ul class="main-nav p-0 mt-2">
 
             <li class="no-sub">
-                <a class="" href="{{route('demo')}}">
-                    <i class="ph-duotone  ph-squares-four"></i> Voir la démo
-                </a>
-            </li>
-            <li class="no-sub">
                 <a class="" href="https://smartdoc.ekwatech.com">
-                    <i class="ph-duotone  ph-squares-four"></i> Retour à la page de connexion
+                    <i class="ti ti-chevrons-right f-s-20"></i> page de connexion
                 </a>
             </li>
              <li class="no-sub">
                 <a class="" href="https://ekwatech.com">
-                    <i class="ph-duotone  ph-squares-four"></i> Allez sur notre site web
+                    <i class="ti ti-chevrons-right f-s-20"></i> Allez sur notre site web
                 </a>
             </li>
             

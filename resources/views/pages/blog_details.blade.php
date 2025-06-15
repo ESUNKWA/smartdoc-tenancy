@@ -76,8 +76,6 @@
 @endsection
 
 @section('script')
-    <!--customizer-->
-    <div id="customizer"></div>
 
     <!-- Glightbox js -->
     <script src="{{asset('assets/vendor/glightbox/glightbox.min.js')}}"></script>
