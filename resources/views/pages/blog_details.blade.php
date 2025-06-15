@@ -41,7 +41,7 @@
                         <div class="post-div mb-3">
                             <div class="row g-2">
                                 <div class="col-12">
-                                    <img class="w-100 h-400 rounded" src="{{asset('assets/images/smart_doc/1.png')}}" class="img-fluid" alt="image" >
+                                    <img class="w-100 rounded" src="{{asset('assets/images/smart_doc/1.png')}}" class="img-fluid" alt="image" >
                                     
                                 </div>
                                 <h6>Cliquer sur les images en dessous pour visualiser</h6>
