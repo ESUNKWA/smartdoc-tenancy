@@ -202,7 +202,7 @@ class DossierController extends Controller
             }
 
             $dossier = Dossier::find($id);
-            
+
             $dossier->update([
                 'r_nom' => $request->r_nom,
                 'parent' => $request->parent,
@@ -210,7 +210,7 @@ class DossierController extends Controller
                 'r_description' => $request->description
             ]);
 
-            return back()->with("success", "Modification effectuée avec succès");
+            return redirect()->to('config/dossier');
 
         } catch (\Throwable $e) {
             throw $e;

@@ -21,7 +21,7 @@
                             <img src="{{asset('assets/images/smart_doc/logo_editik.png')}}" height="300" width="300" alt="" class="img-responsive">
                         </div>
 
-                        <small><b>Consulter et éditer vos états</b></small>
+                        <small><b>Gérer vos documents plus facilement</b></small>
                     </div>
 
                 </div>
