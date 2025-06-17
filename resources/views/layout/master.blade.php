@@ -20,7 +20,7 @@
     <!-- Loader end-->
 
     <!-- Menu Navigation start -->
-@include('layout.sidebar')
+@include('layout.sidebar-old')
 <!-- Menu Navigation end -->
 
 
