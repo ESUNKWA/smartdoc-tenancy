@@ -39,10 +39,13 @@
                                             <td class="text-center">
                                                 <div class="btn-group">
                                                     <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{ route('type-document.edit', ['type_document' => $type->id]) }}" data-bs-toggle="tooltip" title="Edit">
-                                                    <i class="fa fa-pencil-alt"></i>
+                                                        <i class="fa fa-pencil-alt"></i>
+                                                    </a>
+                                                    <a type="button" class="btn btn-light-primary icon-btn b-r-4 me-1" href="{{ route('form-fields.index', ['type_document' => $type->id]) }}" data-bs-toggle="tooltip" title="Edit">
+                                                        <i class="fa fa-file"></i>
                                                     </a>
                                                     <a type="button" class="btn btn-light-danger icon-btn b-r-4 delete-btn" data-bs-toggle="tooltip" title="Delete">
-                                                    <i class="fa fa-trash"></i>
+                                                        <i class="fa fa-trash"></i>
                                                     </a>
                                                 </div>
                                             </td>

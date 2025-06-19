@@ -6,8 +6,12 @@ use App\Models\User;
 use App\Models\Service;
 use App\Models\Document;
 use App\Models\Conteneur;
+use App\Models\FormField;
 use App\Models\DroitAcces;
+use App\Models\TypeDocument;
 use Illuminate\Http\Request;
+use App\Models\DocumentFieldValue;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -147,19 +151,25 @@ class DocumentController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
         try {
+
+            $types = TypeDocument::all();
+            $fields = null;
+            $type_id = $request->type_id;
+
+            if ($request->type_id) {
+                $fields = FormField::where('type_document_id', $request->type_id)->get();
+            }
+            //return view('pages.documents.create', compact('types', 'fields'));
 
             $dossiers = ( new DossierController )->list();
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
-            return view('pages.documents.add-document', [
-                'dossiers' => $dossiers,
-                'droits' => $droits,
-                'emplacements' => $emplacements,
+            
+            return view('pages.documents.add-document', compact('types', 'fields','dossiers', 'droits', 'emplacements', 'type_id'));
 
-            ]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
             dd($e->getMessage());
@@ -171,7 +181,11 @@ class DocumentController extends Controller
      */
     public function store(Request $request)
     {
+        
         try {
+
+            DB::beginTransaction();
+
             // Définir les règles de validation
             $rules = [
                 'libelle' => 'required|string|max:255',
@@ -217,7 +231,8 @@ class DocumentController extends Controller
             $seqence = $doc->generate_sequence_doc(intval($request->dossier));
             $numero = $doc->generate_num_doc(intval(json_decode($request->dossier)->id)).'-'.$seqence;
 
-            $user = Document::create([
+            $document = Document::create([
+                'document_type_id' => $request->type_id,
                 'r_libelle' => $request->libelle,
                 'r_chemin' => $filePath,
                 'r_version' => $seqence,
@@ -232,10 +247,20 @@ class DocumentController extends Controller
                 'r_conteneur' => $request->conteneur,
             ]);
 
+            foreach ($request->fields as $field_id => $value) {
+                DocumentFieldValue::create([
+                    'document_id' => $document->id,
+                    'form_field_id' => $field_id,
+                    'value' => $value,
+                ]);
+            }
+            DB::commit();
+
             return back()->with("success", "Enregistrement effectué avec succès");
 
         } catch (\Throwable $e) {
-            throw $e->getMessage();
+            DB::rollback();
+            return $e->getMessage();
         }
     }
 

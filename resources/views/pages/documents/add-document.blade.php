@@ -37,95 +37,139 @@
                         </div>
                     @endif
 
-
-                    <form class="row g-3 needs-validation" action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-
-                        <div class="col-md-4">
-                            <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
-                            <select class="select-basic-multiple-four w-100 select_primary form-control" id="dossier" name="dossier" style="width: 100%;" >
-                              <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
-                                @foreach ($dossiers as $dossier)
-                                    <option value="{{ $dossier }}" class="test" data-id="{{ $dossier }}">{{ $dossier->r_nom }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                                <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
-                                <select class="select-basic-multiple-four w-100 select_primary" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
-
-                                </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="libelle" name="libelle" placeholder="">
-
-                        </div>
-
-                        <div class="col-md-6">
-                            <label for="emplacement" class="form-label">Emplacement physique </label>
-                            <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
-                                <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
-                                @foreach ($emplacements as $emplacement)
-                                    <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-lg-6">
-                            <label class="form-label" for="conteneur">Conteneur <span class="text-danger">*</span></label>
-                            <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
-                            </select>
-
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label" for="fichier">Charger le document <span class="text-danger">*</span></label>
-                            <input type="file" class="form-control" id="fichier" name="fichier" placeholder="">
-
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label" for="version">Version <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="version" name="version" placeholder="version">
-
-                        </div>
-                        <div class="col-md-12">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" name="description"
-                                autocomplete="off" value=""></textarea>
-
-                        </div>
-
-                        <div class="col-lg-6">
-                                <label class="form-label">Accéssibilité</label>
-                                <div class="space-x-2">
-                                  <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
-                                    <label class="form-check-label" for="accessibilite1">Privé</label>
-                                  </div>
-                                  <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
-                                    <label class="form-check-label" for="accessibilite2">Public</label>
-                                  </div>
-                                </div>
-                        </div>
-                        <div class="col-lg-6">
-                                <label class="form-label">Droit d'accès au document</label>
-                                <div class="space-x-2">
-                                    @foreach ($droits as $droit)
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="checkbox" value="{{ $droit->id }}" id="droit-acces{{ $droit->id }}" name="droit_acces[]" @if ($droit->r_type_droit=='Lecture')
-                                                @checked(true)
-                                            @endif>
-                                            <label class="form-check-label text-{{ $droit->r_color }}" for="droit-acces{{ $droit->id }}">{{ $droit->r_type_droit }}</label>
-                                        </div>
-                                    @endforeach
-
-                                </div>
-                        </div>
-
-                        <div class="col-12">
-                            <button class="btn btn-primary" type="submit">Enregistrer</button>
-                        </div>
+                    <form action="{{ route('document.create') }}" method="GET">
+                        <label for="type" class="form-label">Type de document :</label>
+                        <select name="type_id" class="select2 form-select" onchange="this.form.submit()">
+                            <option value="">-- Types de documents --</option>
+                            @foreach($types as $type)
+                            <option value="{{ $type->id }}" {{ request('type_id') == $type->id ? 'selected' : '' }}>
+                                {{ $type->r_libelle }}
+                            </option>
+                            @endforeach
+                        </select>
                     </form>
+
+                    <hr>
+
+                    @if($fields)
+                        <form class="row g-3 needs-validation" action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <input type="hidden" name="type_id" value="{{ $type_id }}">
+
+                            @foreach($fields as $field)
+                                <div class="col-md-4 mb-0">
+                                    <label>{{ $field->label }}</label>
+                                    @switch($field->type)
+                                    @case('text')
+                                        <input type="text" name="fields[{{ $field->id }}]" class="form-control">
+                                        @break
+                                    @case('textarea')
+                                        <textarea name="fields[{{ $field->id }}]" class="form-control"></textarea>
+                                        @break
+                                    @case('date')
+                                        <input type="date" name="fields[{{ $field->id }}]" class="form-control">
+                                        @break
+                                    @case('number')
+                                        <input type="number" name="fields[{{ $field->id }}]" class="form-control">
+                                        @break
+                                    @case('select')
+                                        <select name="fields[{{ $field->id }}]" class="form-control">
+                                        @foreach(json_decode($field->options) as $option)
+                                            <option value="{{ $option }}">{{ $option }}</option>
+                                        @endforeach
+                                        </select>
+                                        @break
+                                    @endswitch
+                                </div>
+                            @endforeach
+
+                        
+                            <div class="col-md-4">
+                                <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
+                                <select class="select-basic-multiple-four w-100 select_primary form-control" id="dossier" name="dossier" style="width: 100%;" >
+                                <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
+                                    @foreach ($dossiers as $dossier)
+                                        <option value="{{ $dossier }}" class="test" data-id="{{ $dossier }}">{{ $dossier->r_nom }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                    <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
+                                    <select class="select-basic-multiple-four w-100 select_primary" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
+
+                                    </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="libelle" name="libelle" placeholder="">
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="emplacement" class="form-label">Emplacement physique </label>
+                                <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
+                                    <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
+                                    @foreach ($emplacements as $emplacement)
+                                        <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-lg-6">
+                                <label class="form-label" for="conteneur">Conteneur <span class="text-danger">*</span></label>
+                                <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
+                                </select>
+
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="fichier">Charger le document <span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="fichier" name="fichier" placeholder="">
+
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="version">Version <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="version" name="version" placeholder="version">
+
+                            </div>
+                            <div class="col-md-12">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description"
+                                    autocomplete="off" value=""></textarea>
+
+                            </div>
+
+                            <div class="col-lg-6">
+                                    <label class="form-label">Accéssibilité</label>
+                                    <div class="space-x-2">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
+                                        <label class="form-check-label" for="accessibilite1">Privé</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
+                                        <label class="form-check-label" for="accessibilite2">Public</label>
+                                    </div>
+                                    </div>
+                            </div>
+                            <div class="col-lg-6">
+                                    <label class="form-label">Droit d'accès au document</label>
+                                    <div class="space-x-2">
+                                        @foreach ($droits as $droit)
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox" value="{{ $droit->id }}" id="droit-acces{{ $droit->id }}" name="droit_acces[]" @if ($droit->r_type_droit=='Lecture')
+                                                    @checked(true)
+                                                @endif>
+                                                <label class="form-check-label text-{{ $droit->r_color }}" for="droit-acces{{ $droit->id }}">{{ $droit->r_type_droit }}</label>
+                                            </div>
+                                        @endforeach
+
+                                    </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary" type="submit">Enregistrer</button>
+                            </div>
+                        </form>
+                        @endif
                 </div>
             </div>
         </div>

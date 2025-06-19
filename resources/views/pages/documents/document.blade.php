@@ -40,9 +40,9 @@
                                 @csrf
                                 <div class="row">
 
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <label for="firstname" class="form-label">Services</label>
-                                        <select name="service_id" class="form-control">
+                                        <select name="service_id" class="select2 form-select">
                                             <option value="">---Sélectionner un service---</option>
                                             @foreach ($services as $service)
                                                 <option value="{{ $service->id }}" 
@@ -53,7 +53,7 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-md-4 mb-3">
+                                    <div class="col-md-3 mb-3">
                                         <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="dossier" name="dossier" data-placeholder="">
                                             <option value="0">--Selectionnez le dossier--</option>
@@ -62,14 +62,14 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-4 mb-3">
+                                    <div class="col-md-3 mb-3">
                                         <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
                                             <option value="0">--Selectionnez le sous-dossier--</option>
                                         </select>
                                     </div>
                                     
-                                    <div class="col-md-2" >
+                                    <div class="col-md-3" >
                                         <label class="form-label text-white" for="dossier">Recherche</label><br>
                                         <button type="submit" class="btn btn-primary btn-md"><i class="fa fa-search" ></i>&nbsp;Recherche</button>
                                     </div>

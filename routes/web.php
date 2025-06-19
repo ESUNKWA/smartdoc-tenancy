@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Dashboard;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FormFieldController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\users\usersController;
 use App\Http\Controllers\TypeDocumentController;
@@ -93,6 +94,19 @@ Route::get('/', function(){
 });
 
 Route::view('demo', 'pages.blog_details')->name('demo');
+Route::view('dynamik-form', 'pages.dynamique_forms.add_dynamik_forms')->name('demo');
+
+
+Route::prefix('document-types/{type_document}/form-fields')->group(function () {
+    Route::get('/', [FormFieldController::class, 'index'])->name('form-fields.index');
+    Route::get('/create', [FormFieldController::class, 'create'])->name('form-fields.create');
+    Route::post('/', [FormFieldController::class, 'store'])->name('form-fields.store');
+    Route::get('/{formField}/edit', [FormFieldController::class, 'edit'])->name('form-fields.edit');
+    Route::put('/{formField}', [FormFieldController::class, 'update'])->name('form-fields.update');
+    Route::delete('/{formField}', [FormFieldController::class, 'destroy'])->name('form-fields.destroy');
+
+});
+
 
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'store'])->name('login.store');

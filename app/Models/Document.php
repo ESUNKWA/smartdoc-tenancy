@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\User;
 use App\Models\Dossier;
 use App\Models\Conteneur;
+use App\Models\TypeDocument;
+use App\Models\DocumentFieldValue;
 use App\Models\EmplacementPhysique;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -51,4 +54,28 @@ class Document extends Model
         return $this->belongsTo(Dossier::class, 'r_dossier', 'id');
     }
 
+
+    /**
+     * Un document appartient à un type de document.
+     */
+    public function documentType()
+    {
+        return $this->belongsTo(TypeDocument::class);
+    }
+
+    /**
+     * Un document possède plusieurs valeurs de champs.
+     */
+    public function fieldValues()
+    {
+        return $this->hasMany(DocumentFieldValue::class);
+    }
+
+    /**
+     * (Optionnel) Le propriétaire du document
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -7,7 +7,7 @@ use App\Models\Conteneur;
 
 class EmplacementPhysique extends Model
 {
-    protected $table = 't_emplacements_physiques';
+    protected $table = 't_rayons';
     protected $fillable = ['r_nom', 'r_type', 'r_localisation'];
 
     // Déclare une relation "one-to-many" avec les enfants
