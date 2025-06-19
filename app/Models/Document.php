@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Dossier;
 use App\Models\Conteneur;
@@ -30,8 +31,23 @@ class Document extends Model
         'r_accessibilite',
         'r_status',
         'r_emplacement',
-        'r_conteneur'
+        'r_conteneur',
+        'document_type_id',
+        'date_conservation_fin',
     ];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($document) {
+            $type = TypeDocument::find($document->document_type_id);
+   
+            if ($type && $type->r_duree_conservation) {
+                $document->date_conservation_fin = Carbon::now()->addMonths($type->r_duree_conservation);
+            }
+        });
+    }
 
     // Déclare une relation "one-to-many" avec les enfants
     public function partage()

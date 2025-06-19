@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class TypeDocument extends Model
 {
-     protected $fillable = ['r_libelle', 'r_description'];
+    protected $table = 't_type_documents';
+     protected $fillable = ['r_libelle', 'r_description', 'r_duree_conservation'];
 
       /**
      * Un type de document a plusieurs champs dynamiques.

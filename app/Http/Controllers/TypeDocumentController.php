@@ -17,7 +17,7 @@ class TypeDocumentController extends Controller
     }
 
     public function store(Request $request) {
-        $request->validate(['r_libelle' => 'required|unique:type_documents']);
+        $request->validate(['r_libelle' => 'required|unique:t_type_documents']);
         TypeDocument::create($request->all());
         return back()->with("success", "Enregistrement effectué avec succès");
     }
@@ -28,7 +28,7 @@ class TypeDocumentController extends Controller
     }
 
     public function update(Request $request, TypeDocument $type_document) {
-        $request->validate(['r_libelle' => 'required|unique:type_documents,r_libelle,' . $type_document->id]);
+        $request->validate(['r_libelle' => 'required|unique:t_type_documents,r_libelle,' . $type_document->id]);
         $type_document->update($request->all());
         return back()->with("success", "Modification effectués avec succès");
     }

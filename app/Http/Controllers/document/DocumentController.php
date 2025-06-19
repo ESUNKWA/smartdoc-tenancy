@@ -231,8 +231,9 @@ class DocumentController extends Controller
             $seqence = $doc->generate_sequence_doc(intval($request->dossier));
             $numero = $doc->generate_num_doc(intval(json_decode($request->dossier)->id)).'-'.$seqence;
 
+
             $document = Document::create([
-                'document_type_id' => $request->type_id,
+                'document_type_id' => intval($request->type_id),
                 'r_libelle' => $request->libelle,
                 'r_chemin' => $filePath,
                 'r_version' => $seqence,
@@ -246,7 +247,7 @@ class DocumentController extends Controller
                 'r_emplacement' => json_decode($request->emplacement)->id,
                 'r_conteneur' => $request->conteneur,
             ]);
-
+           
             foreach ($request->fields as $field_id => $value) {
                 DocumentFieldValue::create([
                     'document_id' => $document->id,
@@ -254,6 +255,14 @@ class DocumentController extends Controller
                     'value' => $value,
                 ]);
             }
+
+            DB::select("
+            UPDATE t_documents SET search_vector = 
+            setweight(to_tsvector('french', coalesce(r_libelle, '')), 'A') ||
+            setweight(to_tsvector('french', coalesce(r_nom_fichier, '')), 'B') ||
+            setweight(to_tsvector('french', coalesce(date_conservation_fin::text, '')), 'B') ||
+            setweight(to_tsvector('french', coalesce(r_description, '')), 'B');");
+
             DB::commit();
 
             return back()->with("success", "Enregistrement effectué avec succès");

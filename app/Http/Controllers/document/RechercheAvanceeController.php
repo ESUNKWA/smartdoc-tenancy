@@ -44,10 +44,34 @@ class RechercheAvanceeController extends Controller
 
             $searchTerm = $request->libelle;
 
-            $documents = Document::with('emplacement', 'conteneur')
-            ->where(DB::raw('LOWER(r_libelle)'), 'LIKE', '%' . strtolower($searchTerm) . '%') // LIKE insensible à la casse
-            ->whereBetween('created_at', ['2024-01-01', '2025-12-31']) // Filtrage entre deux dates
-            ->get();
+            $documents = Document::with(['emplacement', 'conteneur', 'documentType'])
+                ->whereRaw("search_vector @@ plainto_tsquery('french', ?)", [$searchTerm])
+                ->orWhereHas('fieldValues', function ($query) use ($searchTerm) {
+                     $query->where('value', 'ILIKE', "%$searchTerm%");
+                })
+                ->orWhereHas('documentType', function ($query) use ($searchTerm) {
+                    $query->where('r_libelle', 'ILIKE', "%$searchTerm%");
+                })
+                ->get();
+
+
+           /* $documents = DB::select("
+                SELECT DISTINCT d.*
+                FROM t_documents d
+                JOIN t_type_documents dt ON d.document_type_id = dt.id
+                JOIN document_field_values dfv ON dfv.document_id = d.id
+                WHERE 
+                    d.search_vector @@ plainto_tsquery('french', ?) OR
+                    dt.r_libelle ILIKE ? OR
+                    dfv.value ILIKE ?
+            ", [
+                $searchTerm, 
+                "%$searchTerm%", 
+                "%$searchTerm%"
+            ]); */
+
+
+
 
             return view('pages.documents.recherche-document', [
                 'documents' => $documents,
@@ -55,7 +79,7 @@ class RechercheAvanceeController extends Controller
             ]);
 
         } catch (\Throwable $e) {
-            throw $e->getMessag();
+            return $e->getMessage();
         }
     }
 
@@ -116,7 +140,7 @@ class RechercheAvanceeController extends Controller
             }
 
         } catch (\Throwable $th) {
-            throw $th;
+            return $th;
         }
     }
 

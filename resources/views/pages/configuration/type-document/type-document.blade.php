@@ -26,6 +26,7 @@
                                 <thead>
                                 <tr>
                                     <th>Libellé</th>
+                                    <th>Durée de conservation</th>
                                     <th>Description</th>
                                     <th style="width: 15%;">Action</th>
                                 </tr>
@@ -34,6 +35,7 @@
                                     @foreach ($types as $type)
                                         <tr>
                                             <td>{{ $type->r_libelle }}</td>
+                                            <td>  {{  $type->r_duree_conservation }} mois</td>
                                             <td class="fw-semibold">{{ $type->r_description }}</td>
 
                                             <td class="text-center">
