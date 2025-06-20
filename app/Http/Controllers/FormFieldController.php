@@ -12,12 +12,12 @@ class FormFieldController extends Controller
             'text','textarea','date','number','select', 'boolean', 'checkbox', 'radio'
         ];
     // Affiche la liste des champs pour un type de document
-    public function index($documentTypeId)
+    public function index(int $documentTypeId)
     {
-        
         $documentType = TypeDocument::with('formFields')->findOrFail($documentTypeId);
         $typeFields = $this->typeFields;
-        return view('pages.dynamique_forms.form_fields', compact('documentType', 'typeFields'));
+        $formfield = null;
+        return view('pages.dynamique_forms.form_fields', compact('documentType', 'typeFields', 'formfield'));
     }
 
     // Formulaire de création d’un champ
@@ -53,10 +53,10 @@ class FormFieldController extends Controller
     public function edit($documentTypeId, $fieldId)
     {
         $documentType = TypeDocument::findOrFail($documentTypeId);
-        $field = FormField::findOrFail($fieldId);
+        $formfield = FormField::findOrFail($fieldId);
         $typeFields = $this->typeFields;
      
-        return view('pages.dynamique_forms.form_fields', compact('documentType', 'field', 'typeFields'));
+        return view('pages.dynamique_forms.form_fields', compact('documentType', 'formfield', 'typeFields'));
     }
 
     // Mise à jour d’un champ

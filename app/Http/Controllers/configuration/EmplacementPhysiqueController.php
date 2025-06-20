@@ -41,7 +41,7 @@ class EmplacementPhysiqueController extends Controller
     public function create()
     {
         try {
-            $title = 'Saisie un nouveau emplacement physique';
+            $title = 'Saisie un nouveau rayon';
             return view('pages.configuration.emplacement-physique.form-emplacement-physique', [
                 'emplacement' => null,
                 'title' => $title
@@ -107,7 +107,7 @@ class EmplacementPhysiqueController extends Controller
     public function edit(int $id)
     {
         try {
-            $title = 'Modification de l\'emplacement physique ';
+            $title = 'Modification du rayon';
             $emplacement = EmplacementPhysique::find($id);
             return view('pages.configuration.emplacement-physique.form-emplacement-physique', [
                 'emplacement' => $emplacement,

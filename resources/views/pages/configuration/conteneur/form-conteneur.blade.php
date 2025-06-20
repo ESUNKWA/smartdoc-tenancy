@@ -49,7 +49,7 @@
                                 autocomplete="off"  value="{{ old('r_nom', optional($conteneur)->r_nom) }}" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="r_emplacement" class="form-label">Emplacement physique </label>
+                            <label for="r_emplacement" class="form-label">Rayon</label>
                             <select class="select-basic-multiple-four w-100 select_primary " id="r_emplacement" name="r_emplacement" style="width: 100%;" data-placeholder="">
                                 <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                   @foreach ($emplacementPhysique as $value)

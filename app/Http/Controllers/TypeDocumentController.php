@@ -13,7 +13,7 @@ class TypeDocumentController extends Controller
     }
 
     public function create() {
-        return view('pages.configuration.type-document.form-type-document', ['type_document' => null]);
+        return view('pages.configuration.type-document.form-type-document', ['type_document' => null, 'title' => 'Saisir un nouveau type de document']);
     }
 
     public function store(Request $request) {
@@ -23,8 +23,9 @@ class TypeDocumentController extends Controller
     }
 
     public function edit(TypeDocument $type_document) {
-   
-        return view('pages.configuration.type-document.form-type-document', compact('type_document'));
+        
+        $title = 'Modifier le type de document ' .$type_document->r_libelle;
+        return view('pages.configuration.type-document.form-type-document', compact('type_document', 'title'));
     }
 
     public function update(Request $request, TypeDocument $type_document) {

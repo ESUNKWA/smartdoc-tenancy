@@ -78,14 +78,31 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/view/document/{id_document}/{search}', [RechercheAvanceeController::class, 'show_document'])->name('document.view');
 
     //Partage
-    Route::post('/document/partage', [PartageDocController::class, 'store'])->name('partage.document');
+   /*  Route::post('/document/partage', [PartageDocController::class, 'store'])->name('partage.document');
     Route::get('/document/partage', [PartageDocController::class, 'index'])->name('show.partage.document');
     Route::get('/document/partager/check', [PartageDocController::class, 'documentPartages'])->name('check.document.partage');
     Route::get('/document/traitement/{id_document}', [PartageDocController::class, 'show'])->name('traitement.document');
-
+ */
     //Validation doc partagés
     Route::post('/document/validate', [ValidationDocController::class, 'validation'])->name('validation.document.partager');
 
+    Route::prefix('document/')->group(function () {
+        Route::post('/partage', [PartageDocController::class, 'store'])->name('partage.document');
+        Route::get('/partage', [PartageDocController::class, 'index'])->name('show.partage.document');
+        Route::get('/partager/check', [PartageDocController::class, 'documentPartages'])->name('check.document.partage');
+        Route::get('/traitement/{id_document}', [PartageDocController::class, 'show'])->name('traitement.document');
+
+    });
+
+    Route::prefix('types-documents/{type_document}/form-fields')->group(function () {
+        Route::get('/', [FormFieldController::class, 'index'])->name('form-fields.index');
+        Route::get('/create', [FormFieldController::class, 'create'])->name('form-fields.create');
+        Route::post('/', [FormFieldController::class, 'store'])->name('form-fields.store');
+        Route::get('/{formField}/edit', [FormFieldController::class, 'edit'])->name('form-fields.edit');
+        Route::put('/{formField}', [FormFieldController::class, 'update'])->name('form-fields.update');
+        Route::delete('/{formField}', [FormFieldController::class, 'destroy'])->name('form-fields.destroy');
+
+    });
 
 });
 
@@ -97,15 +114,7 @@ Route::view('demo', 'pages.blog_details')->name('demo');
 Route::view('dynamik-form', 'pages.dynamique_forms.add_dynamik_forms')->name('demo');
 
 
-Route::prefix('document-types/{type_document}/form-fields')->group(function () {
-    Route::get('/', [FormFieldController::class, 'index'])->name('form-fields.index');
-    Route::get('/create', [FormFieldController::class, 'create'])->name('form-fields.create');
-    Route::post('/', [FormFieldController::class, 'store'])->name('form-fields.store');
-    Route::get('/{formField}/edit', [FormFieldController::class, 'edit'])->name('form-fields.edit');
-    Route::put('/{formField}', [FormFieldController::class, 'update'])->name('form-fields.update');
-    Route::delete('/{formField}', [FormFieldController::class, 'destroy'])->name('form-fields.destroy');
 
-});
 
 
 Route::get('/login', [LoginController::class, 'index'])->name('login');

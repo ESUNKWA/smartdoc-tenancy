@@ -61,11 +61,11 @@
                        
                             <h2>Ajouter un champ pour le type : {{ $documentType->r_libelle }}</h2>
                             
-                            @if ($field)
+                            @if ($formfield == null)
                                 <form class="row g-3 needs-validation" action="{{ route('form-fields.store', $documentType->id) }}" 
                                 method="POST" novalidate> 
                             @else   
-                                <form action="{{ route('form-fields.update', [$documentType->id, $field->id]) }}" method="POST">
+                                <form action="{{ route('form-fields.update', [$documentType->id, $formfield->id]) }}" method="POST">
                                     @method('PUT')
                             @endif
                               
@@ -76,19 +76,19 @@
                                 <div class="col-md-12">
                                     <label for="label" class="form-label">Label</label>
                                     <input type="text" class="form-control" id="label" name="label"
-                                        autocomplete="off"  value="{{ old('label', optional($field)->label) }}" required>
+                                        autocomplete="off"  value="{{ old('label', optional($formfield)->label) }}" required>
                                 </div>
                                 <div class="col-md-12">
                                     <label for="name" class="form-label">Nom du champ</label>
                                     <input type="text" class="form-control" id="name" name="name"
-                                        autocomplete="off"  value="{{ old('name', optional($field)->name) }}" required>
+                                        autocomplete="off"  value="{{ old('name', optional($formfield)->name) }}" required>
                                 </div>
                                 <div class="col-md-12">
                                     <label for="firstname" class="form-label">Type</label>
                                     <select name="type" id="type" class="select2 form-select" required onchange="toggleOptions()">
                                         <option value="">---Sélectionner le type---</option>
                                         @foreach ($typeFields as $typeField)
-                                            <option value="{{ $typeField }}" @isset($field)  {{ $field->type == $typeField ? 'selected' : '' }}  @endisset  >
+                                            <option value="{{ $typeField }}" @isset($formfield)  {{ $formfield->type == $typeField ? 'selected' : '' }}  @endisset  >
                                                 {{ $typeField }}
                                             </option>
                                         @endforeach

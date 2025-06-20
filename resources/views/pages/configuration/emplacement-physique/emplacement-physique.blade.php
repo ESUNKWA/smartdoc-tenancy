@@ -26,7 +26,6 @@
                                 <thead>
                                 <tr>
                                     <th>Nom</th>
-                                    <th>Type</th>
                                     <th>Localisation</th>
                                     <th style="width: 15%;">Action</th>
                                 </tr>
@@ -35,7 +34,6 @@
                                     @foreach ($emplacementPhysique as $emplacement)
                                         <tr>
                                             <td>{{ $emplacement->r_nom }}</td>
-                                            <td class="fw-semibold">{{ $emplacement->r_type }}</td>
                                             <td class="fw-semibold">{{ $emplacement->r_localisation }}</td>
 
                                             <td class="text-center">

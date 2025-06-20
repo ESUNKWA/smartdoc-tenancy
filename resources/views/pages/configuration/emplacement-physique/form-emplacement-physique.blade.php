@@ -48,18 +48,11 @@
                             <input type="text" class="form-control" id="r_nom" name="r_nom"
                                 autocomplete="off"  value="{{ old('r_nom', optional($emplacement)->r_nom) }}" required>
                         </div>
-                        <div class="col-md-12">
-                            <label for="type" class="form-label">Type</label>
-                            <select class="select-basic-multiple-four w-100 select_primary " id="type" name="type" style="width: 100%;" data-placeholder="">
-                                <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
-                                <option value="salle" {{ old('r_nom', optional($emplacement)->r_type) == 'salle' ? 'selected' : '' }}>Salle</option>
-                                <option value="etagere" {{ old('r_nom', optional($emplacement)->r_type) == 'etagere' ? 'selected' : '' }}>Etagère</option>
-                            </select>
-                        </div>
+                        
                         <div class="col-md-12">
                             <label for="localisation" class="form-label">Localisation</label>
                             <textarea class="form-control" id="localisation" name="localisation"
-                                autocomplete="off" value="{{ old('localisation', optional($emplacement)->r_localisation) }}"></textarea>
+                                autocomplete="off" value="{{ old('localisation', optional($emplacement)->localisation) }}"></textarea>
 
                         </div>
                         <div class="col-12">

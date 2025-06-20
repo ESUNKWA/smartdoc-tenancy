@@ -12,7 +12,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header d-flex flex-column gap-2">
-                    <h5>Saisie un nouveau type de document</h5>
+                    <h5>{{$title}}</h5>
 
                 </div>
                 <div class="card-body">
