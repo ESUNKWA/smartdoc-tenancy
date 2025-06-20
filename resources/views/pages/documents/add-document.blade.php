@@ -49,7 +49,8 @@
                         </select>
                     </form>
 
-                    <hr>
+                  <br>
+                  <br>
 
                     @if($fields)
                         <form class="row g-3 needs-validation" action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
@@ -101,12 +102,12 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="libelle" name="libelle" placeholder="">
+                                <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
 
                             </div>
 
-                            <div class="col-md-6">
-                                <label for="emplacement" class="form-label">Emplacement physique </label>
+                            <div class="col-md-4">
+                                <label for="emplacement" class="form-label">Rayon </label>
                                 <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($emplacements as $emplacement)
@@ -114,20 +115,15 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-lg-6">
-                                <label class="form-label" for="conteneur">Conteneur <span class="text-danger">*</span></label>
+                            <div class="col-lg-4">
+                                <label class="form-label" for="conteneur">Boîte d'archive <span class="text-danger">*</span></label>
                                 <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
                                 </select>
 
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label class="form-label" for="fichier">Charger le document <span class="text-danger">*</span></label>
                                 <input type="file" class="form-control" id="fichier" name="fichier" placeholder="">
-
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="version">Version <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="version" name="version" placeholder="version">
 
                             </div>
                             <div class="col-md-12">
@@ -137,7 +133,7 @@
 
                             </div>
 
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                     <label class="form-label">Accéssibilité</label>
                                     <div class="space-x-2">
                                     <div class="form-check form-check-inline">

@@ -193,7 +193,7 @@
 
                                                                         <div class="clearfix">&nbsp;</div>
 
-                                                                        <span class="fs-sm fw-medium text-muted" ><i class="fa fa-align-justify"></i> &nbsp;Emplacement:</span>
+                                                                        <span class="fs-sm fw-medium text-muted" ><i class="fa fa-align-justify"></i> &nbsp;Rayon:</span>
                                                                         <div class="fw-semibold mb-1">
                                                                             @isset($conteneur)
                                                                                 {{ $conteneur->emplacement_physqiue->r_nom }}
@@ -202,7 +202,7 @@
 
                                                                         <div class="clearfix">&nbsp;</div>
 
-                                                                        <span class="fs-sm fw-medium text-muted" ><i class="fa fa-folder-open"></i> &nbsp;Conteneur:</span>
+                                                                        <span class="fs-sm fw-medium text-muted" ><i class="fa fa-folder-open"></i> &nbsp;Boîte d'archive:</span>
                                                                         <div class="fw-semibold mb-1">
                                                                             @isset($conteneur)
                                                                                 {{ $conteneur->r_nom }}

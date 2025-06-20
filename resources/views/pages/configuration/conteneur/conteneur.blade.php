@@ -26,7 +26,7 @@
                                 <thead>
                                 <tr>
                                     <th>Nom</th>
-                                    <th>Emplacement</th>
+                                    <th>Rayon</th>
                                     <th>Description</th>
                                     <th style="width: 15%;">Action</th>
                                 </tr>

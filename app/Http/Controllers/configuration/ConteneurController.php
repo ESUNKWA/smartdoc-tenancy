@@ -102,8 +102,8 @@ class ConteneurController extends Controller
     public function edit(Conteneur $id)
     {
         try {
-            $title = 'Modification du conteneur ';
-            $conteneur = Conteneur::find($id)->first();
+            $title = 'Modification du conteneur '.$id->r_nom;
+            $conteneur = $id; //Conteneur::find($id)->first();
             $emplacementPhysique = (new EmplacementPhysiqueController)->list();
             return view('pages.configuration.conteneur.form-conteneur', [
                 'conteneur' => $conteneur,
