@@ -100,8 +100,9 @@ class DocumentController extends Controller
             $dossiersByService = (new DossierController)->list2(Auth::user()->service_id, $id_dossier,$id_sousdossier);
             $allDossiers = (new DossierController)->list();
             
-            $documents  = Document::where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
-            
+            //$documents  = Document::where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
+            $documents  = Document::with('documentType')->where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
+           
             $tab = [
                 'documents' => $documents,
                 'dossiers' => $dossiersByService,

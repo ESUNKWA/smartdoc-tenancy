@@ -38,12 +38,11 @@
 
                             <form class="row app-form row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('list_docs_by_dossier') }}" method="GET">
                                 @csrf
-                                <div class="row">
 
                                     <div class="col-md-3">
                                         <label for="firstname" class="form-label">Services</label>
                                         <select name="service_id" class="select2 form-select">
-                                            <option value="">---Sélectionner un service---</option>
+                                            <option >---Sélectionner un service---</option>
                                             @foreach ($services as $service)
                                                 <option value="{{ $service->id }}" 
                                                     {{ Auth::user()->service_id == $service->id ? 'selected' : '' }} >
@@ -53,16 +52,16 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-md-3 mb-3">
+                                    <div class="col-md-3 mb-0">
                                         <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="dossier" name="dossier" data-placeholder="">
-                                            <option value="0">--Selectionnez le dossier--</option>
+                                            <option>--Selectionnez le dossier--</option>
                                             @foreach ($allDossiers as $dossier)
                                                 <option value="{{ $dossier }}" {{ $dossier->id == $selectedDossier ? 'selected' : ''}}>{{ $dossier->r_nom }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-md-3 mb-3">
+                                    <div class="col-md-3 mb-0">
                                         <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
                                             <option value="0">--Selectionnez le sous-dossier--</option>
@@ -73,7 +72,7 @@
                                         <label class="form-label text-white" for="dossier">Recherche</label><br>
                                         <button type="submit" class="btn btn-primary btn-md"><i class="fa fa-search" ></i>&nbsp;Recherche</button>
                                     </div>
-                                </div>
+                              
                             </form>
                         </div>
 
@@ -309,6 +308,9 @@
                             <div class="col-lg-12 mb-4">
                                 <label class="form-label" for="document_id">document</label>
                                 <input class="form-control" type="text" name="document_id" id="document_id" value="{{ $current_file['id'] }}">
+                                <input class="form-control" type="text" name="document_path" id="document_path" value="{{ $current_file['r_chemin'] }}">
+                                <input class="form-control" type="text" name="document_libelle" id="document_libelle" value="{{ $current_file['r_libelle'] }}">
+                                <input class="form-control" type="text" name="document_type" id="document_type" value="{{ $current_file['documentType']->r_libelle }}">
                             </div>
                         </div>
                         <div class="row">

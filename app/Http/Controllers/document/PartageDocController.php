@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers\document;
 
+use App\Models\User;
 use App\Models\Partage;
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Document;
 use App\Models\Conteneur;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Validator;
 
 class PartageDocController extends Controller
 {
@@ -47,6 +49,26 @@ class PartageDocController extends Controller
      */
     public function store(Request $request)
     {
+
+        $destinataire = User::find($request->user);
+        $emetteur = Auth::user()->name.' '.Auth::user()->firstname;
+        $message = <<<EOT
+        Bonjour ,
+
+        Vous avez reçu un nouveau document intitulé **{$request->document_libelle}** dans votre espace GED pour action.
+
+        📌 Détails :
+        - Référence : {$request->document_libelle}
+        - Type de document : {$request->document_type}
+        - Envoyé par : {$emetteur}
+        - Date de réception :
+
+        ✅ Action requise : {$request->commentaire}
+
+        ➡️ Vous pouvez y accéder directement via le lien ci-dessous :
+
+        EOT;
+
         try {
             // Définir les règles de validation
             $rules = [
@@ -77,6 +99,15 @@ class PartageDocController extends Controller
                 'r_destinataire' => $request->user,
                 'r_document' => $request->document_id,
                 'r_commentaire' => $request->commentaire
+            ]);
+
+            
+
+
+            $response = Http::post('https://sendmail.ekwatech.com/api/send-mail', [ // Remplace par l'URL de l'API réelle
+                'recipients' => [$destinataire->email],
+                'subject' => '🔔 Nouveau document à traiter dans votre espace GED',
+                'body' => $message,
             ]);
 
             return back()->with("success", "Document partagé avec succès");

@@ -169,10 +169,11 @@ class usersController extends Controller
 
             $user->update([
                 'name' => $request->username,
+                'firstname' => $request->firstname,
                 'service_id' => $request->service_id
             ]);
 
-            return redirect()->to('config/dossier');
+            return redirect()->to('users/list');
             return back()->with("success", "Modification effectuée avec succès");
 
         } catch (\Throwable $e) {
