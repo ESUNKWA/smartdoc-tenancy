@@ -55,7 +55,7 @@
                                     <div class="col-md-3 mb-0">
                                         <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="dossier" name="dossier" data-placeholder="">
-                                            <option>--Selectionnez le dossier--</option>
+                                            <option value="0" >--Selectionnez le dossier--</option>
                                             @foreach ($allDossiers as $dossier)
                                                 <option value="{{ $dossier }}" {{ $dossier->id == $selectedDossier ? 'selected' : ''}}>{{ $dossier->r_nom }}</option>
                                             @endforeach
