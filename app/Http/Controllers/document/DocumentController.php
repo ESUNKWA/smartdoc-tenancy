@@ -185,6 +185,8 @@ class DocumentController extends Controller
         
         try {
 
+            dd($request->all());
+            
             DB::beginTransaction();
 
             // Définir les règles de validation
@@ -209,13 +211,16 @@ class DocumentController extends Controller
 
             // Créer une instance de Validator
             $validator = Validator::make($request->all(), $rules, $messages);
-
+ 
             // Vérifier si la validation échoue
             if ($validator->fails()) {
                 return redirect()->back()
                     ->withErrors($validator) // Retourne les erreurs
                     ->withInput(); // Garde les anciennes valeurs
             }
+
+
+           
 
             $folder = json_decode($request->dossier)->id;
             $checkboxValues = $request->input('droit_acces', []);
@@ -270,7 +275,7 @@ class DocumentController extends Controller
 
         } catch (\Throwable $e) {
             DB::rollback();
-            return $e->getMessage();
+            dd($e->getMessage());
         }
     }
 

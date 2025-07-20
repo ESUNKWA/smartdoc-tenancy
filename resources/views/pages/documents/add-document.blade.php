@@ -38,8 +38,9 @@
                     @endif
 
                     <form action="{{ route('document.create') }}" method="GET">
+                        @csrf
                         <label for="type" class="form-label">Type de document :</label>
-                        <select name="type_id" class="select2 form-select" onchange="this.form.submit()">
+                        <select name="type_id" class="select-basic-multiple-four w-100 select_primary" onchange="this.form.submit()">
                             <option value="">-- Types de documents --</option>
                             @foreach($types as $type)
                             <option value="{{ $type->id }}" {{ request('type_id') == $type->id ? 'selected' : '' }}>
@@ -52,14 +53,15 @@
                   <br>
                   <br>
 
+                  
                     @if($fields)
-                        <form class="row g-3 needs-validation" action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
+                        <form class="row g-3 needs-validation " action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <input type="hidden" name="type_id" value="{{ $type_id }}">
 
                             @foreach($fields as $field)
-                                <div class="col-md-4 mb-0">
-                                    <label>{{ $field->label }}</label>
+                                <div class="col-md-4 mb-3">
+                                    <label class="fw-bold" >{{ $field->label }}</label>
                                     @switch($field->type)
                                     @case('text')
                                         <input type="text" name="fields[{{ $field->id }}]" class="form-control">
@@ -165,7 +167,7 @@
                                 <button class="btn btn-primary" type="submit">Enregistrer</button>
                             </div>
                         </form>
-                        @endif
+                    @endif
                 </div>
             </div>
         </div>

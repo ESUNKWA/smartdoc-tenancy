@@ -12,16 +12,17 @@
                 <div class="col-lg-2"></div>
                 <div class="col-md-8">
                     <div class="row sign-in-content-bg">
-                        <div class="col-lg-6 image-contentbox d-lg-block">
+                        <div class="col-sm-6 image-contentbox d-lg-block">
                             <div class="form-container text-center">
                                 <div class="signup-content mt-4 text-center">
                                     <span>
-                                        <h1>Smart-doc</h1>
+                                        <h6 style="text-transform: uppercase;"> Smart-doc</h6>
+                                        <span>Gérer vos documents avec facilité</span>
                                     </span>
                                 </div>
 
                                 <div class="signup-bg-img">
-                                    <img src="{{asset('assets/images/smart_doc/logo_editik.png')}}" height="300" width="300" alt="" class="img-responsive">
+                                    <img src="{{asset('assets/images/smart_doc/logo_editik.png')}}" height="250" width="250" alt="" class="img-responsive">
                                 </div>
 
                                 <small><b>Centralisez, gérez, retrouvez vos documents en un clic.</b></small>
@@ -31,7 +32,7 @@
                             </div>
 
                         </div>
-                        <div class="col-lg-6 form-contentbox">
+                        <div class="col-md-6 col-sm-6 form-contentbox">
                             <div class="form-container">
 
                                 @if (session('success'))
@@ -58,7 +59,7 @@
                                         <div class="col-12">
                                             <div class="mb-5 text-center">
                                                 <h3 class="text-primary f-w-600">Bienvenue sur Smart-doc</h3>
-                                                <p>Connectez-vous avec vos données que vous avez saisies lors de votre inscription</p>
+                                                <p>Connectez-vous avec vos identifiants</p>
                                             </div>
                                         </div>
                                         <div class="col-12">
