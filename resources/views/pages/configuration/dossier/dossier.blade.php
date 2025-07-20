@@ -21,8 +21,61 @@
                         <a href="{{ route('dossier.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
                     </div>
                     <div class="card-body p-0">
-                        <div class="app-datatable-default overflow-auto">
-                            <table id="example" class="display app-data-table default-data-table">
+
+                            <div class="row">
+                                @foreach($dossiers as $dossier)
+                                    <div class="col-sm-2 col-xl-2 col-xxl-2 m-2">
+                                        <div class="card">
+                                            <div class="card-body folder-card">
+                                                <div class="starreddiv favBtn">
+                                                    <i class="ph-bold  ph-star text-warning f-s-18 fav-icon"></i>
+                                                </div>
+
+                                                <div class="dropdown folder-dropdown">
+                                                    <a class="" role="button" data-bs-toggle="dropdown"
+                                                        aria-expanded="true">
+                                                        <i class="ti ti-dots-vertical"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        @foreach($dossier->children as $key => $value)
+                                                            <li><a class="dropdown-item view-item-btn"
+                                                                href=""><i
+                                                                    class="ti ti-folder text-primary"></i>
+                                                                {{$value->r_nom}}</a></li>
+                                                        @endforeach
+                                                        
+                                                        <hr>
+
+                                                        <li><a class="dropdown-item delete-btn" href=""
+                                                                data-bs-toggle="modal" role="button"><i
+                                                                    class="ti ti-trash text-danger"></i> Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                                <a href="">
+                                                    <div class="fileimage">
+                                                        <img src="{{asset('../assets/images/icons/folder.png')}}" alt=""
+                                                                class="img-fluid">
+                                                        <p class="mb-0 f-s-16 text-center">{{$dossier->r_nom}}</p>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between mt-2">
+                                                        @if ($dossier->parents)
+                                                            <h6>{{$dossier->parents['r_nom']}}</h6>
+                                                        @endif
+                                                    </div>
+                                                </a>
+
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            
+
+                            {{-- <table hidden id="example" class="display app-data-table default-data-table">
                                 <thead>
                                 <tr>
                                     <th>Nom du dossier</th>
@@ -56,8 +109,8 @@
                                     @endforeach
 
                                 </tbody>
-                            </table>
-                        </div>
+                            </table> --}}
+                 
                     </div>
                 </div>
             </div>

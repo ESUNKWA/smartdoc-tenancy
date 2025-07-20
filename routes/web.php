@@ -65,7 +65,8 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/config/conteneur/update/{id}', [ConteneurController::class, 'update'])->name('conteneur.update');
 
     Route::get('/document', [DocumentController::class, 'index'])->name('document.list');
-    Route::get('/document/create', [DocumentController::class, 'create'])->name('document.create');
+    Route::get('/document/create/step1', [DocumentController::class, 'create_step1'])->name('document.create.step1');
+    Route::get('/document/create/{dossier}', [DocumentController::class, 'create'])->name('document.create');
     Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
     Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
     Route::get('/document/edit/{document}', [DocumentController::class, 'edit'])->name('document.edit');

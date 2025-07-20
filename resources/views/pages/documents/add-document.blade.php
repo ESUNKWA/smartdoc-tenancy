@@ -7,6 +7,7 @@
 
 <div class="container-fluid">
 
+    
     <!-- Form Validation start -->
     <div class="row">
         <div class="col-12">
@@ -37,7 +38,33 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('document.create') }}" method="GET">
+                    
+
+                    <!-- Breadcrumb start -->
+                    <div class="row m-1">
+                        <div class="col-12 ">
+                            <ul class="app-line-breadcrumbs mb-3">
+                                <li class="">
+                                    <a href="{{ route('document.create.step1') }}" class="f-s-14 f-w-500">
+                                        <span>
+                                            <i class="ti ti-folder text-warning f-s-24"></i>
+                                            @if($current_dossier->parents !== null)
+                                                 {{$current_dossier->parents->r_nom}}
+                                            @endif
+                                        </span>
+                                    </a>
+                                </li>
+                                <li class="active">
+                                    <a href="#" class="f-s-14 f-w-500">
+                                        {{$current_dossier->r_nom}}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Breadcrumb end -->
+
+                    <form {{-- action="{{ route('document.create') }}" --}} method="GET">
                         @csrf
                         <label for="type" class="form-label">Type de document :</label>
                         <select name="type_id" class="select-basic-multiple-four w-100 select_primary" onchange="this.form.submit()">
@@ -58,7 +85,8 @@
                         <form class="row g-3 needs-validation " action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <input type="hidden" name="type_id" value="{{ $type_id }}">
-
+                            <input type="hidden" name="dossier" value="{{ $current_dossier }}">
+                            
                             @foreach($fields as $field)
                                 <div class="col-md-4 mb-3">
                                     <label class="fw-bold" >{{ $field->label }}</label>
@@ -87,7 +115,7 @@
                             @endforeach
 
                         
-                            <div class="col-md-4">
+                           {{--  <div class="col-md-4" hidden>
                                 <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
                                 <select class="select-basic-multiple-four w-100 select_primary form-control" id="dossier" name="dossier" style="width: 100%;" >
                                 <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
@@ -96,19 +124,20 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-4" hidden>
                                     <label class="form-label" for="sousdossiers">sous-dossiers <span class="text-danger">*</span></label>
                                     <select class="select-basic-multiple-four w-100 select_primary" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
 
                                     </select>
-                            </div>
-                            <div class="col-md-4">
+                            </div> --}}
+
+                            <div class="col-md-12">
                                 <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
 
                             </div>
 
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <label for="emplacement" class="form-label">Rayon </label>
                                 <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
@@ -117,7 +146,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-md-6">
                                 <label class="form-label" for="conteneur">Boîte d'archive <span class="text-danger">*</span></label>
                                 <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
                                 </select>

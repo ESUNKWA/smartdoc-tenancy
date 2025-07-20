@@ -19,7 +19,7 @@
                 <div class="card ">
                     <div class="card-header">
                         <h5> Affichage document</h5>
-                        <a href="{{ route('document.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
+                        <a href="{{ route('document.create.step1') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
                     </div>
                     <div class="card-body p-0">
 
@@ -35,6 +35,8 @@
                                     <i class="ti ti-x" data-bs-dismiss="alert"></i>
                                 </div>
                             @endif
+
+                            
 
                             <form class="row app-form row-cols-lg-auto g-3 align-items-center mt-2" action="{{ route('list_docs_by_dossier') }}" method="GET">
                                 @csrf
@@ -52,7 +54,7 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-md-3 mb-0">
+                                    {{-- <div class="col-md-3 mb-0">
                                         <label class="form-label" for="dossier">Dossiers principal <span class="text-danger">*</span></label>
                                         <select class="select2 form-select" id="dossier" name="dossier" data-placeholder="">
                                             <option value="0" >--Selectionnez le dossier--</option>
@@ -66,7 +68,7 @@
                                         <select class="select2 form-select" id="sousdossiers" name="sousdossiers" style="width: 100%;" data-placeholder="">
                                             <option value="0">--Selectionnez le sous-dossier--</option>
                                         </select>
-                                    </div>
+                                    </div> --}}
                                     
                                     <div class="col-md-3" >
                                         <label class="form-label text-white" for="dossier">Recherche</label><br>

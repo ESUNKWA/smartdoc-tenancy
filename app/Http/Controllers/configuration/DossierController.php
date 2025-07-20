@@ -19,8 +19,10 @@ class DossierController extends Controller
     {
         try {
 
-            $folders = Dossier::with('parents')->where('service_id', Auth::user()->service_id)->get();
-
+            $folders = Dossier::with('children')
+            ->where('parent', null)
+            ->where('service_id', Auth::user()->service_id)
+            ->get();
             return view('pages.configuration.dossier.dossier', ['dossiers' => $folders]);
         } catch (\Throwable $th) {
             throw $th;

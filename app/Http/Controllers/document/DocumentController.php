@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\document;
 
 use App\Models\User;
+use App\Models\Dossier;
 use App\Models\Service;
 use App\Models\Document;
 use App\Models\Conteneur;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\NumDocController;
 use App\Http\Controllers\users\usersController;
@@ -152,10 +154,28 @@ class DocumentController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Request $request)
+    public function create_step1(Request $request)
     {
         try {
 
+           $uri = Route::current()->uri();
+
+            $dossiers = ( new DossierController )->list();
+
+            return view('pages.documents.add-document-step-1', compact('dossiers'));
+
+        } catch (\Throwable $e) {
+            Log::debug($e->getMessage());
+            dd($e->getMessage());
+        }
+    }
+
+    public function create(Request $request, Dossier $dossier)
+    {
+        try {
+
+            $current_dossier = Dossier::with('parents')->find($dossier->id);
+           
             $types = TypeDocument::all();
             $fields = null;
             $type_id = $request->type_id;
@@ -164,12 +184,13 @@ class DocumentController extends Controller
                 $fields = FormField::where('type_document_id', $request->type_id)->get();
             }
             //return view('pages.documents.create', compact('types', 'fields'));
-
+         
             $dossiers = ( new DossierController )->list();
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
-            
-            return view('pages.documents.add-document', compact('types', 'fields','dossiers', 'droits', 'emplacements', 'type_id'));
+           
+            return   view('pages.documents.add-document', compact('types', 'fields','dossiers', 'droits', 'emplacements', 'type_id', 'current_dossier'));
+
 
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
@@ -185,14 +206,11 @@ class DocumentController extends Controller
         
         try {
 
-            dd($request->all());
-            
             DB::beginTransaction();
 
             // Définir les règles de validation
             $rules = [
                 'libelle' => 'required|string|max:255',
-                'dossier' => 'required',
                 'fichier' => 'required',
                 'emplacement' => 'required',
                 'conteneur' => 'required',
@@ -203,7 +221,6 @@ class DocumentController extends Controller
             $messages = [
                 'libelle.required' => 'Le champ libellé est obligatoire.',
                 'libelle.max' => 'Le libellé doit avoit 255 carractères maximum.',
-                'dossier.required' => 'Veuillez selectionner le dossier de stockage',
                 'fichier.required' => 'Veuillez selectionner le document à archiver',
                 'emplacement.required' => 'Veuillez selectionner l\'emplacement physique',
                 'conteneur.required' => 'Veuillez selectionner le conteneur du document',
@@ -217,33 +234,38 @@ class DocumentController extends Controller
                 return redirect()->back()
                     ->withErrors($validator) // Retourne les erreurs
                     ->withInput(); // Garde les anciennes valeurs
-            }
+            }         
 
+            $folder = json_decode($request->dossier);
 
-           
+            
+            $folder_id = $folder->id;
+            
+            $storage_dir = $folder->parents == null? $folder_id : $folder->parents->id.'/'. $folder_id;
 
-            $folder = json_decode($request->dossier)->id;
+            //$folder_name = json_decode($request->dossier)->r_nom;
             $checkboxValues = $request->input('droit_acces', []);
 
             // Stockage du fichier
             if ($request->hasFile('fichier')) {
                 $file = $request->file('fichier');
                 $fileName = $file->getClientOriginalName(); // Nom original
-                $filePath = $file->store('uploads/'.$folder.'/'.$request->sousdossiers, 'public');
+                //$filePath = $file->store('uploads/'.$folder.'/'.$request->sousdossiers, 'public');
+                $filePath = $file->store('uploads/'.$storage_dir, 'public');
                 //$path = $request->file('fichier')->store('uploads/'.$request->dossier); // Sauvegarde dans storage/app/uploads
             }
 
+            
             $doc = new NumDocController;
-            $seqence = $doc->generate_sequence_doc(intval($request->dossier));
-            $numero = $doc->generate_num_doc(intval(json_decode($request->dossier)->id)).'-'.$seqence;
-
+            $seqence = $doc->generate_sequence_doc(intval($folder_id));
+            $numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
 
             $document = Document::create([
                 'document_type_id' => intval($request->type_id),
                 'r_libelle' => $request->libelle,
                 'r_chemin' => $filePath,
                 'r_version' => $seqence,
-                'r_dossier' =>  isset($request->sousdossiers)? $request->sousdossiers : json_decode($request->dossier)->id,
+                'r_dossier' =>   $folder_id,
                 'r_num_doc' => $numero,
                 'r_description' => $request->description,
                 'r_droit_acces' => implode(",",$checkboxValues),
@@ -253,14 +275,18 @@ class DocumentController extends Controller
                 'r_emplacement' => json_decode($request->emplacement)->id,
                 'r_conteneur' => $request->conteneur,
             ]);
-           
-            foreach ($request->fields as $field_id => $value) {
-                DocumentFieldValue::create([
-                    'document_id' => $document->id,
-                    'form_field_id' => $field_id,
-                    'value' => $value,
-                ]);
+
+            if($request->fields) {
+
+                foreach ($request->fields as $field_id => $value) {
+                        DocumentFieldValue::create([
+                            'document_id' => $document->id,
+                            'form_field_id' => $field_id,
+                            'value' => $value,
+                        ]);
+                }
             }
+            
 
             DB::select("
             UPDATE t_documents SET search_vector = 
