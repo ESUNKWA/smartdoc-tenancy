@@ -34,6 +34,7 @@ class Document extends Model
         'r_conteneur',
         'document_type_id',
         'date_conservation_fin',
+        'est_archive'
     ];
 
     public static function boot()
