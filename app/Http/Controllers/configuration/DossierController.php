@@ -23,6 +23,7 @@ class DossierController extends Controller
             ->where('parent', null)
             ->where('service_id', Auth::user()->service_id)
             ->get();
+     
             return view('pages.configuration.dossier.dossier', ['dossiers' => $folders]);
         } catch (\Throwable $th) {
             throw $th;
@@ -106,9 +107,11 @@ class DossierController extends Controller
     {
         try {
 
-            // Définir les règles de validation
+            Log::info($request->all());
+
+            /* // Définir les règles de validation
             $rules = [
-                'r_nom' => 'required|string|max:255|unique:t_dossiers',
+                'r_libelle' => 'required|string|max:255|unique:t_dossiers',
                 'parent' => 'nullable|exists:t_dossiers,id'
             ];
 
@@ -126,10 +129,10 @@ class DossierController extends Controller
                 return redirect()->back()
                     ->withErrors($validator) // Retourne les erreurs
                     ->withInput(); // Garde les anciennes valeurs
-            }
+            } */
 
             $user = Dossier::create([
-                'r_nom' => $request->r_nom,
+                'r_nom' => $request->r_libelle,
                 'parent' => $request->parent,
                 'service_id' => $request->service_id,
                 'r_description' => $request->description

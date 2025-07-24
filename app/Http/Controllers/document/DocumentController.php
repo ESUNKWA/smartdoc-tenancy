@@ -211,7 +211,7 @@ class DocumentController extends Controller
             // Définir les règles de validation
             $rules = [
                 'libelle' => 'required|string|max:255',
-                'fichier' => 'required',
+                'fichiers.*' => 'required|mimes:pdf|max:5120',
                 'emplacement' => 'required',
                 'conteneur' => 'required',
                 //'droit-acces' => 'required'
@@ -221,7 +221,7 @@ class DocumentController extends Controller
             $messages = [
                 'libelle.required' => 'Le champ libellé est obligatoire.',
                 'libelle.max' => 'Le libellé doit avoit 255 carractères maximum.',
-                'fichier.required' => 'Veuillez selectionner le document à archiver',
+                'fichiers.required' => 'Veuillez selectionner le document à archiver',
                 'emplacement.required' => 'Veuillez selectionner l\'emplacement physique',
                 'conteneur.required' => 'Veuillez selectionner le conteneur du document',
             ];
@@ -234,7 +234,7 @@ class DocumentController extends Controller
                 return redirect()->back()
                     ->withErrors($validator) // Retourne les erreurs
                     ->withInput(); // Garde les anciennes valeurs
-            }         
+            } 
 
             $folder = json_decode($request->dossier);
 
@@ -247,16 +247,45 @@ class DocumentController extends Controller
             $checkboxValues = $request->input('droit_acces', []);
 
             // Stockage du fichier
-            if ($request->hasFile('fichier')) {
+            /* if ($request->hasFile('fichier')) {
                 $file = $request->file('fichier');
                 $fileName = $file->getClientOriginalName(); // Nom original
                 //$filePath = $file->store('uploads/'.$folder.'/'.$request->sousdossiers, 'public');
                 $filePath = $file->store('uploads/'.$storage_dir, 'public');
                 //$path = $request->file('fichier')->store('uploads/'.$request->dossier); // Sauvegarde dans storage/app/uploads
+            } */
+
+            if ($request->hasFile('fichiers')) {
+                foreach ($request->file('fichiers') as $file) {
+                    if ($file->isValid()) {
+                        $fileName = $file->getClientOriginalName();
+                        $filePath = $file->store('uploads/'.$storage_dir, 'public');
+                       
+                        $doc = new NumDocController;
+                        $seqence = $doc->generate_sequence_doc(intval($folder_id));
+                        $numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
+
+                        $document = Document::create([
+                            'document_type_id' => intval($request->type_id),
+                            'r_libelle' => $request->libelle,
+                            'r_chemin' => $filePath,
+                            'r_version' => $seqence,
+                            'r_dossier' =>   $folder_id,
+                            'r_num_doc' => intval($numero) + 1,
+                            'r_description' => $request->description,
+                            'r_droit_acces' => implode(",",$checkboxValues),
+                            'r_nom_fichier' => $fileName,
+                            'r_accessibilite' => $request->accessibilite,
+                            'r_utilisateur' => Auth::user()->id,
+                            'r_emplacement' => json_decode($request->emplacement)->id,
+                            'r_conteneur' => $request->conteneur,
+                        ]);
+                    }
+                }
             }
 
             
-            $doc = new NumDocController;
+            /* $doc = new NumDocController;
             $seqence = $doc->generate_sequence_doc(intval($folder_id));
             $numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
 
@@ -285,7 +314,7 @@ class DocumentController extends Controller
                             'value' => $value,
                         ]);
                 }
-            }
+            } */
             
 
             DB::select("

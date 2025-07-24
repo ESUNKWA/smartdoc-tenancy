@@ -2,6 +2,7 @@
 @section('title', 'Conteneur')
 @section('css')
     <link rel="stylesheet" type="text/css" href="{{asset('assets/vendor/select/select2.min.css')}}">
+
 @endsection
 @section('main-content')
 
@@ -82,7 +83,7 @@
 
                   
                     @if($fields)
-                        <form class="row g-3 needs-validation " action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data">
+                        <form class="row g-3 needs-validation " action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data" id="pdfForm">
                             @csrf
                             <input type="hidden" name="type_id" value="{{ $type_id }}">
                             <input type="hidden" name="dossier" value="{{ $current_dossier }}">
@@ -137,7 +138,7 @@
 
                             </div>
 
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <label for="emplacement" class="form-label">Rayon </label>
                                 <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
@@ -151,12 +152,95 @@
                                 <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
                                 </select>
 
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label" for="fichier">Charger le document <span class="text-danger">*</span></label>
-                                <input type="file" class="form-control" id="fichier" name="fichier" placeholder="">
+                            </div> --}}
+                            
 
+                            <div class="col-md-12" >
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="mb-3">
+                                            <label for="fichierInput" class="form-label">Charger les documents PDF</label>
+                                            <input type="file" class="form-control"name="fichier[]" id="fichierInput" accept="application/pdf">
+                                        </div>
+                                    
+                                        <div class="mb-3">
+                                            <table class="table table-bordered" id="fileTable">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nom du fichier</th>
+                                                        <th>Aperçu</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label for="emplacement" class="form-label">Rayon </label>
+                                            <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
+                                                <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
+                                                @foreach ($emplacements as $emplacement)
+                                                    <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="form-label" for="conteneur">Boîte d'archive <span class="text-danger">*</span></label>
+                                            <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
+                                            </select>
+            
+                                        </div>
+                                        
+
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <label class="form-label">Accéssibilité</label>
+                                                <div class="space-x-2">
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
+                                                    <label class="form-check-label" for="accessibilite1">Privé</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
+                                                    <label class="form-check-label" for="accessibilite2">Public</label>
+                                                </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                    <label class="form-label">Droit d'accès au document</label>
+                                                    <div class="space-x-2">
+                                                        @foreach ($droits as $droit)
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input" type="checkbox" value="{{ $droit->id }}" id="droit-acces{{ $droit->id }}" name="droit_acces[]" @if ($droit->r_type_droit=='Lecture')
+                                                                    @checked(true)
+                                                                @endif>
+                                                                <label class="form-check-label text-{{ $droit->r_color }}" for="droit-acces{{ $droit->id }}">{{ $droit->r_type_droit }}</label>
+                                                            </div>
+                                                        @endforeach
+                
+                                                    </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="mb-3">
+                                            <iframe id="pdfPreview" width="100%" height="400px" style="display: none; border: 1px solid #ccc;"></iframe>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+                            
+
+                            
+                        
+                            
+
+                            
+
+                            
+
                             <div class="col-md-12">
                                 <label for="description" class="form-label">Description</label>
                                 <textarea class="form-control" id="description" name="description"
@@ -164,7 +248,7 @@
 
                             </div>
 
-                            <div class="col-lg-4">
+                            {{-- <div class="col-lg-4">
                                     <label class="form-label">Accéssibilité</label>
                                     <div class="space-x-2">
                                     <div class="form-check form-check-inline">
@@ -190,7 +274,7 @@
                                         @endforeach
 
                                     </div>
-                            </div>
+                            </div> --}}
 
                             <div class="col-12">
                                 <button class="btn btn-primary" type="submit">Enregistrer</button>
@@ -217,4 +301,95 @@
     <script src="{{asset('assets/js/select.js')}}"></script>
 
     <script src="{{ asset('js/jsscript.js') }}" ></script>
+   
+    
+
+    <script>
+        const fichierInput = document.getElementById('fichierInput');
+        const fileTableBody = document.querySelector('#fileTable tbody');
+        const pdfPreview = document.getElementById('pdfPreview');
+        const form = document.getElementById('pdfForm');
+    
+        let selectedFiles = [];
+    
+        fichierInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file || file.type !== 'application/pdf') return;
+    
+            selectedFiles.push(file);
+            renderFileTable();
+            fichierInput.value = ''; // Reset input for re-upload
+        });
+    
+        function renderFileTable() {
+            fileTableBody.innerHTML = '';
+    
+            selectedFiles.forEach((file, index) => {
+                const row = document.createElement('tr');
+    
+                // Nom
+                const nameCell = document.createElement('td');
+                nameCell.textContent = file.name;
+    
+                // Aperçu
+                const previewCell = document.createElement('td');
+                const viewBtn = document.createElement('button');
+                viewBtn.textContent = "Voir";
+                viewBtn.type = "button";
+                viewBtn.className = "btn btn-sm btn-secondary";
+                viewBtn.onclick = () => {
+                    const url = URL.createObjectURL(file);
+                    pdfPreview.src = url;
+                    pdfPreview.style.display = 'block';
+                };
+                previewCell.appendChild(viewBtn);
+    
+                // Supprimer
+                const actionCell = document.createElement('td');
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = "Supprimer";
+                deleteBtn.type = "button";
+                deleteBtn.className = "btn btn-sm btn-danger";
+                deleteBtn.onclick = () => {
+                    selectedFiles.splice(index, 1);
+                    renderFileTable();
+                };
+                actionCell.appendChild(deleteBtn);
+    
+                row.appendChild(nameCell);
+                row.appendChild(previewCell);
+                row.appendChild(actionCell);
+                fileTableBody.appendChild(row);
+            });
+        }
+    
+        // Soumettre tous les fichiers
+        form.addEventListener('submit', function (e) {
+            if (selectedFiles.length === 0) {
+                e.preventDefault();
+                alert("Veuillez ajouter au moins un fichier.");
+                return;
+            }
+    
+            // Création dynamique des fichiers dans le formulaire
+            selectedFiles.forEach((file, i) => {
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.name = 'fichiers[]';
+                fileInput.files = createFileList([file]);
+                fileInput.style.display = 'none';
+                form.appendChild(fileInput);
+            });
+        });
+    
+        // Fonction pour générer un FileList compatible (non natif)
+        function createFileList(files) {
+            const dataTransfer = new DataTransfer();
+            files.forEach(file => dataTransfer.items.add(file));
+            return dataTransfer.files;
+        }
+    </script>
+
+
+   
   @endsection

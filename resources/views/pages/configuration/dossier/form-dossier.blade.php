@@ -68,9 +68,9 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for="r_nom" class="form-label">Nom du dossier</label>
-                            <input type="text" class="form-control" id="r_nom" name="r_nom"
-                                autocomplete="off"  value="{{ old('r_nom', optional($dossier)->r_nom) }}" required>
+                            <label for="r_libelle" class="form-label">Nom du dossier</label>
+                            <input type="text" class="form-control" id="r_nom" name="r_libelle"
+                                autocomplete="off"  value="{{ old('r_libelle', optional($dossier)->r_nom) }}" required>
                         </div>
 
                         <div>

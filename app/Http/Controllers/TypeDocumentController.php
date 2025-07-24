@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\TypeDocument;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\configuration\DossierController;
 
 class TypeDocumentController extends Controller
 {
@@ -17,9 +19,27 @@ class TypeDocumentController extends Controller
     }
 
     public function store(Request $request) {
-        $request->validate(['r_libelle' => 'required|unique:t_type_documents']);
-        TypeDocument::create($request->all());
-        return back()->with("success", "Enregistrement effectué avec succès");
+
+        try {
+
+            DB::beginTransaction();
+
+            $request->validate(['r_libelle' => 'required|unique:t_type_documents']);
+            TypeDocument::create($request->all());
+
+             // Appel d'un autre contrôleur : option à revoir selon le contexte
+            $dossier = app(DossierController::class)->store($request);
+            
+            DB::commit();
+
+            return back()->with("success", "Enregistrement effectué avec succès");
+            
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e;
+        }
+
+        
     }
 
     public function edit(TypeDocument $type_document) {

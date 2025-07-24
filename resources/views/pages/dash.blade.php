@@ -3,6 +3,8 @@
 @section('css')
     <!-- apexcharts css-->
     <link rel="stylesheet" type="text/css" href="{{asset('assets/vendor/apexcharts/apexcharts.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/vendor/slick/slick.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/vendor/slick/slick-theme.css')}}">
 @endsection
 @section('main-content')
     <div class="container-fluid">
@@ -149,12 +151,150 @@
             <!-- Income card end -->
         </div>
 
+
+        <div class="row widget-container">
+
+            <div hidden class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Overview</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div id="polar2"></div>
+                        </div>
+                        <div class="file-manager-sidebar mb-4">
+                            <div class="d-flex align-items-center position-relative">
+                        <span class="text-light-primary h-40 w-40 d-flex-center b-r-10 position-absolute">
+                            <i class="ph-bold  ph-image f-s-20"></i>
+                        </span>
+                                <div class="flex-grow-1 ms-5">
+                                    <h6 class="mb-0">Images</h6>
+                                    <p class="text-secondary mb-0">1.195 Files</p>
+                                </div>
+                                <p class="text-secondary f-w-500 mb-0">37.2GB</p>
+                            </div>
+                        </div>
+                        <div class="file-manager-sidebar mb-4">
+                            <div class="d-flex align-items-center position-relative">
+                        <span class="text-light-success h-40 w-40 d-flex-center b-r-10 position-absolute">
+                            <i class="ph-bold  ph-video f-s-22"></i>
+                        </span>
+                                <div class="flex-grow-1 ms-5  ">
+                                    <h6 class="mb-0">Videos</h6>
+                                    <p class="text-secondary mb-0">53 Files</p>
+                                </div>
+                                <p class="text-secondary f-w-500 mb-0">19.1 GB</p>
+                            </div>
+                        </div>
+                        <div class="file-manager-sidebar mb-4">
+                            <div class="d-flex align-items-center position-relative">
+                        <span class="text-light-danger h-40 w-40 d-flex-center b-r-10 position-absolute">
+                            <i class="ph-bold  ph-file-archive f-s-20"></i>
+                        </span>
+                                <div class="flex-grow-1 ms-5  ">
+                                    <h6 class="mb-0">Documents</h6>
+                                    <p class="text-secondary mb-0">486 Files</p>
+                                </div>
+                                <p class="text-secondary f-w-500 mb-0">23.5 MB</p>
+                            </div>
+                        </div>
+                        <div class="file-manager-sidebar">
+                            <div class="d-flex align-items-center position-relative">
+                        <span class="text-light-warning h-40 w-40 d-flex-center b-r-10 position-absolute">
+                            <i class="ph-bold  ph-files f-s-20"></i>
+                        </span>
+                                <div class="flex-grow-1 ms-5  ">
+                                    <h6 class="mb-0">Others</h6>
+                                    <p class="text-secondary mb-0">32 Files</p>
+                                </div>
+                                <p class="text-secondary f-w-500 mb-0">13 MB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Events Update List</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="event-container slider">
+                            <div class="event-box">
+                                <h6 class="mb-0">International Women's Day</h6>
+                                <p class="mb-0 text-secondary f-s-13">
+                                    Celebrated to recognize the social and political achievements of women.
+                                </p>
+
+                                <p class="f-s-13 text-end mb-0">
+                                    <i class="ti ti-calendar-event me-1"></i>08 Mar 2024
+                                </p>
+                            </div>
+
+                            <div class="event-box">
+                                <h6 class="mb-0">World Book Day</h6>
+                                <p class="mb-0 text-secondary f-s-13">
+                                    Celebrated to promote reading, publishing, and copyright, although in the US
+                                </p>
+                                <p class="f-s-13 text-end mb-0">
+                                    <i class="ti ti-calendar-event me-1"></i>23 apr 2024
+                                </p>
+                            </div>
+
+                            <div class="event-box">
+                                <h6 class="mb-0">World Refugee Day</h6>
+                                <p class="mb-0 text-secondary f-s-13">
+                                    Observed to honor the courage and resilience of refugees.
+                                </p>
+                                <p class="f-s-13 text-end mb-0">
+                                    <i class="ti ti-calendar-event me-1"></i>20 Jun 2024
+                                </p>
+                            </div>
+
+                            <div class="event-box">
+                                <h6 class="mb-0">World Humanitarian Day</h6>
+                                <p class="mb-0 text-secondary f-s-13">
+                                    A day to recognize humanitarian personnel and those who have lost their lives working
+                                </p>
+                                <p class="f-s-13 text-end mb-0">
+                                    <i class="ti ti-calendar-event me-1"></i>19 Aug 2024
+                                </p>
+                            </div>
+
+                            <div class="event-box">
+                                <h6 class="mb-0">International Day of Peace</h6>
+                                <p class="mb-0 text-secondary f-s-13">
+                                    World Braille Day is an international day on 4 January.!
+                                </p>
+                                <p class="f-s-13 text-end mb-0">
+                                    <i class="ti ti-calendar-event me-1"></i>21 sep 2024
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Basic Line Chart</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="line1"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
     </div>
 @endsection
 
 @section('script')
 <!--customizer-->
-<div id="customizer"></div>
 
 <!-- apexcharts -->
 <script src="{{asset('assets/vendor/apexcharts/apexcharts.min.js')}}"></script>
@@ -163,4 +303,19 @@
 
 <!--js-->
 <script src="{{asset('assets/js/widget.js')}}"></script>
+
+<!-- slick-file -->
+<script src="{{asset('assets/vendor/slick/slick.min.js')}}"></script>
+
+<!-- fullcalendar js -->
+<script src="{{asset('assets/vendor/fullcalendar/global.js')}}"></script>
+
+<!-- calendar js -->
+<script src="{{asset('assets/js/calendar.js')}}"></script>
+
+<!-- apexcharts-->
+<script src="{{asset('assets/vendor/apexcharts/apexcharts.min.js')}}"></script>
+
+<!-- js-->
+<script src="{{asset('assets/js/line.js')}}"></script>
 @endsection

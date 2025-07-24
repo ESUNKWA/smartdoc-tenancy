@@ -24,14 +24,27 @@
 
             <li>
                 <a class="" data-bs-toggle="collapse" href="#document" aria-expanded="false">
-                    <i class="ph-duotone  ph-folder-open"></i>
+                    <i class="ph-duotone  ph-files"></i>
                     Gestion document
                 </a>
                 <ul class="collapse" id="document">
                     <li><a href="{{ route('document.create.step1') }}">Ajout document</a></li>
+                    <li><a href="{{ route('document.create.step1') }}">Bordereaux</a></li>
                     <li><a href="{{ route('document.list') }}">Voir les documents</a></li>
                     <li><a href="{{ route('show.partage.document') }}">Partage et collaboration</a></li>
                     <li><a href="{{ route('recherche.avancee.get') }}">Recherche avancée</a></li>
+                </ul>
+
+            </li>
+
+            <li>
+                <a class="" data-bs-toggle="collapse" href="#archives" aria-expanded="false">
+                    <i class="ph-duotone  ph-folder-open"></i>
+                    archives
+                </a>
+                <ul class="collapse" id="archives">
+                    <li><a href="{{ route('archives.index') }}">Documents archivés</a></li>
+                    <li><a href="{{ route('document.list') }}">Documents</a></li>
                 </ul>
 
             </li>
@@ -42,8 +55,8 @@
                     Configuration
                 </a>
                 <ul class="collapse" id="configuration">
-                    <li><a href="{{ route('dossier.list') }}">Dossiers</a></li>                    
                     <li><a href="{{ url('type-document') }}">types de documents</a></li>
+                    <li><a href="{{ route('dossier.list') }}">Sous-dossiers</a></li>                    
                     <li><a href="{{ route('emplacement.physique') }}">Rayons</a></li>
                     <li><a href="{{ route('conteneur') }}">Boîtes d'archives</a></li>
                     <li><a href="{{ route('droit.acces.list') }}">Accès documents</a></li>

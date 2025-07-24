@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Dashboard;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\FormFieldController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\users\usersController;
@@ -103,6 +104,10 @@ Route::middleware(['auth'])->group(function () {
         Route::put('/{formField}', [FormFieldController::class, 'update'])->name('form-fields.update');
         Route::delete('/{formField}', [FormFieldController::class, 'destroy'])->name('form-fields.destroy');
 
+    });
+
+    Route::prefix('archives')->group(function(){
+        Route::get('/', [ArchiveController::class, 'index'])->name('archives.index');
     });
 
 });
