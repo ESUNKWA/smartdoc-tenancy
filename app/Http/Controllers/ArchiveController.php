@@ -9,9 +9,9 @@ class ArchiveController extends Controller
 {
     public function index(){
 
-        $archives = Document::with(['documentType', 'dossier', 'emplacement', 'conteneur'])->where('est_archive', true)->get();
+        $documents = Document::with(['documentType', 'dossier', 'emplacement', 'conteneur'])->where('est_archive', true)->get();
        
-        return view('pages.documents.archives', compact('archives'));
+        return view('pages.documents.archives', compact('documents'));
     }
 
     public function fin_de_conservation(){
@@ -23,13 +23,13 @@ class ArchiveController extends Controller
         ->get();
         $idsDocs = $documents->pluck('id');
 
-        return view('pages.documents.archives', compact('documents', 'idsDocs'));
+        return view('pages.documents.doc-fin-conservation', compact('documents', 'idsDocs'));
 
     }
 
     public function archive(Request $request){
         $id_docs = json_decode($request->id_docs);
-        Document::whereIn('id', $id_docs)->update(['est_archive' => true]);
+        Document::whereIn('id', $id_docs)->update(['est_archive' => true, 'r_status' => 'archived']);
         return back()->with("success", "Archivage effectué avec succès");
 
     }

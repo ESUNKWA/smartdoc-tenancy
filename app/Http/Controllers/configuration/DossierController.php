@@ -71,7 +71,7 @@ class DossierController extends Controller
            
             // Ensuite, tu peux faire ça pour chaque dossier racine
             foreach ($dossiers as $dossier) {
-                $dossier->all_docs = $dossier->allDocuments(); // documents + ceux des sous-dossiers
+                $dossier->all_docs = ($dossier->est_archive) == false? $dossier->allDocuments(): null;
             }
             return $dossiers;
 

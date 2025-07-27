@@ -138,11 +138,12 @@
                                                         @if($dossier->documents)
                                                             <ol class="dd-list">
                                                                 @foreach ($dossier->documents as $doc)
-                                                               
-                                                                <li class="dd-item" data-id="{{ $doc->id }}">
-                                                                    <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_nom_fichier }}</a>
-                                                                </li>
-                                                            @endforeach
+                                                                    @if ($doc->est_archive == false)
+                                                                        <li class="dd-item" data-id="{{ $doc->id }}">
+                                                                            <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_nom_fichier }}</a>
+                                                                        </li>
+                                                                    @endif
+                                                                @endforeach
                                                             </ol>
                                                         @endif
                                                         

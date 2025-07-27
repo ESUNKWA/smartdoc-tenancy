@@ -44,16 +44,6 @@
                 <div class="card-body ps-0 pe-0">
                     <div class="table-responsive app-scroll app-datatable-default project-table">
 
-                        @if(count($documents) >= 1)
-                            
-                            <form action="{{route('archives.archive')}}" method="post">
-                                @csrf
-                                <input type="text" name="id_docs" value="{{$idsDocs}}" hidden>
-                                <button class="btn btn-success m-2"  type="submit">Archiver tout les documents</button>
-                            </form>
-                            
-                        @endif
-
                         @if (session('success'))
                             {{-- <div class="alert alert-success alert-dismissible fade show" role="alert"> --}}
                             <div class="alert alert-light-border-success d-flex align-items-center justify-content-between" role="alert">
@@ -63,27 +53,35 @@
                             </div>
                         @endif
 
-                        <table id="projectTable" class="display table-bottom-border app-data-table table-box-hover">
-                            <thead>
-                            <tr>
-                                <th>Document</th>
-                                <th>Type de document</th>
-                                <th>Dossier</th>
-                                <th>Rayons</th>
-                                <th>Boîte</th>
-                                <th>Action</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($documents as $key => $value)
+                        <div class="card-body p-0">
+                            <div class="app-datatable-default overflow-auto">
+                                <table id="example" class="display app-data-table default-data-table">
+                                    <thead>
                                     <tr>
+                                        <th>Document</th>
+                                        <th>Type de document</th>
+                                        <th>Dossier</th>
+                                        <th>Rayons</th>
+                                        <th>Boîte</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($documents as $key => $value)
+                                    <tr>
+                                        
                                         <td class="text-dark f-w-500">{{$value->r_nom_fichier}}</td>
                                         <td>
-                                            <span class="badge bg-primary">{{$value->documentType->r_libelle}}</span>
+                                            {{$value->documentType->r_libelle}}
                                         </td>
                                         <td>{{$value->dossier->r_nom}}</td>
                                         <td>{{$value->emplacement->r_nom}}</td>
                                         <td>{{$value->conteneur->r_nom}}</td>
+                                        <td>
+                                            <span class="badge bg-success">{{$value->r_status}}
+                                            </span>
+                                        </td>
                                         <td class="d-flex">
                                             <div class="dropdown folder-dropdown">
                                                 <a class="" role="button" data-bs-toggle="dropdown"
@@ -107,14 +105,18 @@
                                             </div>
                                         </td>
                                     </tr>
-                                @endforeach                            
-                        </table>
+                                @endforeach  
+    
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
             </div>
         </div>
-        <!-- Projects Table end -->
+
     </div>
     <!-- Advance Table end -->
 
@@ -136,9 +138,10 @@
     <script src="{{ asset('js/jsscript.js') }}" ></script>
     <script src="{{ asset('js/jsscript_selct2.js') }}" ></script>
 
-<!-- script js -->
+<!-- data table js -->
 <script src="{{asset('assets/vendor/datatable/jquery.dataTables.min.js')}}"></script>
 
-<script src="{{asset('assets/js/advance_table.js')}}"></script>
+<!-- js-->
+<script src="{{asset('assets/js/data_table.js')}}"></script>
 
 @endsection

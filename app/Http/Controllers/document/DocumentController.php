@@ -64,14 +64,15 @@ class DocumentController extends Controller
             $id_dossier =  isset(json_decode($request->dossier)->id)? json_decode($request->dossier)->id : $request->dossier;
             $allDossiers = (new DossierController)->list();
             $dossiersByService = (new DossierController)->list2($request->service_id,$id_dossier,2);
-            
+     
             $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
             ->where('r_dossier', $id_dossier)
+            ->where('est_archive', false)
             //->orWhere('r_utilisateur', Auth::user()->id)
             ->get();
-
+         
             $services = Service::all();
-
+            
             return view('pages.documents.document', [
                 'documents' => $documents,
                 'dossiers' => $dossiersByService,
@@ -103,7 +104,8 @@ class DocumentController extends Controller
             $allDossiers = (new DossierController)->list();
             
             //$documents  = Document::where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
-            $documents  = Document::with('documentType')->where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
+            $documents  = Document::with('documentType')->where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)
+            ->where('est_archive', false)->get();
            
             $tab = [
                 'documents' => $documents,
@@ -112,6 +114,7 @@ class DocumentController extends Controller
                 'selectedDossier' => $id_dossier,
             ];
             
+            $services = Service::all();
 
             if(  count($documents) !== 0 ){
                 $filteredElement = $documents->firstWhere('id', $id_document);
@@ -133,17 +136,15 @@ class DocumentController extends Controller
                     $droits['authorize'] = in_array($droits['id'], $curent_file_acces) ? true : false;
                     return $droits;
                 }, $droits);
-
-                $services = Service::all();
                 
                 $tab['curent_file_acces'] = $droits;
                 $tab['user_create_file'] = $user;
                 $tab['users'] = $users;
                 $tab['current_file'] = $filteredElement;
                 $tab['conteneur'] = $conteneur;
-                $tab['services'] = $services;
             }
-
+            $tab['services'] = $services;
+            
             return view('pages.documents.document', $tab);
 
         } catch (\Throwable $th) {
@@ -154,12 +155,9 @@ class DocumentController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create_step1(Request $request)
+    public function create_step1()
     {
         try {
-
-           $uri = Route::current()->uri();
-
             $dossiers = ( new DossierController )->list();
 
             return view('pages.documents.add-document-step-1', compact('dossiers'));
@@ -170,18 +168,19 @@ class DocumentController extends Controller
         }
     }
 
-    public function create(Request $request, Dossier $dossier)
+    public function create(Dossier $dossier)
     {
         try {
 
+            
             $current_dossier = Dossier::with('parents')->find($dossier->id);
             $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
             
             //$types = TypeDocument::all();
             $fields = null;
-            $type_id = $request->type_id;
-
-            $fields = FormField::where('type_document_id', $type_doc->id)->get();
+            $type_id = $type_doc->id;
+        
+            $fields = FormField::where('type_document_id', $type_id)->get();
 
             //return view('pages.documents.create', compact('types', 'fields'));
          
@@ -228,7 +227,7 @@ class DocumentController extends Controller
 
             // Créer une instance de Validator
             $validator = Validator::make($request->all(), $rules, $messages);
- 
+           
             // Vérifier si la validation échoue
             if ($validator->fails()) {
                 return redirect()->back()
@@ -243,18 +242,9 @@ class DocumentController extends Controller
             
             $storage_dir = $folder->parents == null? $folder_id : $folder->parents->id.'/'. $folder_id;
 
-            //$folder_name = json_decode($request->dossier)->r_nom;
             $checkboxValues = $request->input('droit_acces', []);
-
-            // Stockage du fichier
-            /* if ($request->hasFile('fichier')) {
-                $file = $request->file('fichier');
-                $fileName = $file->getClientOriginalName(); // Nom original
-                //$filePath = $file->store('uploads/'.$folder.'/'.$request->sousdossiers, 'public');
-                $filePath = $file->store('uploads/'.$storage_dir, 'public');
-                //$path = $request->file('fichier')->store('uploads/'.$request->dossier); // Sauvegarde dans storage/app/uploads
-            } */
-
+            
+            
             if ($request->hasFile('fichiers')) {
                 foreach ($request->file('fichiers') as $file) {
                     if ($file->isValid()) {
@@ -283,38 +273,6 @@ class DocumentController extends Controller
                     }
                 }
             }
-
-            
-            /* $doc = new NumDocController;
-            $seqence = $doc->generate_sequence_doc(intval($folder_id));
-            $numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
-
-            $document = Document::create([
-                'document_type_id' => intval($request->type_id),
-                'r_libelle' => $request->libelle,
-                'r_chemin' => $filePath,
-                'r_version' => $seqence,
-                'r_dossier' =>   $folder_id,
-                'r_num_doc' => $numero,
-                'r_description' => $request->description,
-                'r_droit_acces' => implode(",",$checkboxValues),
-                'r_nom_fichier' => $fileName,
-                'r_accessibilite' => $request->accessibilite,
-                'r_utilisateur' => Auth::user()->id,
-                'r_emplacement' => json_decode($request->emplacement)->id,
-                'r_conteneur' => $request->conteneur,
-            ]);
-
-            if($request->fields) {
-
-                foreach ($request->fields as $field_id => $value) {
-                        DocumentFieldValue::create([
-                            'document_id' => $document->id,
-                            'form_field_id' => $field_id,
-                            'value' => $value,
-                        ]);
-                }
-            } */
             
 
             DB::select("
