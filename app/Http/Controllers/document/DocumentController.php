@@ -175,21 +175,21 @@ class DocumentController extends Controller
         try {
 
             $current_dossier = Dossier::with('parents')->find($dossier->id);
-           
-            $types = TypeDocument::all();
+            $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
+            
+            //$types = TypeDocument::all();
             $fields = null;
             $type_id = $request->type_id;
 
-            if ($request->type_id) {
-                $fields = FormField::where('type_document_id', $request->type_id)->get();
-            }
+            $fields = FormField::where('type_document_id', $type_doc->id)->get();
+
             //return view('pages.documents.create', compact('types', 'fields'));
          
             $dossiers = ( new DossierController )->list();
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
            
-            return   view('pages.documents.add-document', compact('types', 'fields','dossiers', 'droits', 'emplacements', 'type_id', 'current_dossier'));
+            return   view('pages.documents.add-document', compact('fields','dossiers', 'droits', 'emplacements', 'type_id', 'current_dossier'));
 
 
         } catch (\Throwable $e) {

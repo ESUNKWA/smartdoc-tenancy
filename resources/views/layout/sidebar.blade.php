@@ -43,8 +43,8 @@
                     archives
                 </a>
                 <ul class="collapse" id="archives">
+                    <li><a href="{{ route('fin_conservation') }}">Fin de conservation</a></li>
                     <li><a href="{{ route('archives.index') }}">Documents archivés</a></li>
-                    <li><a href="{{ route('document.list') }}">Documents</a></li>
                 </ul>
 
             </li>

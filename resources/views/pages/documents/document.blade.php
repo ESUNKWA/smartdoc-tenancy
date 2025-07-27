@@ -102,6 +102,7 @@
                                 <div class="card-body">
                                     @isset($dossiers)
                                         <div class="js-nestable-treeview dd">
+                                  
                                             @foreach ($dossiers as $dossier)
 
                                                 <ol class="dd-list">
@@ -113,16 +114,16 @@
                                                         @if($dossier->childrenRecursive->count())
                                                             <ol class="dd-list">
                                                                 @foreach ($dossier->childrenRecursive as $child)
-
+                                                               
                                                                  <li class="dd-item" data-id="1">
                                                                     <div class="dd-handle">
-                                                                        <i class="fa fa-folder text-warning me-1"></i> {{ $child->r_nom }}
+                                                                        <i class="fa fa-folder text-warning me-1"></i> {{ $child->r_nom_fichier }}
                                                                     </div>
                                                                   
                                                                     <ol class="dd-list">
                                                                          @foreach ($child->documents as $doc)
                                                                             <li class="dd-item" data-id="{{ $child->id }}">
-                                                                                <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_libelle }}</a>
+                                                                                <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_nom_fichier }}</a>
                                                                             </li>
                                                                          @endforeach
                                                                     </ol>
@@ -139,7 +140,7 @@
                                                                 @foreach ($dossier->documents as $doc)
                                                                
                                                                 <li class="dd-item" data-id="{{ $doc->id }}">
-                                                                    <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_libelle }}</a>
+                                                                    <i class="fa fa-file me-1"></i> <a title="{{$doc->r_nom_fichier}}" href="{{ route('list_docs_by_dossier2', ['dossier' => $dossier->id, 'sousdossier' => $doc->r_dossier, 'id_document' => $doc->id]) }}" >{{ $doc->r_nom_fichier }}</a>
                                                                 </li>
                                                             @endforeach
                                                             </ol>

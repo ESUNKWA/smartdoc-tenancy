@@ -65,7 +65,7 @@
                     </div>
                     <!-- Breadcrumb end -->
 
-                    <form {{-- action="{{ route('document.create') }}" --}} method="GET">
+                    {{-- <form action="{{ route('document.create') }}" method="GET">
                         @csrf
                         <label for="type" class="form-label">Type de document :</label>
                         <select name="type_id" class="select-basic-multiple-four w-100 select_primary" onchange="this.form.submit()">
@@ -76,10 +76,7 @@
                             </option>
                             @endforeach
                         </select>
-                    </form>
-
-                  <br>
-                  <br>
+                    </form> --}}
 
                   
                     @if($fields)

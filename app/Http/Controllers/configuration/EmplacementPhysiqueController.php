@@ -60,7 +60,7 @@ class EmplacementPhysiqueController extends Controller
 
             // Définir les règles de validation
             $rules = [
-                'r_nom' => 'required|string|max:35|unique:t_emplacements_physiques'
+                'r_nom' => 'required|string|max:35|unique:t_rayons'
             ];
 
             // Personnaliser les messages d'erreurs (optionnel)

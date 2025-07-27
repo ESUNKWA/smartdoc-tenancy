@@ -86,13 +86,17 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/document/traitement/{id_document}', [PartageDocController::class, 'show'])->name('traitement.document');
  */
     //Validation doc partagés
-    Route::post('/document/validate', [ValidationDocController::class, 'validation'])->name('validation.document.partager');
-
+    
     Route::prefix('document/')->group(function () {
+
+        Route::post('/validate', [ValidationDocController::class, 'validation'])->name('validation.document.partager');
+        
         Route::post('/partage', [PartageDocController::class, 'store'])->name('partage.document');
         Route::get('/partage', [PartageDocController::class, 'index'])->name('show.partage.document');
         Route::get('/partager/check', [PartageDocController::class, 'documentPartages'])->name('check.document.partage');
         Route::get('/traitement/{id_document}', [PartageDocController::class, 'show'])->name('traitement.document');
+
+        Route::get('/fin_conservation', [ArchiveController::class, 'fin_de_conservation'])->name('fin_conservation');
 
     });
 
@@ -108,6 +112,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('archives')->group(function(){
         Route::get('/', [ArchiveController::class, 'index'])->name('archives.index');
+        Route::post('/', [ArchiveController::class, 'archive'])->name('archives.archive');
     });
 
 });

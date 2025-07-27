@@ -4,6 +4,8 @@ namespace App\Console\Commands;
 
 use App\Models\Document;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class VerifierDocumentsExpires extends Command
 {
@@ -26,26 +28,27 @@ class VerifierDocumentsExpires extends Command
      */
     public function handle(): int
     {
+
         $documentsExpirés = Document::whereDate('date_conservation_fin', '<=', now())
-                                ->where('est_archive', false)
+                                ->where('r_status', 'pending')
                                 ->get();
 
-    if ($documentsExpirés->isEmpty()) {
-        $this->info('Aucun document à archiver.');
+        if ($documentsExpirés->isEmpty()) {
+            $this->info('Aucun document en fin de date de conservation.');
+            return Command::SUCCESS;
+        }
+
+        foreach ($documentsExpirés as $doc) {
+            $doc->r_status = 'expired';
+            $doc->save();
+
+            Log::info("Date de conservation du document : " . $doc->titre . " (ID: " . $doc->id . ")");
+            $this->line("Archivé : " . $doc->titre);
+        }
+
+        $this->info("Date de conservation terminé. " . $documentsExpirés->count() . " document(s) pour archive.");
+
         return Command::SUCCESS;
-    }
-
-    foreach ($documentsExpirés as $doc) {
-        $doc->est_archive = true;
-        $doc->save();
-
-        Log::info("Document archivé automatiquement : " . $doc->titre . " (ID: " . $doc->id . ")");
-        $this->line("Archivé : " . $doc->titre);
-    }
-
-    $this->info("Archivage terminé. " . $documentsExpirés->count() . " document(s) archivé(s).");
-
-    return Command::SUCCESS;
 
     }
 }

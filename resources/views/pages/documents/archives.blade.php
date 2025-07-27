@@ -29,7 +29,7 @@
                     </a>
                 </li>
                 <li class="active">
-                    <a href="#" class="f-s-14 f-w-500">archivés</a>
+                    <a href="#" class="f-s-14 f-w-500">en fin de conservation</a>
                 </li>
             </ul>
         </div>
@@ -43,16 +43,30 @@
             <div class="card">
                 <div class="card-body ps-0 pe-0">
                     <div class="table-responsive app-scroll app-datatable-default project-table">
+
+                        @if(count($documents) >= 1)
+                            
+                            <form action="{{route('archives.archive')}}" method="post">
+                                @csrf
+                                <input type="text" name="id_docs" value="{{$idsDocs}}" hidden>
+                                <button class="btn btn-success m-2"  type="submit">Archiver tout les documents</button>
+                            </form>
+                            
+                        @endif
+
+                        @if (session('success'))
+                            {{-- <div class="alert alert-success alert-dismissible fade show" role="alert"> --}}
+                            <div class="alert alert-light-border-success d-flex align-items-center justify-content-between" role="alert">
+                                <span class="alert-icon"><span class="visually-hidden">Success</span></span>
+                                <p> {{ session('success') }}</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
+                            </div>
+                        @endif
+
                         <table id="projectTable" class="display table-bottom-border app-data-table table-box-hover">
                             <thead>
                             <tr>
-                                <th>
-                                    <label class="check-box">
-                                        <input type="checkbox" id="select-all">
-                                        <span class="checkmark outline-secondary ms-2"></span>
-                                    </label>
-                                </th>
-                                <th>Libellé document</th>
+                                <th>Document</th>
                                 <th>Type de document</th>
                                 <th>Dossier</th>
                                 <th>Rayons</th>
@@ -61,15 +75,9 @@
                             </tr>
                             </thead>
                             <tbody>
-                                @foreach($archives as $key => $value)
+                                @foreach($documents as $key => $value)
                                     <tr>
-                                        <td>
-                                            <label class="check-box">
-                                                <input type="checkbox">
-                                                <span class="checkmark outline-secondary ms-2"></span>
-                                            </label>
-                                        </td>
-                                        <td class="text-dark f-w-500">{{$value->r_libelle}}</td>
+                                        <td class="text-dark f-w-500">{{$value->r_nom_fichier}}</td>
                                         <td>
                                             <span class="badge bg-primary">{{$value->documentType->r_libelle}}</span>
                                         </td>
@@ -85,17 +93,12 @@
                                                 <ul class="dropdown-menu">
                                                     <li><a class="dropdown-item view-item-btn"
                                                            href=""><i
-                                                                class="ti ti-file-export text-primary me-2"></i>
-                                                            view</a></li>
-                                                    <li><a class="dropdown-item edit-folder-name"
-                                                           href="" data-bs-toggle="modal"
-                                                           role="button"><i
-                                                                class="ti ti-edit text-success me-2"></i>
-                                                            Rename</a></li>
+                                                                class="ti ti-folders text-success me-2"></i>
+                                                            Archiver</a></li>
                                                     <li><a class="dropdown-item delete-btn" href=""
                                                            data-bs-toggle="modal" role="button"><i
                                                                 class="ti ti-trash text-danger me-2"></i>
-                                                            Delete</a>
+                                                            Supprimer</a>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -112,158 +115,6 @@
             </div>
         </div>
         <!-- Projects Table end -->
-
-        <!-- delete-modal start  -->
-        <div class="modal fade" id="apiDeleteModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-body">
-                        <img src="{{asset('assets/images/icons/delete-icon.png')}}" alt="" class="img-fluid">
-                        <div class="text-center">
-                            <h4 class="text-danger f-w-600">Are You Sure?</h4>
-                            <p class="text-secondary f-s-16">You won't be able to revert this!</p>
-                        </div>
-
-                        <div class="text-center mt-3">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary" id="confirmDelete">Yes,Delet it</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- delete-modal-end-->
-
-        <!-- edit modal-1 start -->
-        <div class="modal fade" id="editCardModal" tabindex="-1" aria-labelledby="editCardModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header bg-primary">
-                        <h1 class="modal-title fs-5 text-white" id="editCardModalLabel">Edit Advance Table</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="app-form">
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Name</label>
-                                        <input type="text" class="form-control" placeholder="Performance Issue">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Leader</label>
-                                        <input type="text" class="form-control" placeholder="Michelle House">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label  class="form-label">Client</label>
-                                        <input type="text" class="form-control" placeholder="james">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">Status</label>
-                                        <select class="form-select">
-                                            <option selected="">Select Status</option>
-                                            <option value="open">open</option>
-                                            <option value="inprogress">inprogress</option>
-                                            <option value="closed">closed</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">Start Date</label>
-                                        <input type="date" class="form-control" name="trip-start">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">End Date</label>
-                                        <input type="date" class="form-control">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-light-primary"  data-bs-dismiss="modal">Save changes</button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        <!-- edit model end  -->
-
-        <!-- edit modal-2 start -->
-        <div class="modal fade" id="editCard2Modal" tabindex="-1" aria-labelledby="editCard2ModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header bg-primary">
-                        <h1 class="modal-title fs-5 text-white" id="editCard2ModalLabel">Edit Advance Table</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="ticket-form">
-                            <div class="row">
-                                <div class="col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Employee Name</label>
-                                        <input type="text" class="form-control" placeholder="Performance Issue">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Position</label>
-                                        <input type="text" class="form-control" placeholder="Michelle House">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label  class="form-label">Email</label>
-                                        <input type="text" class="form-control" placeholder="alison@gmail.com">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">Status</label>
-                                        <select class="form-select">
-                                            <option selected="">Select Status</option>
-                                            <option value="open">open</option>
-                                            <option value="inprogress">inprogress</option>
-                                            <option value="closed">closed</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">salary</label>
-                                        <input type="text" class="form-control" placeholder="$2000">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label">End Date</label>
-                                        <input type="date" class="form-control">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-light-primary"  data-bs-dismiss="modal">Save changes</button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        <!-- edit model end  -->
-
     </div>
     <!-- Advance Table end -->
 
