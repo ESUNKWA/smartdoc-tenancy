@@ -280,6 +280,8 @@
             <!-- Alert With Icons end -->
             <!-- Alert With Left Border start -->
             <div class="col-lg-6">
+
+                
                 <div class="card">
                     <div class="card-header code-header" >
                         <h5>Alert With Left Border</h5>
