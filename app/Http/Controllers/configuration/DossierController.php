@@ -39,7 +39,7 @@ class DossierController extends Controller
 
            $dossiers = Dossier::whereNull('parent')
                 ->with(['childrenRecursive', 'childrenRecursive.documents'])
-                ->where($where)
+                //->where($where)
                 ->get();
            
             // Ensuite, tu peux faire ça pour chaque dossier racine
