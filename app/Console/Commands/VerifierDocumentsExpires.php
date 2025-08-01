@@ -30,7 +30,7 @@ class VerifierDocumentsExpires extends Command
     {
 
         $documentsExpirés = Document::whereDate('date_conservation_fin', '<=', now())
-                                ->where('r_status', 'pending')
+                                ->where('r_status', 'in_service')
                                 ->get();
 
         if ($documentsExpirés->isEmpty()) {

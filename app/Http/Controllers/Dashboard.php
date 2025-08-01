@@ -13,9 +13,9 @@ class Dashboard extends Controller
         try {
 
             $data = DB::select("select json_build_object(
-                'pending', (select count(id) from t_documents where r_status = 'pending'),
-                'archive', (select count(id) from t_documents where r_status = 'archive'),
-                'deleted', (select count(id) from t_documents where r_status = 'deleted'),
+                'in_service', (select count(id) from t_documents where r_status = 'in_service'),
+                'archived', (select count(id) from t_documents where r_status = 'archived'),
+                'expired', (select count(id) from t_documents where r_status = 'expired'),
                 'daly', (select count(id) from t_documents where r_status = 'daly'),
                 'active_user', (select count(id) from t_documents where r_status = 'active'),
                 'inactive_user', (select count(id) from t_documents where r_status <> 'active')
