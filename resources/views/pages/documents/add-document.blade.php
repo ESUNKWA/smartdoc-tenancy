@@ -71,35 +71,36 @@
                             @csrf
                             <input type="text" name="type_id" value="{{ $type_id }}" hidden>
                             <input type="text" name="dossier" value="{{ $current_dossier }}" hidden>
-                            
-                            @foreach($fields as $field)
-                                <div class="col-md-4 mb-3">
-                                    <label class="fw-bold" >{{ $field->label }}</label>
-                                    @switch($field->type)
-                                    @case('text')
-                                        <input type="text" name="fields[{{ $field->id }}]" class="form-control">
-                                        @break
-                                    @case('textarea')
-                                        <textarea name="fields[{{ $field->id }}]" class="form-control"></textarea>
-                                        @break
-                                    @case('date')
-                                        <input type="date" name="fields[{{ $field->id }}]" class="form-control">
-                                        @break
-                                    @case('number')
-                                        <input type="number" name="fields[{{ $field->id }}]" class="form-control">
-                                        @break
-                                    @case('select')
-                                        <select name="fields[{{ $field->id }}]" class="form-control">
-                                        @foreach(json_decode($field->options) as $option)
-                                            <option value="{{ $option }}">{{ $option }}</option>
-                                        @endforeach
-                                        </select>
-                                        @break
-                                    @endswitch
-                                </div>
-                            @endforeach
 
                             <div class="col-md-6">
+
+                                @foreach($fields as $field)
+                                    <div class="col-md-12 mb-2">
+                                        <label class="fw-bold" >{{ $field->label }}</label>
+                                        @switch($field->type)
+                                        @case('text')
+                                            <input type="text" name="fields[{{ $field->id }}]" class="form-control">
+                                            @break
+                                        @case('textarea')
+                                            <textarea name="fields[{{ $field->id }}]" class="form-control"></textarea>
+                                            @break
+                                        @case('date')
+                                            <input type="date" name="fields[{{ $field->id }}]" class="form-control">
+                                            @break
+                                        @case('number')
+                                            <input type="number" name="fields[{{ $field->id }}]" class="form-control">
+                                            @break
+                                        @case('select')
+                                            <select name="fields[{{ $field->id }}]" class="form-control">
+                                            @foreach(json_decode($field->options) as $option)
+                                                <option value="{{ $option }}">{{ $option }}</option>
+                                            @endforeach
+                                            </select>
+                                            @break
+                                        @endswitch
+                                    </div>
+                            @endforeach
+
                                 <div class="col-md-12 mb-2">
                                     <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
