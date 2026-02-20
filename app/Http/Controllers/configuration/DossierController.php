@@ -12,6 +12,26 @@ use Illuminate\Support\Facades\Validator;
 
 class DossierController extends Controller
 {
+
+
+// Affiche les dossiers racine
+    public function index2()
+    {
+        $dossiers = Dossier::whereNull('parent')->get();
+       
+        return view('pages.configuration.dossier.dossier', compact('dossiers'));
+    }
+
+    // Affiche les sous-dossiers d’un dossier
+    public function show2(Dossier $folder)
+    {
+        $dossiers = $folder->children;
+    
+        return view('pages.configuration.dossier.dossier', [
+            'dossiers' => $dossiers,
+            'parent' => $folder
+        ]);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -83,7 +103,7 @@ class DossierController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create2()
     {
         try {
             $dossiers = Dossier::all();
@@ -100,10 +120,16 @@ class DossierController extends Controller
         }
     }
 
+    // Page formulaire création
+    public function create(Dossier $parent = null)
+    {
+        return view('pages.configuration.dossier.create', compact('parent'));
+    }
+
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store2(Request $request)
     {
         try {
 
@@ -146,6 +172,23 @@ class DossierController extends Controller
         }
     }
 
+    // Sauvegarde nouveau dossier
+    public function store(Request $request)
+    {
+        /* $request->validate([
+            'nom' => 'required|string|max:255',
+            'parent_id' => 'nullable|exists:folders,id',
+        ]); */
+
+        Dossier::create([
+            'r_nom' => $request->libelle,
+            'parent' => $request->parent_id,
+        ]);
+
+        return redirect()->route($request->parent_id ? 'folders.show' : 'dossier.list', $request->parent_id)
+                        ->with('success', 'Dossier créé avec succès !');
+    }
+
     /**
      * Display the specified resource.
      */
@@ -157,7 +200,7 @@ class DossierController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Dossier $id)
+    public function edit2(Dossier $id)
     {
         try {
             $dossiers = Dossier::all();
@@ -174,10 +217,16 @@ class DossierController extends Controller
         }
     }
 
+    // Page formulaire modification
+    public function edit(Dossier $folder)
+    {
+        return view('pages.configuration.dossier.edit', compact('folder'));
+    }
+
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, int $id)
+    public function update2(Request $request, int $id)
     {
         try {
 
@@ -221,6 +270,22 @@ class DossierController extends Controller
             throw $e;
             Log::debug($e->getMessage());
         }
+    }
+
+    // Sauvegarde modification
+    public function update(Request $request, Dossier $folder)
+    {
+        $request->validate([
+            'r_nom' => 'required|string|max:255',
+        ]);
+
+        $folder->update([
+            'r_nom' => $request->r_nom,
+        ]);
+
+        // Redirection vers le parent ou la racine
+        return redirect()->route($folder->parent ? 'folders.show' : 'dossier.list', $folder->parent)
+                        ->with('success', 'Dossier modifié avec succès !');
     }
 
     /**

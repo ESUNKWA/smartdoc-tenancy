@@ -14,9 +14,13 @@ use App\Http\Controllers\configuration\ServiceController;
 use App\Http\Controllers\document\ValidationDocController;
 use App\Http\Controllers\configuration\ConteneurController;
 use App\Http\Controllers\configuration\DroitAccesController;
-use App\Http\Controllers\configuration\SousDossierController;
 use App\Http\Controllers\document\RechercheAvanceeController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+
+
+// routes/web.php
+
+
 
 
 Route::middleware(['auth'])->group(function () {
@@ -38,32 +42,46 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
     //Dossiers
-    Route::get('/config/dossier', [DossierController::class, 'index'])->name('dossier.list');
-    Route::get('/config/dossier/create', [DossierController::class, 'create'])->name('dossier.create');
-    Route::post('/config/dossier/store', [DossierController::class, 'store'])->name('dossier.store');
-    Route::get('/config/dossier/edit/{id}', [DossierController::class, 'edit'])->name('dossier.edit');
-    Route::put('/config/dossier/update/{id}', [DossierController::class, 'update'])->name('dossier.update');
+    Route::get('/dossier', [DossierController::class, 'index2'])->name('dossier.list');
+    Route::get('/conteneur/{folder}', [DossierController::class, 'show2'])->name('folders.show');
+
+    // Création d’un dossier
+    Route::get('/dossier/create/{parent?}', [DossierController::class, 'create'])->name('folders.create');
+    Route::post('/dossier/store', [DossierController::class, 'store'])->name('folders.store');
+
+    // Afficher formulaire de modification
+    Route::get('/dossier/{folder}/edit', [DossierController::class, 'edit'])->name('folders.edit');
+
+    // Mettre à jour le dossier
+    Route::put('/dossier/{folder}', [DossierController::class, 'update'])->name('folders.update');
+
+    
+    //Route::get('/dossier', [DossierController::class, 'index'])->name('dossier.list');
+    Route::get('/dossier/create', [DossierController::class, 'create'])->name('dossier.create');
+    Route::post('/dossier/store', [DossierController::class, 'store'])->name('dossier.store');
+    Route::get('/dossier/edit/{id}', [DossierController::class, 'edit'])->name('dossier.edit');
+    Route::put('/dossier/update/{id}', [DossierController::class, 'update'])->name('dossier.update');
 
     //Droit d'accès
-    Route::get('/config/droit/acces', [DroitAccesController::class, 'index'])->name('droit.acces.list');
-    Route::get('/config/droit/acces/create', [DroitAccesController::class, 'create'])->name('droit.acces.create');
-    Route::post('/config/droit/acces/store', [DroitAccesController::class, 'store'])->name('droit.acces.store');
-    Route::get('/config/droit/acces/edit/{id}', [DroitAccesController::class, 'edit'])->name('droit.acces.edit');
-    Route::put('/config/droit/acces/update/{id}', [DroitAccesController::class, 'update'])->name('droit.acces.update');
+    Route::get('/droit/acces', [DroitAccesController::class, 'index'])->name('droit.acces.list');
+    Route::get('/droit/acces/create', [DroitAccesController::class, 'create'])->name('droit.acces.create');
+    Route::post('/droit/acces/store', [DroitAccesController::class, 'store'])->name('droit.acces.store');
+    Route::get('/droit/acces/edit/{id}', [DroitAccesController::class, 'edit'])->name('droit.acces.edit');
+    Route::put('/droit/acces/update/{id}', [DroitAccesController::class, 'update'])->name('droit.acces.update');
 
     //Emplacement physique des documents
-    Route::get('/config/emplacement/physique', [EmplacementPhysiqueController::class, 'index'])->name('emplacement.physique');
-    Route::get('/config/emplacement/physique/create', [EmplacementPhysiqueController::class, 'create'])->name('emplacement.physique.create');
-    Route::post('/config/emplacement/physique/store', [EmplacementPhysiqueController::class, 'store'])->name('emplacement.physique.store');
-    Route::get('/config/emplacement/physique/edit/{id}', [EmplacementPhysiqueController::class, 'edit'])->name('emplacement.physique.edit');
-    Route::put('/config/emplacement/physique/update/{id}', [EmplacementPhysiqueController::class, 'update'])->name('emplacement.physique.update');
+    Route::get('/emplacement/physique', [EmplacementPhysiqueController::class, 'index'])->name('emplacement.physique');
+    Route::get('/emplacement/physique/create', [EmplacementPhysiqueController::class, 'create'])->name('emplacement.physique.create');
+    Route::post('/emplacement/physique/store', [EmplacementPhysiqueController::class, 'store'])->name('emplacement.physique.store');
+    Route::get('/emplacement/physique/edit/{id}', [EmplacementPhysiqueController::class, 'edit'])->name('emplacement.physique.edit');
+    Route::put('/emplacement/physique/update/{id}', [EmplacementPhysiqueController::class, 'update'])->name('emplacement.physique.update');
 
     //Conteurs
-    Route::get('/config/conteneur', [ConteneurController::class, 'index'])->name('conteneur');
-    Route::get('/config/conteneur/create', [ConteneurController::class, 'create'])->name('conteneur.create');
-    Route::post('/config/conteneur/store', [ConteneurController::class, 'store'])->name('conteneur.store');
-    Route::get('/config/conteneur/edit/{id}', [ConteneurController::class, 'edit'])->name('conteneur.edit');
-    Route::put('/config/conteneur/update/{id}', [ConteneurController::class, 'update'])->name('conteneur.update');
+    Route::get('/conteneur', [ConteneurController::class, 'index'])->name('conteneur');
+    Route::get('/conteneur/create', [ConteneurController::class, 'create'])->name('conteneur.create');
+    Route::post('/conteneur/store', [ConteneurController::class, 'store'])->name('conteneur.store');
+    Route::get('/conteneur/edit/{id}', [ConteneurController::class, 'edit'])->name('conteneur.edit');
+    Route::put('/conteneur/update/{id}', [ConteneurController::class, 'update'])->name('conteneur.update');
 
     Route::get('/document', [DocumentController::class, 'index'])->name('document.list');
     Route::get('/document/create/step1', [DocumentController::class, 'create_step1'])->name('document.create.step1');

@@ -12,12 +12,22 @@ class Dossier extends Model
     protected $table = 't_dossiers';
     protected $fillable = ['r_nom', 'parent', 'service_id', 'r_description'];
 
-    
-    // Déclare une relation "one-to-many" avec les enfants
-    public function sous_dossiers()
+    // Pour le fil d’Ariane
+    public function getBreadcrumb()
     {
-        return $this->hasMany(SousDossier::class, 'r_dossier', 'id');
+        $breadcrumb = collect();
+        $folder = $this;
+
+        while ($folder) {
+            $breadcrumb->prepend($folder);
+
+            // évite tout problème de lazy loading
+            $folder = $folder->parents()->first();
+        }
+
+        return $breadcrumb;
     }
+
 
     // Dossier parent
     public function parents()
@@ -38,6 +48,7 @@ class Dossier extends Model
     {
         return $this->children()->with('allChildren');
     }
+    
 
     public function childrenRecursive()
     {
