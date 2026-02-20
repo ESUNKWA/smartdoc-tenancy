@@ -182,7 +182,7 @@ class DossierController extends Controller
 
         Dossier::create([
             'r_nom' => $request->libelle,
-            'parent' => $request->parent_id,
+            'parent' => $request->parent_id
         ]);
 
         return redirect()->route($request->parent_id ? 'folders.show' : 'dossier.list', $request->parent_id)
