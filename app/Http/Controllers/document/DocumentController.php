@@ -159,7 +159,7 @@ class DocumentController extends Controller
     {
         try {
             $dossiers = ( new DossierController )->list();
-        
+         
             return view('pages.documents.add-document-step-1', compact('dossiers'));
 
         } catch (\Throwable $e) {
