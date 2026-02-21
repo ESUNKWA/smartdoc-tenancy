@@ -21,6 +21,16 @@
                     <i class="ph-duotone  ph-squares-four"></i> Tableau de bord
                 </a>
             </li>
+            <li class="no-sub">
+                <a class="" href="{{route('folders.list')}}">
+                    <i class="ph-duotone  ph-folders"></i> Dossiers
+                </a>
+            </li>
+            <li class="no-sub">
+                <a class="" href="{{route('show.partage.document')}}">
+                    <i class="ph-duotone  ph-users"></i> Partages
+                </a>
+            </li>
 
             <li>
                 <a class="" data-bs-toggle="collapse" href="#document" aria-expanded="false">
@@ -31,7 +41,6 @@
                     <li><a href="{{ route('document.create.step1') }}">Ajout document</a></li>
                     <li><a href="{{ route('document.create.step1') }}">Bordereaux</a></li>
                     <li><a href="{{ route('document.list') }}">Voir les documents</a></li>
-                    <li><a href="{{ route('show.partage.document') }}">Partage et collaboration</a></li>
                     <li><a href="{{ route('recherche.avancee.get') }}">Recherche avancée</a></li>
                 </ul>
 
@@ -55,8 +64,7 @@
                     Configuration
                 </a>
                 <ul class="collapse" id="configuration">
-                    <li><a href="{{ url('type-document') }}">types de documents</a></li>
-                    <li><a href="{{ route('dossier.list') }}">Dossiers</a></li>                    
+                    <li><a href="{{ url('type-document') }}">types de documents</a></li>                    
                     <li><a href="{{ route('emplacement.physique') }}">Rayons</a></li>
                     <li><a href="{{ route('conteneur') }}">Boîtes d'archives</a></li>
                     <li><a href="{{ route('droit.acces.list') }}">Accès documents</a></li>

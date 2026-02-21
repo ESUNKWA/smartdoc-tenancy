@@ -2,28 +2,25 @@
 
 namespace App\Http\Controllers\document;
 
-use App\Models\User;
-use App\Models\Dossier;
-use App\Models\Service;
-use App\Models\Document;
-use App\Models\Conteneur;
-use App\Models\FormField;
-use App\Models\DroitAcces;
-use App\Models\TypeDocument;
-use Illuminate\Http\Request;
-use App\Models\DocumentFieldValue;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Validator;
-use App\Http\Controllers\NumDocController;
-use App\Http\Controllers\users\usersController;
 use App\Http\Controllers\configuration\DossierController;
 use App\Http\Controllers\configuration\DroitAccesController;
-use App\Http\Controllers\configuration\SousDossierController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\NumDocController;
+use App\Http\Controllers\users\usersController;
+use App\Models\Conteneur;
+use App\Models\Document;
+use App\Models\Dossier;
+use App\Models\DroitAcces;
+use App\Models\FormField;
+use App\Models\Service;
+use App\Models\TypeDocument;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class DocumentController extends Controller
 {
@@ -45,6 +42,7 @@ class DocumentController extends Controller
                 'selectedDossier' => null,
                 'services' => $services
             ]);
+
         } catch (\Throwable $th) {
             throw $th;
         }
@@ -175,14 +173,11 @@ class DocumentController extends Controller
             
             $current_dossier = Dossier::with('parents')->find($dossier->id);
             $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
-            
-            //$types = TypeDocument::all();
+
             $fields = null;
             $type_id = $type_doc->id;
         
             $fields = FormField::where('type_document_id', $type_id)->get();
-
-            //return view('pages.documents.create', compact('types', 'fields'));
          
             $dossiers = ( new DossierController )->list();
             $droits   = ( new DroitAccesController )->list();
@@ -200,7 +195,7 @@ class DocumentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store2(Request $request)
     {
         
         try {
@@ -256,7 +251,7 @@ class DocumentController extends Controller
                         $numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
 
                         $document = Document::create([
-                            'document_type_id' => intval($request->type_id),
+                            //'document_type_id' => intval($request->type_id),
                             'r_libelle' => $request->libelle,
                             'r_chemin' => $filePath,
                             'r_version' => $seqence,
@@ -290,6 +285,53 @@ class DocumentController extends Controller
             DB::rollback();
             dd($e->getMessage());
         }
+    }
+
+    public function store(Request $request)
+    {
+        
+        
+        $request->validate([
+            'libelle' => 'required|string|max:255',
+            'fichiers.*' => 'required|mimes:pdf|max:5120',
+            'dossier' => 'required|exists:t_dossiers,id',
+        ]);
+
+        // $filePath = $request->file('fichier')
+        //                     ->store('documents', 'public');
+        //$storage_dir = $folder->parents == null? $folder_id : $folder->parents->id.'/'. $folder_id;
+
+        if ($request->hasFile('fichiers')) {
+            foreach ($request->file('fichiers') as $file) {
+                if ($file->isValid()) {
+                    $fileName = $file->getClientOriginalName();
+                    $filePath = $file->store('documents', 'public');
+                    
+                    $doc = new NumDocController;
+                    //$seqence = $doc->generate_sequence_doc(intval($folder_id));
+                    //$numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
+
+                    $document = Document::create([
+                        //'document_type_id' => intval($request->type_id),
+                        'r_libelle' => $request->libelle,
+                        'r_chemin' => $filePath,
+                        //'r_version' => $seqence,
+                        'r_dossier' =>   $request->dossier,
+                        //'r_num_doc' => intval($numero) + 1,
+                        'r_description' => $request->description,
+                        //'r_droit_acces' => implode(",",$checkboxValues),
+                        'r_nom_fichier' => $fileName,
+                        'r_accessibilite' => $request->accessibilite,
+                        'r_utilisateur' => Auth::user()->id,
+                        'r_emplacement' => json_decode($request->emplacement)->id,
+                        'r_conteneur' => $request->conteneur,
+                    ]);
+                }
+            }
+        }
+
+        return redirect()->back()
+                        ->with('success', 'Document ajouté avec succès !');
     }
 
     /**

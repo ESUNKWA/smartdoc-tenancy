@@ -19,7 +19,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary">Enregistrer</button>
-                <a href="{{ $folder->parent ? route('folders.show', $folder->parent) : route('dossier.list') }}" 
+                <a href="{{ $folder->parent ? route('folders.show', $folder->parent) : route('folders.list') }}" 
                    class="btn btn-secondary">Annuler</a>
             </form>
         </div>

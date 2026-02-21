@@ -1,21 +1,21 @@
 <?php
 
-use App\Http\Controllers\Dashboard;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArchiveController;
-use App\Http\Controllers\FormFieldController;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\users\usersController;
-use App\Http\Controllers\TypeDocumentController;
+use App\Http\Controllers\configuration\ConteneurController;
+use App\Http\Controllers\configuration\DossierController;
+use App\Http\Controllers\configuration\DroitAccesController;
+use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+use App\Http\Controllers\configuration\ServiceController;
+use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\document\DocumentController;
 use App\Http\Controllers\document\PartageDocController;
-use App\Http\Controllers\configuration\DossierController;
-use App\Http\Controllers\configuration\ServiceController;
-use App\Http\Controllers\document\ValidationDocController;
-use App\Http\Controllers\configuration\ConteneurController;
-use App\Http\Controllers\configuration\DroitAccesController;
 use App\Http\Controllers\document\RechercheAvanceeController;
-use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+use App\Http\Controllers\document\ValidationDocController;
+use App\Http\Controllers\FormFieldController;
+use App\Http\Controllers\TypeDocumentController;
+use App\Http\Controllers\users\usersController;
+use Illuminate\Support\Facades\Route;
 
 
 // routes/web.php
@@ -42,12 +42,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
     //Dossiers
-    Route::get('/dossier', [DossierController::class, 'index2'])->name('dossier.list');
-    Route::get('/conteneur/{folder}', [DossierController::class, 'show2'])->name('folders.show');
-
+    Route::get('/dossier', [DossierController::class, 'index'])->name('folders.list');
+     Route::post('/dossier/store', [DossierController::class, 'store'])->name('folders.store');
+     
     // Création d’un dossier
     Route::get('/dossier/create/{parent?}', [DossierController::class, 'create'])->name('folders.create');
-    Route::post('/dossier/store', [DossierController::class, 'store'])->name('folders.store');
+   
+    Route::get('/dossier/{folder}', [DossierController::class, 'show'])->name('folders.show');
 
     // Afficher formulaire de modification
     Route::get('/dossier/{folder}/edit', [DossierController::class, 'edit'])->name('folders.edit');
@@ -55,10 +56,7 @@ Route::middleware(['auth'])->group(function () {
     // Mettre à jour le dossier
     Route::put('/dossier/{folder}', [DossierController::class, 'update'])->name('folders.update');
 
-    
-    //Route::get('/dossier', [DossierController::class, 'index'])->name('dossier.list');
     Route::get('/dossier/create', [DossierController::class, 'create'])->name('dossier.create');
-    Route::post('/dossier/store', [DossierController::class, 'store'])->name('dossier.store');
     Route::get('/dossier/edit/{id}', [DossierController::class, 'edit'])->name('dossier.edit');
     Route::put('/dossier/update/{id}', [DossierController::class, 'update'])->name('dossier.update');
 
@@ -83,10 +81,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/conteneur/edit/{id}', [ConteneurController::class, 'edit'])->name('conteneur.edit');
     Route::put('/conteneur/update/{id}', [ConteneurController::class, 'update'])->name('conteneur.update');
 
+
+    Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
+
     Route::get('/document', [DocumentController::class, 'index'])->name('document.list');
     Route::get('/document/create/step1', [DocumentController::class, 'create_step1'])->name('document.create.step1');
     Route::get('/document/create/{dossier}', [DocumentController::class, 'create'])->name('document.create');
-    Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
+    
     Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
     Route::get('/document/edit/{document}', [DocumentController::class, 'edit'])->name('document.edit');
     Route::delete('/document/delete/{document}', [DocumentController::class, 'destroy'])->name('document.destroy');

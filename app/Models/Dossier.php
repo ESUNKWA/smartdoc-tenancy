@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 class Dossier extends Model
 {
     protected $table = 't_dossiers';
-    protected $fillable = ['r_nom', 'parent', 'service_id', 'r_description'];
+    protected $fillable = ['r_nom', 'parent', 'service_id'];
 
     // Pour le fil d’Ariane
     public function getBreadcrumb()

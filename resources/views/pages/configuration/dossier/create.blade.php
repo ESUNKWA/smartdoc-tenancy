@@ -21,7 +21,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary">Créer le dossier</button>
-                <a href="{{ isset($parent) ? route('folders.show', $parent) : route('folders.index') }}" class="btn btn-secondary">Annuler</a>
+                <a href="{{ isset($parent) ? route('folders.show', $parent) : route('folders.list') }}" class="btn btn-secondary">Annuler</a>
             </form>
         </div>
     </div>
