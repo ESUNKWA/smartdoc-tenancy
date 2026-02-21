@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\document;
 
-use App\Models\RechercheAvancee;
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Controllers\configuration\DossierController;
 use App\Http\Controllers\configuration\DroitAccesController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
+use App\Http\Controllers\Controller;
 use App\Models\Document;
-use Illuminate\Support\Facades\DB;
 use App\Models\DroitAcces;
+use App\Models\RechercheAvancee;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class RechercheAvanceeController extends Controller
 {
@@ -22,11 +23,11 @@ class RechercheAvanceeController extends Controller
     {
         try {
 
-            $dossiers = ( new DossierController )->list();
+            //$dossiers = ( new DossierController )->list();
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
             return view('pages.documents.recherche-document', [
-                'dossiers' => $dossiers,
+               
                 'droits' => $droits,
                 'emplacements' => $emplacements,
                 'libelle' => null

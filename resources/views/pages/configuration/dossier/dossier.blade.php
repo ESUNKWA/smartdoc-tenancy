@@ -298,7 +298,7 @@
 
                                             <div class="table-responsive">
                                                 <table id="recentdatatable"
-                                                    class="table table-bottom-border  recent-table align-middle table-hover mb-0">
+                                                    class="table">
                                                     <thead>
                                                     <tr>
                                                         <th scope="col">Document</th>
@@ -318,8 +318,8 @@
                                                                         {{-- onclick="showDocument('{{ asset('storage/'.$doc->r_chemin) }}')" --}}
                                                                         onclick='showDocument(@json($doc))'
                                                                         target="_blank"
-                                                                        class="btn btn-sm btn-outline-primary">
-                                                                            <i class="ph-duotone ph-file-text fs-1 text-warning"></i> {{ $doc->r_libelle }}
+                                                                        class="btn btn-sm">
+                                                                            <i class="ph-duotone ph-file-text text-warning"></i> {{ $doc->r_libelle }}
                                                                         </a>
                                                                     </div>
                                                                 </td>
