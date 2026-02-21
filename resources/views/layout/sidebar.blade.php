@@ -38,9 +38,7 @@
                     Gestion document
                 </a>
                 <ul class="collapse" id="document">
-                    <li><a href="{{ route('document.create.step1') }}">Ajout document</a></li>
-                    <li><a href="{{ route('document.create.step1') }}">Bordereaux</a></li>
-                    <li><a href="{{ route('document.list') }}">Voir les documents</a></li>
+                    <li><a href="#">Bordereaux</a></li>
                     <li><a href="{{ route('recherche.avancee.get') }}">Recherche avancée</a></li>
                 </ul>
 

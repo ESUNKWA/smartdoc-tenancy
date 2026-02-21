@@ -85,14 +85,13 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
 
     Route::get('/document', [DocumentController::class, 'index'])->name('document.list');
-    Route::get('/document/create/step1', [DocumentController::class, 'create_step1'])->name('document.create.step1');
     Route::get('/document/create/{dossier}', [DocumentController::class, 'create'])->name('document.create');
     
-    Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
+    //Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
     Route::get('/document/edit/{document}', [DocumentController::class, 'edit'])->name('document.edit');
     Route::delete('/document/delete/{document}', [DocumentController::class, 'destroy'])->name('document.destroy');
     Route::put('/document/update/{document}', [DocumentController::class, 'update'])->name('document.update');
-    Route::get('/document/view/{dossier}/{sousdossier}/{id_document}', [DocumentController::class, 'list_docs_by_dossier2'])->name('list_docs_by_dossier2');
+    //Route::get('/document/view/{dossier}/{sousdossier}/{id_document}', [DocumentController::class, 'list_docs_by_dossier2'])->name('list_docs_by_dossier2');
 
     Route::get('/recherche/avancee', [RechercheAvanceeController::class, 'index'])->name('recherche.avancee.get');
     Route::post('/recherche/avancee', [RechercheAvanceeController::class, 'search_documents'])->name('recherche.avancee.post');
