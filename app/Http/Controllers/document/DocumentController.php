@@ -7,6 +7,7 @@ use App\Http\Controllers\configuration\DroitAccesController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\NumDocController;
+use App\Http\Controllers\TypeDocumentController;
 use App\Http\Controllers\users\usersController;
 use App\Models\Conteneur;
 use App\Models\Document;
@@ -24,6 +25,29 @@ use Illuminate\Support\Facades\Validator;
 
 class DocumentController extends Controller
 {
+
+ // DocumentController.php
+    public function assignToFolder(Request $request)
+    {
+        $request->validate([
+            'documents' => 'required|array',
+            'folder_id' => 'required|exists:t_dossiers,id',
+        ]);
+
+        $folderId = $request->folder_id;
+        foreach($request->documents as $docId) {
+            $document = Document::find($docId);
+            if($document) {
+                $document->r_dossier = $folderId;
+                $document->save();
+            }
+        }
+
+        return redirect()->back()
+                 ->with('success', 'Document ajouté avec succès !')
+                 ->with('current_folder_id', $request->dossier); // mémoriser le dossier
+    }
+    
     /**
      * Display a listing of the resource.
      */
@@ -169,7 +193,11 @@ class DocumentController extends Controller
     public function create(Dossier $dossier)
     {
         try {
-
+            
+            $emplacements = (new EmplacementPhysiqueController)->list();
+            $typedocuments = (new TypeDocumentController)->getAll();
+            
+            return   view('pages.documents.create', compact('emplacements', 'typedocuments'));
             
             $current_dossier = Dossier::with('parents')->find($dossier->id);
             $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
@@ -192,114 +220,15 @@ class DocumentController extends Controller
         }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+
     public function store2(Request $request)
     {
-        
-        try {
-
-            DB::beginTransaction();
-
-            // Définir les règles de validation
-            $rules = [
-                'libelle' => 'required|string|max:255',
-                'fichiers.*' => 'required|mimes:pdf|max:5120',
-                'emplacement' => 'required',
-                'conteneur' => 'required',
-                //'droit-acces' => 'required'
-            ];
-
-            // Personnaliser les messages d'erreurs (optionnel)
-            $messages = [
-                'libelle.required' => 'Le champ libellé est obligatoire.',
-                'libelle.max' => 'Le libellé doit avoit 255 carractères maximum.',
-                'fichiers.required' => 'Veuillez selectionner le document à archiver',
-                'emplacement.required' => 'Veuillez selectionner l\'emplacement physique',
-                'conteneur.required' => 'Veuillez selectionner le conteneur du document',
-            ];
-
-            // Créer une instance de Validator
-            $validator = Validator::make($request->all(), $rules, $messages);
-           
-            // Vérifier si la validation échoue
-            if ($validator->fails()) {
-                return redirect()->back()
-                    ->withErrors($validator) // Retourne les erreurs
-                    ->withInput(); // Garde les anciennes valeurs
-            } 
-
-            $folder = json_decode($request->dossier);
-
-            
-            $folder_id = $folder->id;
-            
-            $storage_dir = $folder->parents == null? $folder_id : $folder->parents->id.'/'. $folder_id;
-
-            $checkboxValues = $request->input('droit_acces', []);
-            
-            
-            if ($request->hasFile('fichiers')) {
-                foreach ($request->file('fichiers') as $file) {
-                    if ($file->isValid()) {
-                        $fileName = $file->getClientOriginalName();
-                        $filePath = $file->store('uploads/'.$storage_dir, 'public');
-                       
-                        $doc = new NumDocController;
-                        $seqence = $doc->generate_sequence_doc(intval($folder_id));
-                        $numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
-
-                        $document = Document::create([
-                            //'document_type_id' => intval($request->type_id),
-                            'r_libelle' => $request->libelle,
-                            'r_chemin' => $filePath,
-                            'r_version' => $seqence,
-                            'r_dossier' =>   $folder_id,
-                            'r_num_doc' => intval($numero) + 1,
-                            'r_description' => $request->description,
-                            'r_droit_acces' => implode(",",$checkboxValues),
-                            'r_nom_fichier' => $fileName,
-                            'r_accessibilite' => $request->accessibilite,
-                            'r_utilisateur' => Auth::user()->id,
-                            'r_emplacement' => json_decode($request->emplacement)->id,
-                            'r_conteneur' => $request->conteneur,
-                        ]);
-                    }
-                }
-            }
-            
-
-            DB::select("
-            UPDATE t_documents SET search_vector = 
-            setweight(to_tsvector('french', coalesce(r_libelle, '')), 'A') ||
-            setweight(to_tsvector('french', coalesce(r_nom_fichier, '')), 'B') ||
-            setweight(to_tsvector('french', coalesce(date_conservation_fin::text, '')), 'B') ||
-            setweight(to_tsvector('french', coalesce(r_description, '')), 'B');");
-
-            DB::commit();
-
-            return back()->with("success", "Enregistrement effectué avec succès");
-
-        } catch (\Throwable $e) {
-            DB::rollback();
-            dd($e->getMessage());
-        }
-    }
-
-    public function store(Request $request)
-    {
-        
         
         $request->validate([
             'libelle' => 'required|string|max:255',
             'fichiers.*' => 'required|mimes:pdf|max:5120',
             'dossier' => 'required|exists:t_dossiers,id',
         ]);
-
-        // $filePath = $request->file('fichier')
-        //                     ->store('documents', 'public');
-        //$storage_dir = $folder->parents == null? $folder_id : $folder->parents->id.'/'. $folder_id;
 
         if ($request->hasFile('fichiers')) {
             foreach ($request->file('fichiers') as $file) {
@@ -327,6 +256,72 @@ class DocumentController extends Controller
                         'r_conteneur' => $request->conteneur,
                     ]);
                 }
+            }
+        }
+
+        // 🔥 Enregistrer champs dynamiques
+        if ($request->has('fields')) {
+            foreach ($request->fields as $fieldId => $value) {
+
+                $document->fields()->attach($fieldId, [
+                    'value' => $value
+                ]);
+            }
+        }
+
+        return redirect()->back()
+                        ->with('success', 'Document ajouté avec succès !');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'libelle' => 'required|string|max:255',
+            'fichiers.*' => 'required|mimes:pdf|max:5120',
+            //'dossier' => 'required|exists:t_dossiers,id',
+        ]);
+
+        // ✅ 1️⃣ Création du document (UNE SEULE FOIS)
+        $document = Document::create([
+            'r_libelle'       => $request->libelle,
+            //'r_dossier'       => $request->dossier,
+            'r_description'   => $request->description,
+            'r_accessibilite' => $request->accessibilite,
+            'r_utilisateur'   => Auth::id(),
+            'r_emplacement'   => json_decode($request->emplacement)->id ?? null,
+            'r_conteneur'     => $request->conteneur,
+            'document_type_id'=> $request->type_id ?? null,
+        ]);
+
+        // ✅ 2️⃣ Enregistrer les fichiers dans document_files
+        if ($request->hasFile('fichiers')) {
+
+            $version = 1;
+
+            foreach ($request->file('fichiers') as $file) {
+
+                if ($file->isValid()) {
+
+                    $fileName = $file->getClientOriginalName();
+                    $filePath = $file->store('documents', 'public');
+
+                    $document->files()->create([
+                        'r_nom_fichier' => $fileName,
+                        'r_chemin'      => $filePath,
+                        'r_version'     => $version++
+                    ]);
+                }
+            }
+        }
+
+        // ✅ 3️⃣ Enregistrer champs dynamiques
+        if ($request->has('fields')) {
+
+            foreach ($request->fields as $fieldId => $value) {
+
+                $document->fields()->attach($fieldId, [
+                    'value' => $value
+                ]);
             }
         }
 

@@ -38,6 +38,8 @@
                     Gestion document
                 </a>
                 <ul class="collapse" id="document">
+                    <li><a href="{{route('document.create')}}">Ajouter un document</a></li>
+                    <li><a href="{{route('dossiers.tree')}}">Organiser documents</a></li>
                     <li><a href="#">Bordereaux</a></li>
                     <li><a href="{{ route('recherche.avancee.get') }}">Recherche avancée</a></li>
                 </ul>

@@ -26,10 +26,11 @@
                             <table id="example" class="display app-data-table default-data-table">
                                 <thead>
                                 <tr>
-                                    <th>Service</th>
+                                    
                                     <th class="text-center" style="width: 80px;">Nom</th>
                                     <th>Prenoms</th>
                                     <th class="d-none d-sm-table-cell" style="width: 30%;">Email</th>
+                                    <th>Service</th>
                                     <th style="width: 15%;">Statut</th>
                                     <th style="width: 15%;">Action</th>
                                 </tr>
@@ -37,10 +38,11 @@
                                 <tbody>
                                     @foreach ($users as $user)
                                         <tr>
-                                            <td class="text-center">{{ $user->service? $user->service->r_nom: null}}</td>
+                                            
                                             <td class="text-center">{{ $user->name }}</td>
                                             <td class="fw-semibold">{{ $user->firstname }}</td>
                                             <td class="fw-semibold">{{ $user->email }}</td>
+                                            <td class="text-center">{{ $user->service? $user->service->r_nom: null}}</td>
                                             <td class="d-none d-sm-table-cell">
                                                 @if ($user->status == 'enable')
                                                     <span class="badge bg-success">Actif</span>

@@ -19,7 +19,7 @@ class usersController extends Controller
     {
         try {
             $users = User::with('service')->get();
-             
+             //dd( $users);
             return view('pages.users.users', ['users' => $users]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());

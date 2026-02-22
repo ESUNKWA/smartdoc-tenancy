@@ -41,6 +41,8 @@ Route::middleware(['auth'])->group(function () {
     //Login
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
+     Route::get('/organisation/document', [DossierController::class, 'tree'])->name('dossiers.tree');
+
     //Dossiers
     Route::get('/dossier', [DossierController::class, 'index'])->name('folders.list');
      Route::post('/dossier/store', [DossierController::class, 'store'])->name('folders.store');
@@ -82,10 +84,16 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/conteneur/update/{id}', [ConteneurController::class, 'update'])->name('conteneur.update');
 
 
+    // web.php
+    Route::post('/documents/assign', [DocumentController::class, 'assignToFolder'])->name('documents.assign');
+    Route::post('/folders/remove-documents', [DossierController::class, 'removeDocuments'])
+     ->name('folders.removeDocuments');
+     
     Route::post('/document/store', [DocumentController::class, 'store'])->name('document.store');
+   
 
     Route::get('/document', [DocumentController::class, 'index'])->name('document.list');
-    Route::get('/document/create/{dossier}', [DocumentController::class, 'create'])->name('document.create');
+    Route::get('/document/create', [DocumentController::class, 'create'])->name('document.create');
     
     //Route::get('/document/dossier', [DocumentController::class, 'list_docs_by_dossier'])->name('list_docs_by_dossier');
     Route::get('/document/edit/{document}', [DocumentController::class, 'edit'])->name('document.edit');

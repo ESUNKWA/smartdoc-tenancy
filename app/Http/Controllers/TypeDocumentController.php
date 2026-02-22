@@ -14,6 +14,18 @@ class TypeDocumentController extends Controller
         return view('pages.configuration.type-document.type-document', compact('types'));
     }
 
+    public function getAll()
+    {
+        try {
+
+            $emplacementPhysique = TypeDocument::orderBy('r_libelle', 'asc')->get();
+            return $emplacementPhysique;
+
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
     public function create() {
         return view('pages.configuration.type-document.form-type-document', ['type_document' => null, 'title' => 'Saisir un nouveau type de document']);
     }

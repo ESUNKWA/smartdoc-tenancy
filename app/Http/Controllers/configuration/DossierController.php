@@ -4,6 +4,7 @@ namespace App\Http\Controllers\configuration;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\users\usersController;
+use App\Models\Document;
 use App\Models\Dossier;
 use App\Models\FormField;
 use App\Models\Service;
@@ -16,6 +17,29 @@ use Illuminate\Support\Facades\Validator;
 class DossierController extends Controller
 {
 
+    public function tree()
+    {
+        $dossiers = Dossier::whereNull('parent')
+        ->where('service_id', Auth::user()->service_id)
+        ->with(['documents', 'childrenRecursive'])
+        ->get();
+
+        $documentNotAffetedFolder = Document::whereNull('r_dossier')->with(['files','documentType'])->get();
+        //dd($documentNotAffetedFolder);
+        
+        return view('pages.configuration.dossier.tree', compact('dossiers', 'documentNotAffetedFolder'));
+    }
+
+   public function removeDocuments(Request $request)
+    {
+
+        $ids = explode(',', $request->docs_ids);
+
+        // Mettre le dossier à null
+        Document::whereIn('id', $ids)->update(['r_dossier' => null]);
+
+        return redirect()->back()->with('success', 'Documents retirés du dossier avec succès !');
+    }
 
 // Affiche les dossiers racine
     public function index()
@@ -70,6 +94,9 @@ class DossierController extends Controller
      */
     public function show(Dossier $folder)
     {
+        $dossiers = $folder->children;
+        $documents = $folder->documents;
+
         $current_dossier = Dossier::with('parents')->find($folder->id);
         $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
 
@@ -77,10 +104,17 @@ class DossierController extends Controller
            $fields = FormField::where('type_document_id', $type_doc->id)->get();
         }
         
+
         $dossiers = $folder->children;
         $documents = $folder->documents;
+
+
         $emplacements = (new EmplacementPhysiqueController)->list();
         $users = (new usersController)->list(Auth::user()->id);
+
+
+        // 🔥 IMPORTANT : charger les champs dynamiques
+        //$documents = $folder->documents()->with('fields')->get();
 
         //dd($documents);
 

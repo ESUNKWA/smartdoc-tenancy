@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
-use App\Models\User;
-use App\Models\Dossier;
 use App\Models\Conteneur;
-use App\Models\TypeDocument;
 use App\Models\DocumentFieldValue;
+use App\Models\DocumentFile;
+use App\Models\Dossier;
 use App\Models\EmplacementPhysique;
+use App\Models\TypeDocument;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -88,11 +89,24 @@ class Document extends Model
         return $this->hasMany(DocumentFieldValue::class);
     }
 
+    public function fields()
+    {
+        return $this->belongsToMany(DocumentFieldValue::class, 
+        'document_field_values', 
+        'document_id',
+        'form_field_id')->withPivot('value')->withTimestamps();
+    }
+
     /**
      * (Optionnel) Le propriétaire du document
      */
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function files()
+    {
+        return $this->hasMany(DocumentFile::class, 'document_id');
     }
 }

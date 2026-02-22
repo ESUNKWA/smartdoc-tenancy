@@ -52,7 +52,9 @@ class Dossier extends Model
 
     public function childrenRecursive()
     {
-        return $this->children()->with('childrenRecursive');
+         return $this->children()
+                ->with(['documents', 'childrenRecursive']);
+        //return $this->children()->with('childrenRecursive');
     }
 
     // Sous-dossiers
