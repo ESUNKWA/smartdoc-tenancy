@@ -87,4 +87,6 @@ class Dossier extends Model
         return $this->belongsTo(TypeDocument::class);
     }
 
+    
+
 }

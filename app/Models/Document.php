@@ -109,4 +109,5 @@ class Document extends Model
     {
         return $this->hasMany(DocumentFile::class, 'document_id');
     }
+
 }

@@ -104,8 +104,9 @@ class DossierController extends Controller
         
 
         $dossiers = $folder->children;
-        $documents = $folder->documents()->with(['files', 'user'])->get();
+        $documents = $folder->documents()->with(['files', 'user', 'dossier.service'])->get();
        
+        //dd($documents);
 
         $emplacements = (new EmplacementPhysiqueController)->list();
         $users = (new usersController)->list(Auth::user()->id);

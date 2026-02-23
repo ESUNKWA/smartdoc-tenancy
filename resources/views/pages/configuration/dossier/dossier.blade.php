@@ -110,7 +110,7 @@
                                         data-bs-target="#description-tab-pane" type="button" role="tab"
                                         aria-controls="description-tab-pane" aria-selected="true"> <i
                                         class="ti ti-plus pe-1 ps-1"></i>
-                                    Nouveau document</button>
+                                    Sous repertoire</button>
                             </li>
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="howowrk-tab" data-bs-toggle="tab"
@@ -121,7 +121,7 @@
                                 <button class="nav-link" id="drawbacks-tab" data-bs-toggle="tab"
                                         data-bs-target="#drawbacks-tab-pane" type="button" role="tab"
                                         aria-controls="drawbacks-tab-pane" aria-selected="false"><i
-                                        class="ti ti-folders pe-1 ps-1"></i>Sous repertoire</button>
+                                        class="ti ti-folders pe-1 ps-1"></i>Nouveau document</button>
                             </li>
 
                         </ul>
@@ -132,154 +132,7 @@
                                  aria-labelledby="description-tab" tabindex="0">
 
 
-                                @if (session('success'))
-                                    {{-- <div class="alert alert-success alert-dismissible fade show" role="alert"> --}}
-                                    <div class="alert alert-light-border-success d-flex align-items-center justify-content-between" role="alert">
-                                        <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
-                                        <p> {{ session('success') }}</p>
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
-                                    </div>
-                                @endif
-
-                                @if ($errors->any())
-                                    <div class="alert alert-light-border-danger d-flex align-items-center justify-content-between">
-                                        <ul>
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                        <i class="ti ti-x" data-bs-dismiss="alert"></i>
-                                    </div>
-                                @endif
-
-
-                             
-                                <form class="row g-3 needs-validation " action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data" id="pdfForm">
-                                    @csrf
-                                    <input type="hidden" name="dossier" value="{{ $parent->id ?? '' }}">
-                                    <input type="text" name="type_id" value="{{ $type_id }}" hidden>
-
-                                    <div class="col-md-6">
-
-                                        @isset($fields)
-                                            <div class="alert alert-border-primary" role="alert">
-                                                @foreach($fields as $field)
-                                                    <div class="col-md-12 mb-2">
-                                                        <label class="fw-bold" >{{ $field->label }}</label>
-                                                        @switch($field->type)
-                                                        @case('text')
-                                                            <input type="text" name="fields[{{ $field->id }}]" class="form-control">
-                                                            @break
-                                                        @case('textarea')
-                                                            <textarea name="fields[{{ $field->id }}]" class="form-control"></textarea>
-                                                            @break
-                                                        @case('date')
-                                                            <input type="date" name="fields[{{ $field->id }}]" class="form-control">
-                                                            @break
-                                                        @case('number')
-                                                            <input type="number" name="fields[{{ $field->id }}]" class="form-control">
-                                                            @break
-                                                        @case('select')
-                                                            <select name="fields[{{ $field->id }}]" class="form-control">
-                                                            @foreach(json_decode($field->options) as $option)
-                                                                <option value="{{ $option }}">{{ $option }}</option>
-                                                            @endforeach
-                                                            </select>
-                                                            @break
-                                                        @endswitch
-                                                    </div>
-                                                @endforeach
-                                            </div>
-                                        @endisset
-
-                                        
-
-                                        
-
-                                        <div class="col-md-12 mb-2">
-                                            <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
-                                        </div>
-                                        <div class="col-md-12 mb-2">
-                                            <label for="fichierInput" class="form-label">Charger les documents PDF</label>
-                                            <input type="file" class="form-control"name="fichiers[]" id="fichierInput" accept="application/pdf">
-                                        </div>
-                                        <div class="col-md-12 mb-2">
-                                            <table class="table table-bordered" id="fileTable">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Nom du fichier</th>
-                                                        <th>Aperçu</th>
-                                                        <th>Action</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody></tbody>
-                                            </table>
-                                        </div>
-                                        <div class="col-md-12 mb-2">
-                                            <label for="emplacement" class="form-label">Rayon </label>
-                                            <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
-                                                <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
-                                                @foreach ($emplacements as $emplacement)
-                                                    <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('emplacement')
-                                                <small class="text-danger">{{ $message }}</small>
-                                            @enderror
-                                        </div>
-                                        <div class="col-md-12 mb-2">
-                                            <label class="form-label" for="conteneur">Boîte d'archive <span class="text-danger">*</span></label>
-                                            <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
-                                            </select>
-                                        </div>
-                                        <div class="col-lg-6 mb-2">
-                                            <label class="form-label">Accéssibilité</label>
-                                            <div class="space-x-2">
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
-                                                <label class="form-check-label" for="accessibilite1">Privé</label>
-                                            </div>
-                                            <div class="form-check form-check-inline">
-                                                <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
-                                                <label class="form-check-label" for="accessibilite2">Public</label>
-                                            </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6 mb-2">
-                                            <label class="form-label">Droit d'accès au document</label>
-                                            <div class="space-x-2">
-                                                {{-- @foreach ($droits as $droit)
-                                                    <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="checkbox" value="{{ $droit->id }}" id="droit-acces{{ $droit->id }}" name="droit_acces[]" @if ($droit->r_type_droit=='Lecture')
-                                                            @checked(true)
-                                                        @endif>
-                                                        <label class="form-check-label text-{{ $droit->r_color }}" for="droit-acces{{ $droit->id }}">{{ $droit->r_type_droit }}</label>
-                                                    </div>
-                                                @endforeach --}}
-
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12 mb-2">
-                                            <label for="description" class="form-label">Description</label>
-                                            <textarea class="form-control" id="description" name="description"
-                                                autocomplete="off" value=""></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="mb-3">
-                                                    <iframe id="pdfPreview" width="100%" height="600px" style="border: 1px solid #ACACAC;"></iframe>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <button class="btn btn-primary" type="submit"> Ajouter document</button>
-                                    </div>
-                                </form>
+                                
                            
 
                             </div>
@@ -294,34 +147,34 @@
 
                                     <div class="row">
 
-                                        <div class="col-5" >
+                                        <div class="col-md-5" >
 
-                                            <div class="event-container slider">
+                                            <div class="event-container slide" style="overflow-y:auto; height:770px;">
                                                 @foreach($documents as $doc)
                                                     <div class="event-box">
-                                                        <h6 class="mb-0">{{ $doc->r_libelle }}</h6>
+                                                        <h6 class="mb-0">Service: {{ $doc->dossier?->service->r_nom }}</h6>
                                                         <p class="mb-0 text-secondary f-s-13">
-                                                            {{ $doc->r_libelle }}
+                                                            Libellé: {{ $doc->r_libelle }}
+                                                        </p>
+                                                        <p class="mb-0 text-secondary f-s-13">
+                                                            Code: {{ $doc->r_libelle }}
                                                         </p>
                                                         <p class="f-s-13 text-end mb-0">
                                                             <span>Saisi par: {{ $doc->user->name }} {{ $doc->user->firstanme }}<span><br>
                                                             <i class="ti ti-calendar-event me-1"></i>{{ $doc->created_at }}
                                                         </p>
-                                                        <hr>
 
                                                         <ul>
                                                              @foreach($doc->files as $value)
-                                                                 <a onclick='showDocument(@json($value))'>
-                                                                    <li><i class="ph-duotone ph-file-text text-success fs-18"></i> &nbsp;{{ $value->r_nom_fichier }}</li>
-                                                                 </a>
+                                                                 <li onclick='showDocument(@json($value))' style="cursor:pointer;" class="mb-2">
+                                                                    <i class="ph-duotone ph-file-text text-success fs-18"></i>
+                                                                    &nbsp;{{ $value->r_nom_fichier }}
+                                                                </li>
                                                              @endforeach
                                                             
                                                         </ul>
                                                     </div>
                                                 @endforeach
-                                                
-                    
-                                                
                                             </div>
 
                                         </div>
@@ -455,6 +308,174 @@
                             {{-- Lister les sous repertoires du repertoire en cours --}}
                             <div class="tab-pane fade" id="drawbacks-tab-pane" role="tabpanel" aria-labelledby="drawbacks-tab"
                                  tabindex="0">
+
+                                 @if (session('success'))
+                                    {{-- <div class="alert alert-success alert-dismissible fade show" role="alert"> --}}
+                                    <div class="alert alert-light-border-success d-flex align-items-center justify-content-between" role="alert">
+                                        <span class="alert-icon"><span class="visually-hidden">Warning</span></span>
+                                        <p> {{ session('success') }}</p>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Close"><span class="visually-hidden">Close</span></button>
+                                    </div>
+                                @endif
+
+                                @if ($errors->any())
+                                    <div class="alert alert-light-border-danger d-flex align-items-center justify-content-between">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                        <i class="ti ti-x" data-bs-dismiss="alert"></i>
+                                    </div>
+                                @endif
+
+
+                             
+                                <form class="row g-3 needs-validation " action="{{ route('document.store') }}" method="POST" enctype="multipart/form-data" id="pdfForm">
+                                    @csrf
+                                    <input type="hidden" name="dossier" value="{{ $parent->id ?? '' }}">
+                                    <input type="text" name="type_id" value="{{ $type_id }}" hidden>
+
+                                    <div class="col-md-6">
+
+                                        @isset($fields)
+                                            <div class="alert alert-border-primary" role="alert">
+                                                @foreach($fields as $field)
+                                                    <div class="col-md-12 mb-2">
+                                                        <label class="fw-bold" >{{ $field->label }}</label>
+                                                        @switch($field->type)
+                                                        @case('text')
+                                                            <input type="text" name="fields[{{ $field->id }}]" class="form-control">
+                                                            @break
+                                                        @case('textarea')
+                                                            <textarea name="fields[{{ $field->id }}]" class="form-control"></textarea>
+                                                            @break
+                                                        @case('date')
+                                                            <input type="date" name="fields[{{ $field->id }}]" class="form-control">
+                                                            @break
+                                                        @case('number')
+                                                            <input type="number" name="fields[{{ $field->id }}]" class="form-control">
+                                                            @break
+                                                        @case('select')
+                                                            <select name="fields[{{ $field->id }}]" class="form-control">
+                                                            @foreach(json_decode($field->options) as $option)
+                                                                <option value="{{ $option }}">{{ $option }}</option>
+                                                            @endforeach
+                                                            </select>
+                                                            @break
+                                                        @endswitch
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        @endisset
+
+                                        
+
+                                        
+
+                                        <div class="col-md-12 mb-2">
+                                            <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
+                                        </div>
+                                        <div class="col-md-12 mb-2">
+                                            <label for="fichierInput" class="form-label">Charger les documents PDF</label>
+                                            <input type="file" class="form-control"name="fichiers[]" id="fichierInput" accept="application/pdf">
+                                        </div>
+                                        <div class="col-md-12 mb-2">
+                                            <table class="table table-bordered" id="fileTable">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Nom du fichier</th>
+                                                        <th>Aperçu</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-12 mb-2">
+                                            <label for="emplacement" class="form-label">Rayon </label>
+                                            <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
+                                                <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
+                                                @foreach ($emplacements as $emplacement)
+                                                    <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('emplacement')
+                                                <small class="text-danger">{{ $message }}</small>
+                                            @enderror
+                                        </div>
+                                        <div class="col-md-12 mb-2">
+                                            <label class="form-label" for="conteneur">Boîte d'archive <span class="text-danger">*</span></label>
+                                            <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-lg-6 mb-2">
+                                            <label class="form-label">Accéssibilité</label>
+                                            <div class="space-x-2">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
+                                                <label class="form-check-label" for="accessibilite1">Privé</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
+                                                <label class="form-check-label" for="accessibilite2">Public</label>
+                                            </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6 mb-2">
+                                            <label class="form-label">Type d'archivage</label>
+                                            <div class="space-x-2">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" id="courante" name="type_archivage" value="courante">
+                                                <label class="form-check-label" for="courante">Archivage courante</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" id="definitive" name="type_archivage" value="definitive">
+                                                <label class="form-check-label" for="accessibilite2">Archivage définitive</label>
+                                            </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6 mb-2">
+                                            <label class="form-label">Droit d'accès au document</label>
+                                            <div class="space-x-2">
+                                                {{-- @foreach ($droits as $droit)
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="checkbox" value="{{ $droit->id }}" id="droit-acces{{ $droit->id }}" name="droit_acces[]" @if ($droit->r_type_droit=='Lecture')
+                                                            @checked(true)
+                                                        @endif>
+                                                        <label class="form-check-label text-{{ $droit->r_color }}" for="droit-acces{{ $droit->id }}">{{ $droit->r_type_droit }}</label>
+                                                    </div>
+                                                @endforeach --}}
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-2">
+                                            <label for="description" class="form-label">Description</label>
+                                            <textarea class="form-control" id="description" name="description"
+                                                autocomplete="off" value=""></textarea>
+                                        </div>
+
+                                        
+                                        
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="mb-3">
+                                                    <iframe id="pdfPreview" width="100%" height="600px" style="border: 1px solid #ACACAC;"></iframe>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button class="btn btn-primary" type="submit"> Ajouter document</button>
+                                    </div>
+                                </form>
                                
                             </div>
 
