@@ -19,7 +19,7 @@ class TypeDocumentController extends Controller
     {
         try {
 
-            $emplacementPhysique = TypeDocument::orderBy('r_libelle', 'asc')->get();
+            $emplacementPhysique = TypeDocument::orderBy('r_libelle', 'asc')->with(['formFields'])->get();
             return $emplacementPhysique;
 
         } catch (\Throwable $th) {

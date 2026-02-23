@@ -103,59 +103,6 @@ class DocumentController extends Controller
         }
     }
 
-
-    public function store2(Request $request)
-    {
-        
-        $request->validate([
-            'libelle' => 'required|string|max:255',
-            'fichiers.*' => 'required|mimes:pdf|max:5120',
-            'dossier' => 'required|exists:t_dossiers,id',
-        ]);
-
-        if ($request->hasFile('fichiers')) {
-            foreach ($request->file('fichiers') as $file) {
-                if ($file->isValid()) {
-                    $fileName = $file->getClientOriginalName();
-                    $filePath = $file->store('documents', 'public');
-                    
-                    $doc = new NumDocController;
-                    //$seqence = $doc->generate_sequence_doc(intval($folder_id));
-                    //$numero = $doc->generate_num_doc($folder_id).'-'.$seqence;
-
-                    $document = Document::create([
-                        //'document_type_id' => intval($request->type_id),
-                        'r_libelle' => $request->libelle,
-                        'r_chemin' => $filePath,
-                        //'r_version' => $seqence,
-                        'r_dossier' =>   $request->dossier,
-                        //'r_num_doc' => intval($numero) + 1,
-                        'r_description' => $request->description,
-                        //'r_droit_acces' => implode(",",$checkboxValues),
-                        'r_nom_fichier' => $fileName,
-                        'r_accessibilite' => $request->accessibilite,
-                        'r_utilisateur' => Auth::user()->id,
-                        'r_emplacement' => json_decode($request->emplacement)->id,
-                        'r_conteneur' => $request->conteneur,
-                    ]);
-                }
-            }
-        }
-
-        // 🔥 Enregistrer champs dynamiques
-        if ($request->has('fields')) {
-            foreach ($request->fields as $fieldId => $value) {
-
-                $document->fields()->attach($fieldId, [
-                    'value' => $value
-                ]);
-            }
-        }
-
-        return redirect()->back()
-                        ->with('success', 'Document ajouté avec succès !');
-    }
-
     public function store(Request $request)
     {
         $request->validate([
@@ -166,6 +113,7 @@ class DocumentController extends Controller
 
         // ✅ 1️⃣ Création du document (UNE SEULE FOIS)
         $document = Document::create([
+            'r_num_doc'       => $request->code,
             'r_libelle'       => $request->libelle,
             'r_dossier'       => $request->dossier ?? null,
             'r_description'   => $request->description,

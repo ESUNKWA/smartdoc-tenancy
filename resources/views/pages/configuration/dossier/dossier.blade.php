@@ -374,6 +374,10 @@
                                         
 
                                         <div class="col-md-12 mb-2">
+                                            <label class="form-label" for="code">Code du document <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="code" name="code" placeholder="" required>
+                                        </div>
+                                        <div class="col-md-12 mb-2">
                                             <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
                                         </div>
@@ -425,7 +429,8 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-6 mb-2">
+
+                                        <div class="col-lg-12 mb-2">
                                             <label class="form-label">Type d'archivage</label>
                                             <div class="space-x-2">
                                             <div class="form-check form-check-inline">

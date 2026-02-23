@@ -96,10 +96,11 @@ class DossierController extends Controller
     {
        
         $current_dossier = Dossier::with('parents')->find($folder->id);
-        $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
-
-        if (isset($type_doc)) {
-           $fields = FormField::where('type_document_id', $type_doc->id)->get();
+        $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->with(['formFields'])->first();
+        
+        // 🔥 IMPORTANT : charger les champs dynamiques
+        if (isset($type_doc->formFields)) {
+           $fields = $type_doc->formFields;
         }
         
 
@@ -110,12 +111,6 @@ class DossierController extends Controller
 
         $emplacements = (new EmplacementPhysiqueController)->list();
         $users = (new usersController)->list(Auth::user()->id);
-
-
-        // 🔥 IMPORTANT : charger les champs dynamiques
-        //$documents = $folder->documents()->with('fields')->get();
-
-        //dd($documents);
 
         return view('pages.configuration.dossier.dossier', [
             'dossiers' => $dossiers,
