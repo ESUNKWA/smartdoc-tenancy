@@ -28,8 +28,12 @@ Route::middleware(['auth'])->group(function () {
     //Dashboard
     Route::get('/dash', [Dashboard::class, 'dash'])->name('dash');
 
-    Route::resource('services', ServiceController::class);
+
+    //Route: types de documents
     Route::resource('type-document', TypeDocumentController::class);
+
+    Route::resource('services', ServiceController::class);
+   
 
     //user
     Route::get('/users/list', [usersController::class, 'index'])->name('users.list');

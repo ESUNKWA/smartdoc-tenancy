@@ -94,9 +94,7 @@ class DossierController extends Controller
      */
     public function show(Dossier $folder)
     {
-        $dossiers = $folder->children;
-        $documents = $folder->documents;
-
+       
         $current_dossier = Dossier::with('parents')->find($folder->id);
         $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
 
@@ -106,8 +104,8 @@ class DossierController extends Controller
         
 
         $dossiers = $folder->children;
-        $documents = $folder->documents;
-
+        $documents = $folder->documents()->with(['files', 'user'])->get();
+       
 
         $emplacements = (new EmplacementPhysiqueController)->list();
         $users = (new usersController)->list(Auth::user()->id);

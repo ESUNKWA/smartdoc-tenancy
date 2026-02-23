@@ -134,6 +134,7 @@
                                                 <th>Choix</th>
                                                 <th>Document</th>
                                                 <th>Type de document</th>
+                                                <th>documents</th>
                                                 <th>Fin de conservation</th>
                                                 <th>Date de création</th>
                                             </tr>
@@ -146,6 +147,16 @@
                                                     </td>
                                                     <td>{{ $doc->r_libelle }}</td>
                                                     <td>{{ $doc->documentType->r_libelle ?? '-' }}</td>
+                                                    <td>
+                                                        <ol>
+                                                            @foreach($doc->files as $value)
+                                                                <a class="" onclick='showDocument(@json($value))'>
+                                                                    <li><i class="ph-duotone ph-file-text text-success fs-18"></i> &nbsp;{{ $value->r_nom_fichier }}</li>
+                                                                    <br>
+                                                                </a>
+                                                            @endforeach
+                                                        </ol>
+                                                    </td>
                                                     <td>
                                                         @if($doc->r_status == 'expired')
                                                             <span class="text-danger">{{ $doc->date_conservation_fin }}</span>

@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\configuration\DossierController;
 use App\Models\TypeDocument;
+use App\Services\DossierService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\configuration\DossierController;
 
 class TypeDocumentController extends Controller
 {
@@ -30,28 +31,30 @@ class TypeDocumentController extends Controller
         return view('pages.configuration.type-document.form-type-document', ['type_document' => null, 'title' => 'Saisir un nouveau type de document']);
     }
 
-    public function store(Request $request) {
+    public function store(Request $request, DossierService $dossierService)
+    {
 
         try {
 
             DB::beginTransaction();
 
-            $request->validate(['r_libelle' => 'required|unique:t_type_documents']);
-            TypeDocument::create($request->all());
+            $request->validate([
+                'r_libelle' => 'required|unique:t_type_documents,r_libelle'
+            ]);
 
-             // Appel d'un autre contrôleur : option à revoir selon le contexte
-            $dossier = app(DossierController::class)->store($request);
-            
+            $document = TypeDocument::create($request->all());
+
+            $dossierService->store($request, $document->id);
+
             DB::commit();
 
-            return back()->with("success", "Enregistrement effectué avec succès");
-            
+            return back()->with('success', 'Enregistrement effectué avec succès');
+
         } catch (\Throwable $e) {
+
             DB::rollBack();
             throw $e;
         }
-
-        
     }
 
     public function edit(TypeDocument $type_document) {
@@ -60,10 +63,30 @@ class TypeDocumentController extends Controller
         return view('pages.configuration.type-document.form-type-document', compact('type_document', 'title'));
     }
 
-    public function update(Request $request, TypeDocument $type_document) {
-        $request->validate(['r_libelle' => 'required|unique:t_type_documents,r_libelle,' . $type_document->id]);
-        $type_document->update($request->all());
-        return back()->with("success", "Modification effectués avec succès");
+    public function update(Request $request, TypeDocument $type_document, DossierService $dossierService) {
+
+        try {
+
+            DB::beginTransaction();
+
+            $request->validate([
+                'r_libelle' => 'required|unique:t_type_documents,r_libelle,' . $type_document->id
+            ]);
+
+            $type_document->update($request->all());
+
+            $dossierService->update($request, $type_document->id);
+
+            DB::commit();
+
+            return back()->with("success", "Modification effectués avec succès");
+            
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e;
+        }
+
+        
     }
 
     public function destroy(TypeDocument $type_document) {

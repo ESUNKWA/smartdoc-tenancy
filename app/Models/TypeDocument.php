@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Document;
+use App\Models\Dossier;
 use App\Models\FormField;
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,5 +26,10 @@ class TypeDocument extends Model
     public function documents()
     {
         return $this->hasMany(Document::class);
+    }
+
+    public function dossier()
+    {
+        return $this->hasOne(Dossier::class);
     }
 }

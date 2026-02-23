@@ -72,123 +72,6 @@ class DocumentController extends Controller
         }
     }
 
-    public function list_docs_by_dossier(Request $request)
-    {
-        try {
-
-            /* if ($request->dossier == "0") {
-                return redirect()->back()
-                        ->withErrors("Veuillez selectionner le dossier et le sous-dossier") // Retourne les erreurs
-                        ->withInput();
-            } */
-
-            //$id_dossier = intval($request->dossier);
-            $id_dossier =  isset(json_decode($request->dossier)->id)? json_decode($request->dossier)->id : $request->dossier;
-            $allDossiers = (new DossierController)->list();
-            $dossiersByService = (new DossierController)->list2($request->service_id,$id_dossier,2);
-     
-            $documents = Document::select('id','r_nom_fichier', 'r_dossier', 'r_sous_dossier')
-            ->where('r_dossier', $id_dossier)
-            ->where('est_archive', false)
-            //->orWhere('r_utilisateur', Auth::user()->id)
-            ->get();
-         
-            $services = Service::all();
-            
-            return view('pages.documents.document', [
-                'documents' => $documents,
-                'dossiers' => $dossiersByService,
-                'allDossiers' => $allDossiers,
-                'current_file' => null,
-                'curent_file_acces' => null,
-                'user' => null,
-                'selectedDossier' => $id_dossier,
-                'services' => $services
-
-            ]);
-
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
-
-    public function list_docs_by_dossier2($id_dossier, $id_sousdossier, $id_document)
-    {
-        try {
-
-            //dd($id_dossier, $id_sousdossier, $id_document);
-            $tab = [];
-            $id_dossier = intval($id_dossier);
-            
-            $users = (new usersController)->list(Auth::user()->id);
-            
-            $dossiersByService = (new DossierController)->list2(Auth::user()->service_id, $id_dossier,$id_sousdossier);
-            $allDossiers = (new DossierController)->list();
-            
-            //$documents  = Document::where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)->get();
-            $documents  = Document::with('documentType')->where('r_dossier', isset($id_sousdossier)? $id_sousdossier : $id_dossier)
-            ->where('est_archive', false)->get();
-           
-            $tab = [
-                'documents' => $documents,
-                'dossiers' => $dossiersByService,
-                'allDossiers' => $allDossiers,
-                'selectedDossier' => $id_dossier,
-            ];
-            
-            $services = Service::all();
-
-            if(  count($documents) !== 0 ){
-                $filteredElement = $documents->firstWhere('id', $id_document);
-
-                $user = User::find($filteredElement->r_utilisateur);
-
-                $conteneur = Conteneur::with(['document', 'emplacement_physqiue'])->where('id', $filteredElement->r_conteneur)->first();
-
-                //Récupération des droits d'accès du fichier courant
-                $curent_file_acces = explode(',', $filteredElement->r_droit_acces);
-                // Nettoyer les ID dans $curent_file_acces
-                $curent_file_acces = array_map('trim', $curent_file_acces);
-
-                $droits = DroitAcces::select('id', 'r_type_droit as droit', 'r_color')->get();
-                $droits = $droits->toArray();
-
-                // Parcourir le tableau des droits pour ajouter une clé `match`
-                $droits = array_map(function ($droits) use ($curent_file_acces) {
-                    $droits['authorize'] = in_array($droits['id'], $curent_file_acces) ? true : false;
-                    return $droits;
-                }, $droits);
-                
-                $tab['curent_file_acces'] = $droits;
-                $tab['user_create_file'] = $user;
-                $tab['users'] = $users;
-                $tab['current_file'] = $filteredElement;
-                $tab['conteneur'] = $conteneur;
-            }
-            $tab['services'] = $services;
-            
-            return view('pages.documents.document', $tab);
-
-        } catch (\Throwable $th) {
-            throw $th;
-        }
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create_step1()
-    {
-        try {
-            $dossiers = ( new DossierController )->list();
-         
-            return view('pages.documents.add-document-step-1', compact('dossiers'));
-
-        } catch (\Throwable $e) {
-            Log::debug($e->getMessage());
-            dd($e->getMessage());
-        }
-    }
 
     public function create(Dossier $dossier)
     {
@@ -284,7 +167,7 @@ class DocumentController extends Controller
         // ✅ 1️⃣ Création du document (UNE SEULE FOIS)
         $document = Document::create([
             'r_libelle'       => $request->libelle,
-            //'r_dossier'       => $request->dossier,
+            'r_dossier'       => $request->dossier ?? null,
             'r_description'   => $request->description,
             'r_accessibilite' => $request->accessibilite,
             'r_utilisateur'   => Auth::id(),

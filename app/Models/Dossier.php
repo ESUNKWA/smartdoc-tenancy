@@ -2,15 +2,16 @@
 
 namespace App\Models;
 
-use App\Models\Service;
 use App\Models\Document;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Service;
+use App\Models\TypeDocument;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Dossier extends Model
 {
     protected $table = 't_dossiers';
-    protected $fillable = ['r_nom', 'parent', 'service_id'];
+    protected $fillable = ['r_nom', 'parent', 'service_id', 'type_document_id'];
 
     // Pour le fil d’Ariane
     public function getBreadcrumb()
@@ -81,5 +82,9 @@ class Dossier extends Model
     }
 
 
+     public function typeDocument()
+    {
+        return $this->belongsTo(TypeDocument::class);
+    }
 
 }

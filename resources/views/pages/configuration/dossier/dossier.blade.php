@@ -296,64 +296,34 @@
 
                                         <div class="col-5" >
 
-                                            <div class="table-responsive">
-                                                <table id="recentdatatable"
-                                                    class="table">
-                                                    <thead>
-                                                    <tr>
-                                                        <th scope="col">Document</th>
-                                                        <th scope="col">Actions</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody id="recent_key_body">
+                                            <div class="event-container slider">
+                                                @foreach($documents as $doc)
+                                                    <div class="event-box">
+                                                        <h6 class="mb-0">{{ $doc->r_libelle }}</h6>
+                                                        <p class="mb-0 text-secondary f-s-13">
+                                                            {{ $doc->r_libelle }}
+                                                        </p>
+                                                        <p class="f-s-13 text-end mb-0">
+                                                            <span>Saisi par: {{ $doc->user->name }} {{ $doc->user->firstanme }}<span><br>
+                                                            <i class="ti ti-calendar-event me-1"></i>{{ $doc->created_at }}
+                                                        </p>
+                                                        <hr>
 
-                                                        
-
-                                                        @foreach($documents as $doc)
-
-                                                            <tr>
-                                                                <td>
-                                                                    <div>
-                                                                        <a
-                                                                        {{-- onclick="showDocument('{{ asset('storage/'.$doc->r_chemin) }}')" --}}
-                                                                        onclick='showDocument(@json($doc))'
-                                                                        target="_blank"
-                                                                        class="btn btn-sm">
-                                                                            <i class="ph-duotone ph-file-text text-warning"></i> {{ $doc->r_libelle }}
-                                                                        </a>
-                                                                    </div>
-                                                                </td>
-                                                                <td class="d-flex">
-                                                                    <div class="dropdown folder-dropdown">
-                                                                        <a class="" role="button" data-bs-toggle="dropdown"
-                                                                        aria-expanded="true">
-                                                                            <i class="ti ti-dots-vertical"></i>
-                                                                        </a>
-                                                                        <ul class="dropdown-menu">
-                                                                            <li><a class="dropdown-item view-item-btn"
-                                                                                href=""><i
-                                                                                        class="ti ti-file-export text-primary me-2"></i>
-                                                                                    view</a></li>
-                                                                            <li><a class="dropdown-item edit-folder-name"
-                                                                                href="" data-bs-toggle="modal"
-                                                                                role="button"><i
-                                                                                        class="ti ti-edit text-success me-2"></i>
-                                                                                    Rename</a></li>
-                                                                            <li><a class="dropdown-item delete-btn" href=""
-                                                                                data-bs-toggle="modal" role="button"><i
-                                                                                        class="ti ti-trash text-danger me-2"></i>
-                                                                                    Delete</a>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
+                                                        <ul>
+                                                             @foreach($doc->files as $value)
+                                                                 <a onclick='showDocument(@json($value))'>
+                                                                    <li><i class="ph-duotone ph-file-text text-success fs-18"></i> &nbsp;{{ $value->r_nom_fichier }}</li>
+                                                                 </a>
+                                                             @endforeach
                                                             
-                                                        @endforeach
-                                                    
-                                                    </tbody>
-                                                </table>
+                                                        </ul>
+                                                    </div>
+                                                @endforeach
+                                                
+                    
+                                                
                                             </div>
+
                                         </div>
 
                                         <div class="col" >
