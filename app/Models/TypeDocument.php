@@ -25,7 +25,7 @@ class TypeDocument extends Model
      */
     public function documents()
     {
-        return $this->hasMany(Document::class);
+        return $this->hasMany(Document::class, 'document_type_id');
     }
 
     public function dossier()

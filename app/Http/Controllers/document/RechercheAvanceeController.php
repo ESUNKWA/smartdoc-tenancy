@@ -7,32 +7,143 @@ use App\Http\Controllers\configuration\DroitAccesController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\Dossier;
 use App\Models\DroitAcces;
 use App\Models\RechercheAvancee;
 use App\Models\User;
+use App\Services\ServiceService;
+use App\Services\TypeDocumentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class RechercheAvanceeController extends Controller
 {
+
+    public function rechercheDocument(Request $request)
+    {
+
+        $query = Document::with([
+            'dossier.service',
+            'user',
+            'documentType'
+        ]);
+     
+        // Filtre par service
+        if ($request->service_id) {
+            $query->whereHas('dossier', function ($q) use ($request) {
+                $q->where('service_id', $request->service_id);
+            });
+        }
+
+        // Filtre par type
+        if ($request->type_id) {
+            $query->where('document_type_id', $request->type_id);
+        }
+
+        // Filtre par auteur
+        if ($request->user_id) {
+            $query->where('r_utilisateur', $request->user_id);
+        }
+
+        // Filtre par date
+        if ($request->date_from && $request->date_to) {
+            $query->whereBetween('created_at', [
+                $request->date_from,
+                $request->date_to
+            ]);
+        }
+
+        $documents = $query->get();
+
+        $documentsByDossier = $documents->groupBy(function ($doc) {
+            return $doc->dossier->id;
+        });
+       
+       return redirect()->back()->with([
+            'documentsByDossier' => $documentsByDossier,
+            'filters' => $request->all()
+        ]);
+
+        //$documents = $query->latest()->paginate(20);
+        
+        //return view('documents.index', compact('documents'));
+    }
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request, ServiceService $serviceService, TypeDocumentService $typedocs)
+    {
+        $services = $serviceService->getAllServices();
+        $typedocs = $typedocs->getAll();
+        $droits   = ( new DroitAccesController )->list();
+        $emplacements = (new EmplacementPhysiqueController)->list();
+
+        $documents = null; // 👈 Par défaut aucun document
+
+        // Vérifie si au moins un filtre est présent
+        if (
+            $request->filled('service_id') ||
+            $request->filled('type_id') ||
+            $request->filled('user_id') ||
+            ($request->filled('date_from') && $request->filled('date_to'))
+        ) {
+
+            $query = Document::with([
+                'dossier.parents', // important pour le chemin dynamique
+                'user',
+                'documentType'
+            ]);
+
+            // 🔹 Filtre par service
+            if ($request->service_id) {
+                $query->whereHas('dossier', function ($q) use ($request) {
+                    $q->where('service_id', $request->service_id);
+                });
+            }
+
+            // 🔹 Filtre par type
+            if ($request->type_id) {
+                $query->where('document_type_id', $request->type_id);
+            }
+
+            // 🔹 Filtre par auteur
+            if ($request->user_id) {
+                $query->where('r_utilisateur', $request->user_id);
+            }
+
+            // 🔹 Filtre par période
+            if ($request->date_from && $request->date_to) {
+                $query->whereBetween('created_at', [
+                    $request->date_from,
+                    $request->date_to
+                ]);
+            }
+
+            $documents = $query->latest()->get();
+        }
+
+        return view('pages.documents.recherche-document', compact(
+            'services',
+            'typedocs',
+            'droits',
+            'emplacements',
+            'documents'
+        ));
+    }
+
+
+    public function index2(ServiceService $serviceService, TypeDocumentService $typedocs)
     {
         try {
 
-            //$dossiers = ( new DossierController )->list();
+            $services = $serviceService->getAllServices();
+            $typedocs = $typedocs->getAll();
+            
+
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
-            return view('pages.documents.recherche-document', [
-               
-                'droits' => $droits,
-                'emplacements' => $emplacements,
-                'libelle' => null
-
-            ]);
+            return view('pages.documents.recherche-document', compact('droits', 'emplacements', 'services', 'typedocs'));
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
             dd($e->getMessage());
@@ -40,7 +151,7 @@ class RechercheAvanceeController extends Controller
     }
 
 
-    public function search_documents(Request $request){
+    public function search_documents(Request $request, ServiceService $serviceService){
         try {
 
             $searchTerm = $request->libelle;

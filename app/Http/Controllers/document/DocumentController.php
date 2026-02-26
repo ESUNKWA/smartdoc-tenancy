@@ -79,7 +79,7 @@ class DocumentController extends Controller
             
             $emplacements = (new EmplacementPhysiqueController)->list();
             $typedocuments = (new TypeDocumentController)->getAll();
-            
+           
             return   view('pages.documents.create', compact('emplacements', 'typedocuments'));
             
             $current_dossier = Dossier::with('parents')->find($dossier->id);

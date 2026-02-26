@@ -106,7 +106,7 @@ Route::middleware(['auth'])->group(function () {
     //Route::get('/document/view/{dossier}/{sousdossier}/{id_document}', [DocumentController::class, 'list_docs_by_dossier2'])->name('list_docs_by_dossier2');
 
     Route::get('/recherche/avancee', [RechercheAvanceeController::class, 'index'])->name('recherche.avancee.get');
-    Route::post('/recherche/avancee', [RechercheAvanceeController::class, 'search_documents'])->name('recherche.avancee.post');
+    Route::get('/recherche/document', [RechercheAvanceeController::class, 'rechercheDocument'])->name('recherche.document');
     Route::get('/view/document/{id_document}/{search}', [RechercheAvanceeController::class, 'show_document'])->name('document.view');
 
     //Partage

@@ -78,7 +78,7 @@ class Document extends Model
      */
     public function documentType()
     {
-        return $this->belongsTo(TypeDocument::class);
+        return $this->belongsTo(TypeDocument::class, 'document_type_id');
     }
 
     /**

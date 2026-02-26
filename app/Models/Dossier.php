@@ -41,7 +41,7 @@ class Dossier extends Model
     {
         return $this->hasMany(Dossier::class, 'parent', 'id')
                     ->where('service_id', Auth::user()->service_id);
-                    //->where('id', 15);
+                   
     }
     
 
@@ -87,6 +87,32 @@ class Dossier extends Model
         return $this->belongsTo(TypeDocument::class);
     }
 
-    
+    public function getAllChildrenIds()
+    {
+        $ids = [];
+
+        foreach ($this->children as $child) {
+            $ids[] = $child->id;
+            $ids = array_merge($ids, $child->getAllChildrenIds());
+        }
+
+        return $ids;
+    }
+
+    /* 👉 Cette boucle remonte jusqu’au dossier racine.
+    👉 Aucune limite de profondeur.
+    👉 100% dynamique. */
+    public function getFullPathAttribute()
+    {
+        $path = [];
+        $current = $this;
+
+        while ($current) {
+            $path[] = $current->r_nom;
+            $current = $current->parents;
+        }
+
+        return implode(' > ', array_reverse($path));
+    }
 
 }

@@ -46,36 +46,11 @@
 
                         <div class="col-md-6">
 
-                            @isset($fields)
-                                <div class="alert alert-border-primary" role="alert">
-                                    @foreach($fields as $field)
-                                        <div class="col-md-12 mb-2">
-                                            <label class="fw-bold" >{{ $field->label }}</label>
-                                            @switch($field->type)
-                                            @case('text')
-                                                <input type="text" name="fields[{{ $field->id }}]" class="form-control">
-                                                @break
-                                            @case('textarea')
-                                                <textarea name="fields[{{ $field->id }}]" class="form-control"></textarea>
-                                                @break
-                                            @case('date')
-                                                <input type="date" name="fields[{{ $field->id }}]" class="form-control">
-                                                @break
-                                            @case('number')
-                                                <input type="number" name="fields[{{ $field->id }}]" class="form-control">
-                                                @break
-                                            @case('select')
-                                                <select name="fields[{{ $field->id }}]" class="form-control">
-                                                @foreach(json_decode($field->options) as $option)
-                                                    <option value="{{ $option }}">{{ $option }}</option>
-                                                @endforeach
-                                                </select>
-                                                @break
-                                            @endswitch
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @endisset
+                            
+                            {{-- Affichage du formulaire dynamique --}}
+                            <div class="alert alert-border-primary" id="container_form_dynamik" role="alert" hidden>
+                                <div id="dynamic-fields" class="row"></div>
+                            </div>
                             
 
                             <div class="col-md-12 mb-3">
@@ -83,7 +58,7 @@
                                 <select class="select-basic-multiple-four w-100 select_primary " id="type_document" name="type_document" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($typedocuments as $typedocument)
-                                        <option value="{{ $typedocument }}" class="" data-id="{{ $typedocument }}">{{ $typedocument->r_libelle }}</option>
+                                        <option value="{{ $typedocument }}" class="" data-form='@json($typedocument->formFields)' >{{ $typedocument->r_libelle }}</option>
                                     @endforeach
                                 </select>
                                 @error('emplacement')
