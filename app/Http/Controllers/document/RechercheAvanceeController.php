@@ -6,6 +6,7 @@ use App\Http\Controllers\configuration\DossierController;
 use App\Http\Controllers\configuration\DroitAccesController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\users\usersController;
 use App\Models\Document;
 use App\Models\Dossier;
 use App\Models\DroitAcces;
@@ -14,6 +15,7 @@ use App\Models\User;
 use App\Services\ServiceService;
 use App\Services\TypeDocumentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -26,7 +28,8 @@ class RechercheAvanceeController extends Controller
         $query = Document::with([
             'dossier.service',
             'user',
-            'documentType'
+            'documentType',
+            'documentType.formFields.fieldValues',
         ]);
      
         // Filtre par service
@@ -78,11 +81,12 @@ class RechercheAvanceeController extends Controller
         $typedocs = $typedocs->getAll();
         $droits   = ( new DroitAccesController )->list();
         $emplacements = (new EmplacementPhysiqueController)->list();
-
+        $users = (new usersController)->list(Auth::user()->id);
         $documents = null; // 👈 Par défaut aucun document
 
         // Vérifie si au moins un filtre est présent
         if (
+            $request->filled('search') ||
             $request->filled('service_id') ||
             $request->filled('type_id') ||
             $request->filled('user_id') ||
@@ -92,8 +96,25 @@ class RechercheAvanceeController extends Controller
             $query = Document::with([
                 'dossier.parents', // important pour le chemin dynamique
                 'user',
-                'documentType'
+                'documentType.formFields',
+                'fieldValues',
+                'emplacement',
+                'conteneur'
             ]);
+
+            // 🔹 Filtre par service
+            if ($request->search) {
+
+                $query->where(function ($q) use ($request) {
+                    $search = $request->search;
+
+                    $q->where('r_libelle', 'LIKE', '%' . $search . '%')
+                    ->orWhere('r_num_doc', 'LIKE', '%' . $search . '%')
+                    ->orWhere('r_description', 'LIKE', '%' . $search . '%');
+                });
+            }
+
+            
 
             // 🔹 Filtre par service
             if ($request->service_id) {
@@ -122,13 +143,14 @@ class RechercheAvanceeController extends Controller
 
             $documents = $query->latest()->get();
         }
-
+      
         return view('pages.documents.recherche-document', compact(
             'services',
             'typedocs',
             'droits',
             'emplacements',
-            'documents'
+            'documents',
+            'users'
         ));
     }
 

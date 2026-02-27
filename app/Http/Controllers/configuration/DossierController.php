@@ -24,7 +24,7 @@ class DossierController extends Controller
         ->with(['documents', 'childrenRecursive'])
         ->get();
 
-        $documentNotAffetedFolder = Document::whereNull('r_dossier')->with(['files','documentType'])->get();
+        $documentNotAffetedFolder = Document::whereNull('r_dossier')->with(['files','documentType.formFields.fieldValues'])->get();
         //dd($documentNotAffetedFolder);
         
         return view('pages.configuration.dossier.tree', compact('dossiers', 'documentNotAffetedFolder'));
@@ -105,9 +105,15 @@ class DossierController extends Controller
         
 
         $dossiers = $folder->children;
-        $documents = $folder->documents()->with(['files', 'user', 'dossier.service'])->get();
-       
-        //dd($documents);
+        $documents = $folder->documents()->with([
+            'files', 
+            'user', 
+            'dossier.service', 
+            'documentType.formFields', 
+            'fieldValues',
+            'emplacement',
+            'conteneur'
+            ])->get();
 
         $emplacements = (new EmplacementPhysiqueController)->list();
         $users = (new usersController)->list(Auth::user()->id);
@@ -117,7 +123,7 @@ class DossierController extends Controller
             'documents' => $documents,
             'parent' => $folder,
             'emplacements' => $emplacements,
-            'fields' => isset($fields) ? $fields : null,
+            //'fields' => isset($fields) ? $fields : null,
             'type_id' => isset($type_doc) ? $type_doc->id : null,
             'users' => $users
         ]);

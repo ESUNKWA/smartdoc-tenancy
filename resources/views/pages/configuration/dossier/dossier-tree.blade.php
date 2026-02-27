@@ -15,7 +15,7 @@
                     @foreach($dossier->documents as $doc)
                         <li class="document-item">
                             <input type="checkbox" class="remove-doc" value="{{ $doc->id }}">
-                            <i class="fa-regular fa-file"></i>
+                            <i class="ph-duotone ph-file-text text-success fs-18"></i>
                             {{ $doc->r_libelle }}
                         </li>
                     @endforeach
