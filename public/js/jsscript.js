@@ -44,8 +44,6 @@ $(function(){
 
         let container = $('#dynamic-fields');
         container.html(''); // vider avant de régénérer
-        console.log(fields);
-        console.log(fields);
         
         if (!fields || fields.length === 0) {
           $('#container_form_dynamik').attr('hidden', true);
