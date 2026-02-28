@@ -91,8 +91,12 @@
                                 <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($emplacements as $emplacement)
-                                        <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
+                                        <option value="{{ $emplacement->id }}"
+                                            {{ $document->document_type_id == $emplacement->id ? 'selected' : '' }}>
+                                            {{ $emplacement->r_libelle }}
+                                        </option>
                                     @endforeach
+                                    
                                 </select>
                                 @error('emplacement')
                                     <small class="text-danger">{{ $message }}</small>
@@ -190,104 +194,4 @@
   <!-- END Page Content -->
 @endsection
 
-@section('script')
-    <!--js-->
-    <script src="{{asset('assets/js/formvalidation.js')}}"></script>
-    <!-- select2 -->
-    <script src="{{asset('assets/vendor/select/select2.min.js')}}"></script>
-    <!--js-->
-    <script src="{{asset('assets/js/select.js')}}"></script>
 
-    <script src="{{ asset('js/jsscript.js') }}" ></script>
-   
-    
-
-    <script>
-        const fichierInput = document.getElementById('fichierInput');
-        const fileTableBody = document.querySelector('#fileTable tbody');
-        const pdfPreview = document.getElementById('pdfPreview');
-        const form = document.getElementById('pdfForm');
-    
-        let selectedFiles = [];
-    
-        fichierInput.addEventListener('change', function () {
-            const file = this.files[0];
-            if (!file || file.type !== 'application/pdf') return;
-    
-            selectedFiles.push(file);
-            renderFileTable();
-            fichierInput.value = ''; // Reset input for re-upload
-        });
-    
-        function renderFileTable() {
-            fileTableBody.innerHTML = '';
-    
-            selectedFiles.forEach((file, index) => {
-                const row = document.createElement('tr');
-    
-                // Nom
-                const nameCell = document.createElement('td');
-                nameCell.textContent = file.name;
-    
-                // Aperçu
-                const previewCell = document.createElement('td');
-                const viewBtn = document.createElement('button');
-                viewBtn.textContent = "Voir";
-                viewBtn.type = "button";
-                viewBtn.className = "btn btn-sm btn-secondary";
-                viewBtn.onclick = () => {
-                    const url = URL.createObjectURL(file);
-                    pdfPreview.src = url;
-                    pdfPreview.style.display = 'block';
-                };
-                previewCell.appendChild(viewBtn);
-    
-                // Supprimer
-                const actionCell = document.createElement('td');
-                const deleteBtn = document.createElement('button');
-                deleteBtn.textContent = "Supprimer";
-                deleteBtn.type = "button";
-                deleteBtn.className = "btn btn-sm btn-danger";
-                deleteBtn.onclick = () => {
-                    selectedFiles.splice(index, 1);
-                    renderFileTable();
-                };
-                actionCell.appendChild(deleteBtn);
-    
-                row.appendChild(nameCell);
-                row.appendChild(previewCell);
-                row.appendChild(actionCell);
-                fileTableBody.appendChild(row);
-            });
-        }
-    
-        // Soumettre tous les fichiers
-        form.addEventListener('submit', function (e) {
-            if (selectedFiles.length === 0) {
-                e.preventDefault();
-                alert("Veuillez ajouter au moins un fichier.");
-                return;
-            }
-    
-            // Création dynamique des fichiers dans le formulaire
-            selectedFiles.forEach((file, i) => {
-                const fileInput = document.createElement('input');
-                fileInput.type = 'file';
-                fileInput.name = 'fichiers[]';
-                fileInput.files = createFileList([file]);
-                fileInput.style.display = 'none';
-                form.appendChild(fileInput);
-            });
-        });
-    
-        // Fonction pour générer un FileList compatible (non natif)
-        function createFileList(files) {
-            const dataTransfer = new DataTransfer();
-            files.forEach(file => dataTransfer.items.add(file));
-            return dataTransfer.files;
-        }
-    </script>
-
-
-   
-  @endsection

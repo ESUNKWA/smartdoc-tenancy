@@ -102,7 +102,7 @@
                                                 <div class="event-box mt-4 m-4">
                                                     <div class="row" >
                                                         <div class="col-md-6" >
-                                                            <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6>
+                                                            <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6> <a href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>
                                                         </div>
                                                         <div class="col-md-6 " >
                                                             <h6 class="mb-0 float-end">Service: {{ $doc->dossier?->service->r_nom }}</h6>

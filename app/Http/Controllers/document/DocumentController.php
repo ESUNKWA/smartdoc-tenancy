@@ -82,7 +82,7 @@ class DocumentController extends Controller
            
             return   view('pages.documents.create', compact('emplacements', 'typedocuments'));
             
-            $current_dossier = Dossier::with('parents')->find($dossier->id);
+            /* $current_dossier = Dossier::with('parents')->find($dossier->id);
             $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
 
             $fields = null;
@@ -94,7 +94,7 @@ class DocumentController extends Controller
             $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
            
-            return   view('pages.documents.add-document', compact('fields','dossiers', 'droits', 'emplacements', 'type_id', 'current_dossier'));
+            return   view('pages.documents.add-document', compact('fields','dossiers', 'droits', 'emplacements', 'type_id', 'current_dossier')); */
 
 
         } catch (\Throwable $e) {
@@ -175,18 +175,20 @@ class DocumentController extends Controller
     {
         try {
 
-            $dossiers = ( new DossierController )->list();
-            $droits   = ( new DroitAccesController )->list();
             $emplacements = (new EmplacementPhysiqueController)->list();
-            $curent_droit = explode(',', trim($document->r_droit_acces));
+            $typedocuments = (new TypeDocumentController)->getAll();
 
-            return view('pages.documents.update-document', [
-                'dossiers' => $dossiers,
-                'droits' => $droits,
-                'emplacements' => $emplacements,
-                'document' => $document,
-                'curent_droit' => $curent_droit,
+            $document->load([
+                'dossier.service',
+                'user',
+                'files',
+                'fieldValues',
+                'documentType.formFields'
             ]);
+
+            return view('pages.documents.edit', compact('document', 'typedocuments', 'emplacements'));
+
+            
 
         } catch (\Throwable $e) {
             throw $e->getMessage();
