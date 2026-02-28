@@ -26,100 +26,9 @@
         </div>
         <!-- Breadcrumb end -->
 
+        
 
-        <div class="row g-4 mb-4">
-
-            <div class="col-md-3">
-                <div class="card text-center shadow-sm">
-                    <div class="card-body">
-                        <h6 class="text-muted">Documents</h6>
-                        <h2 class="fw-bold">{{ $totalDocuments }}</h2>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="card text-center shadow-sm">
-                    <div class="card-body">
-                        <h6 class="text-muted">Dossiers</h6>
-                        <h2 class="fw-bold">{{ $totalDossiers }}</h2>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="card text-center shadow-sm">
-                    <div class="card-body">
-                        <h6 class="text-muted">Utilisateurs</h6>
-                        <h2 class="fw-bold">{{ $totalUsers }}</h2>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3">
-                <div class="card text-center shadow-sm">
-                    <div class="card-body">
-                        <h6 class="text-muted">Ajoutés ce mois</h6>
-                        <h2 class="fw-bold text-success">{{ $documentsThisMonth }}</h2>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="card mb-4">
-            <div class="card-header">
-                <h5>Documents récents</h5>
-            </div>
-            <div class="card-body">
-
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th>Libellé</th>
-                            <th>Ajouté par</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($recentDocuments as $doc)
-                            <tr>
-                                <td>{{ $doc->r_libelle }}</td>
-                                <td>{{ $doc->user->name }}</td>
-                                <td>{{ $doc->created_at->format('d/m/Y') }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
-            </div>
-        </div>
-
-        <div class="card mb-4">
-            <div class="card-header">
-                <h5>Répartition par type</h5>
-            </div>
-            <div class="card-body">
-
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Type</th>
-                            <th>Nombre de documents</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($documentsByType as $type)
-                            <tr>
-                                <td>{{ $type->r_libelle }}</td>
-                                <td>{{ $type->documents_count }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
-            </div>
-        </div>
+        
 
 
         <div class="card">
@@ -129,7 +38,7 @@
             <div class="card-body text-center">
 
                 <a href="{{ route('document.create') }}" class="btn btn-primary m-2">
-                    ➕ Ajouter un document
+                                ➕ Ajouter un document
                 </a>
 
                 <a href="{{ route('dossier.create') }}" class="btn btn-success m-2">
@@ -139,7 +48,7 @@
                 <a href="{{ route('recherche.avancee.get') }}" class="btn btn-secondary m-2">
                     🔎 Rechercher un document
                 </a>
-
+                
             </div>
         </div>
 
@@ -156,18 +65,18 @@
             <!-- Ecommerce card start -->
             <div class="col-md-7">
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-sm-3">
                         <div class="card eshop-cards">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
-                                <span class="bg-primary h-40 w-40 d-flex-center b-r-15 f-s-18">
-                                    <i class="ph-bold  ph-folders"></i>
-                                </span>
+                                    <span class="bg-primary h-40 w-40 d-flex-center b-r-15 f-s-18">
+                                        <i class="fa-solid fa-file-pdf fa-fw"></i>
+                                    </span>
 
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="flex-shrink-0 align-self-end">
-                                        <p class="f-s-16 mb-0" title="total Documents en attente de validation" >total Documents en attente</p>
+                                        <p class="f-s-16 mb-0" title="total Documents en attente de validation" >Documents</p>
                                         <h5>{{ $dash->in_service }}</h5>
                                     </div>
                                 </div>
@@ -175,19 +84,57 @@
                         </div>
                         
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-3">
                         <div class="card eshop-cards">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
-                                <span class="bg-success h-40 w-40 d-flex-center b-r-15 f-s-18">
+                                <span class="bg-warning h-40 w-40 d-flex-center b-r-15 f-s-18">
                                     <i class="ph-bold  ph-folders"></i>
                                 </span>
 
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div class="flex-shrink-0 align-self-end">
-                                        <p class="f-s-16 mb-0">total documents archivés</p>
-                                        <h5>{{ $dash->archived }}</h5>
+                                        <p class="f-s-16 mb-0">Dossiers</p>
+                                        <h5>{{ $totalDossiers }}</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="card eshop-cards">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                <span class="bg-success h-40 w-40 d-flex-center b-r-15 f-s-18">
+                                    <i class="fa-solid fa-users fa-fw"></i>
+                                </span>
+
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="flex-shrink-0 align-self-end">
+                                        <p class="f-s-16 mb-0">Croissant Mensuelle</p>
+                                        <h5 class="{{ $growthRate >= 0 ? 'text-success' : 'text-danger' }}">
+                                            {{ $growthRate }} %
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="card eshop-cards">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                <span class="bg-danger h-40 w-40 d-flex-center b-r-15 f-s-18">
+                                    <i class="fa-solid fa-users fa-fw"></i>
+                                </span>
+
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="flex-shrink-0 align-self-end">
+                                        <p class="f-s-16 mb-0">Utilisateurs</p>
+                                        <h5>{{ $totalUsers }}</h5>
                                     </div>
                                 </div>
                             </div>
@@ -240,8 +187,18 @@
                                 <h5>Basic Line Chart</h5>
                             </div>
                             <div class="card-body">
-                                <div id="line1"></div>
+                                <canvas id="monthlyChart"></canvas>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Basic Line Chart</h5>
+                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -250,8 +207,11 @@
 
             <!-- Income card start -->
             <div class="col-md-5">
-                <div class="card">
+                <div class="card" hidden>
                     <div class="card-body p-0">
+
+                        
+                        
                         <div class="p-3">
                             <h6 class="f-w-500 text-secondary"><i class="ph-bold  ph-caret-left me-2"></i>Feb 02 - Feb 08</h6>
                             <div class="project-earning mt-2">
@@ -274,53 +234,59 @@
                                     <p class="text-secondary mb-0 ms-4">A valider</p>
                                 </div>
                             </div>
-                            
-                            <br><br><br><br>
-
-                            <div class="event-container slider">
-                                <div class="event-box">
-                                    <h6 class="mb-0">International Women's Day</h6>
-                                    <p class="mb-0 text-secondary f-s-13">
-                                        Celebrated to recognize the social and political achievements of women.
-                                    </p>
-    
-                                    <p class="f-s-13 text-end mb-0">
-                                        <i class="ti ti-calendar-event me-1"></i>08 Mar 2024
-                                    </p>
-                                </div>
-    
-                                <div class="event-box">
-                                    <h6 class="mb-0">World Refugee Day</h6>
-                                    <p class="mb-0 text-secondary f-s-13">
-                                        Observed to honor the courage and resilience of refugees.
-                                    </p>
-                                    <p class="f-s-13 text-end mb-0">
-                                        <i class="ti ti-calendar-event me-1"></i>20 Jun 2024
-                                    </p>
-                                </div>
-    
-                                <div class="event-box">
-                                    <h6 class="mb-0">World Humanitarian Day</h6>
-                                    <p class="mb-0 text-secondary f-s-13">
-                                        A day to recognize humanitarian personnel and those who have lost their lives working
-                                    </p>
-                                    <p class="f-s-13 text-end mb-0">
-                                        <i class="ti ti-calendar-event me-1"></i>19 Aug 2024
-                                    </p>
-                                </div>
-    
-                                <div class="event-box">
-                                    <h6 class="mb-0">International Day of Peace</h6>
-                                    <p class="mb-0 text-secondary f-s-13">
-                                        World Braille Day is an international day on 4 January.!
-                                    </p>
-                                    <p class="f-s-13 text-end mb-0">
-                                        <i class="ti ti-calendar-event me-1"></i>21 sep 2024
-                                    </p>
-                                </div>
-                            </div>
 
                         </div>
+                    </div>
+                </div>
+
+                <div class="card" >
+                    <div class="card-body"  >
+                        <h5>Documents récents</h5>
+                        <div class="event-container slider mt-2">
+                            
+                            @foreach($recentDocuments as $doc)
+                                <div class="event-box">
+                                    <h6 class="mb-0"><i class="fa-solid fa-file-pdf fa-fw"></i>{{ $doc->r_libelle }}</h6>
+                                    <p class="mb-0 text-secondary f-s-13">
+                                        <i class="fa-solid fa-user fa-fw"></i> Sasie par: {{ $doc->user->name }} {{ $doc->user->firstname }}
+                                    </p>
+                                    <p class="f-s-13 text-end mb-0">
+                                        <i class="ti ti-calendar-event me-1"></i>{{ $doc->created_at->format('d/m/Y') }}
+                                    </p>
+                                </div>
+                            @endforeach
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Répartition par type</h5>
+                    </div>
+                    <div class="card-body">
+
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Nombre de documents</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($documentsByType as $type)
+                                    <tr>
+                                        <td>{{ $type->r_libelle }}</td>
+                                        <td>{{ $type->documents_count }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+
+                        <div class="card-body">
+                            <canvas id="typeChart"></canvas>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -355,4 +321,32 @@
 
 <!-- js-->
 <script src="{{asset('assets/js/line.js')}}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('typeChart'), {
+    type: 'pie',
+    data: {
+        labels: {!! json_encode($documentsByType->pluck('r_libelle')) !!},
+        datasets: [{
+            data: {!! json_encode($documentsByType->pluck('documents_count')) !!}
+        }]
+    }
+});
+</script>
+<script>
+const ctx = document.getElementById('monthlyChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {!! json_encode($labels) !!},
+        datasets: [{
+            label: 'Documents par mois',
+            data: {!! json_encode($totals) !!},
+            borderWidth: 2,
+            fill: true
+        }]
+    }
+});
+</script>
 @endsection
