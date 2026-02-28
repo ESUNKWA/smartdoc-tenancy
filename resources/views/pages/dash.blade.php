@@ -86,7 +86,7 @@
                             <tr>
                                 <td>{{ $doc->r_libelle }}</td>
                                 <td>{{ $doc->user->name }}</td>
-                                <td>{{ $doc->created_at->format('d/m/Y') }}</td>
+                                <td>{{ $doc->created_at->format('d/m/Y à h:i:s') }}</td>
                             </tr>
                         @endforeach
                     </tbody>
