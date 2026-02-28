@@ -84,13 +84,13 @@
                             <a href="#">
                                 <span>
                                     <i></i>  
-                                    <i class="ph-duotone  ph-table f-s-16"></i> <a href="{{ route('folders.list') }}">Explorateur</a>
+                                    <i class="ph-duotone  ph-folder f-s-16"></i> <a href="{{ route('folders.list') }}">Explorateur</a>
                                 </span>
                             </a>
                         </li>
 
                         @foreach($parent->getBreadcrumb() as $crumb)
-                        <span class="separator"> &gt; </span>
+                            <span class="separator"> &gt; </span>
                             <li class="">
                                 <a href="{{ route('folders.show', $crumb) }}">
                                       <i class="ph-duotone ph-folder"></i>

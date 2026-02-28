@@ -15,6 +15,11 @@
         color: #f4b400;
         transition: 0.2s;
     }
+    .app-line-breadcrumbs a {
+        color: #d75905;
+        text-decoration: none;
+        font-weight: 500;
+    }
 </style>
 
 @section('main-content')
@@ -96,8 +101,29 @@
 
                                         <div class="event-container slide" style="overflow-y:auto; height:770px;">
                                             @foreach($documents as $doc)
-                                                
+
+
                                                 <div class="event-box mt-4 m-4">
+
+                                                    @if($doc->dossier)
+                                                        <ul class="app-line-breadcrumbs mb-2" >
+                                                            <li>
+                                                                <a href="{{ route('folders.list') }}">
+                                                                    <i class="ph-duotone ph-folder f-s-16"></i> Explorateur
+                                                                </a>
+                                                            </li>
+
+                                                            @foreach($doc->dossier->getBreadcrumb() as $crumb)
+                                                                <span class="separator"> &gt; </span>
+                                                                <li>
+                                                                    <a href="{{ route('folders.show', $crumb) }}">
+                                                                        <i class="ph-duotone ph-folder"></i> {{ $crumb->r_nom }}
+                                                                    </a>
+                                                                </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @endif
+                                                    
                                                     <div class="row" >
                                                         <div class="col-md-6" >
                                                             <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6> <a hidden href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>

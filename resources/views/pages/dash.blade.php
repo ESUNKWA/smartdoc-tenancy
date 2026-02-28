@@ -126,7 +126,7 @@
                         <div class="card eshop-cards">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between">
-                                <span class="bg-danger h-40 w-40 d-flex-center b-r-15 f-s-18">
+                                <span class="bg-info h-40 w-40 d-flex-center b-r-15 f-s-18">
                                     <i class="fa-solid fa-users fa-fw"></i>
                                 </span>
 
@@ -207,37 +207,7 @@
 
             <!-- Income card start -->
             <div class="col-md-5">
-                <div class="card" hidden>
-                    <div class="card-body p-0">
-
-                        
-                        
-                        <div class="p-3">
-                            <h6 class="f-w-500 text-secondary"><i class="ph-bold  ph-caret-left me-2"></i>Feb 02 - Feb 08</h6>
-                            <div class="project-earning mt-2">
-                                <div class="project-earning-label">
-                                    <h6 class="mb-0"><i class="ph-fill  ph-users f-s-14 text-warning me-2"></i>1</h6>
-                                    <p class="text-secondary mb-0 ms-4">Actifs</p>
-                                </div>
-                                <div class="project-earning-label">
-                                    <h6 class="mb-0"><i class="ph-fill  ph-users f-s-14 text-success me-2"></i>1</h6>
-                                    <p class="text-secondary mb-0 ms-4">Inactifs</p>
-                                </div>
-                            </div>
-                            <div class="project-earning mt-2">
-                                <div class="project-earning-label">
-                                    <h6 class="mb-0"><i class="ph-fill  ph-files f-s-14 text-warning me-2"></i>1</h6>
-                                    <p class="text-secondary mb-0 ms-4">Derniers</p>
-                                </div>
-                                <div class="project-earning-label">
-                                    <h6 class="mb-0"><i class="ph-fill  ph-files f-s-14 text-success me-2"></i>1</h6>
-                                    <p class="text-secondary mb-0 ms-4">A valider</p>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                
 
                 <div class="card" >
                     <div class="card-body"  >
@@ -245,14 +215,17 @@
                         <div class="event-container slider mt-2">
                             
                             @foreach($recentDocuments as $doc)
+                                
                                 <div class="event-box">
-                                    <h6 class="mb-0"><i class="fa-solid fa-file-pdf fa-fw"></i>{{ $doc->r_libelle }}</h6>
-                                    <p class="mb-0 text-secondary f-s-13">
-                                        <i class="fa-solid fa-user fa-fw"></i> Sasie par: {{ $doc->user->name }} {{ $doc->user->firstname }}
-                                    </p>
-                                    <p class="f-s-13 text-end mb-0">
-                                        <i class="ti ti-calendar-event me-1"></i>{{ $doc->created_at->format('d/m/Y') }}
-                                    </p>
+                                    
+                                        <h6 class="mb-0"><i class="fa-solid fa-file-pdf fa-fw"></i>{{ $doc->r_libelle }}</h6>
+                                        <p class="mb-0 text-secondary f-s-13">
+                                            <i class="fa-solid fa-user fa-fw"></i> Sasie par: {{ $doc->user->name }} {{ $doc->user->firstname }}
+                                        </p>
+                                        <p class="f-s-13 text-end mb-0">
+                                            <i class="ti ti-calendar-event me-1"></i>{{ $doc->created_at->format('d/m/Y à h:i:s') }}
+                                        </p>
+                                    
                                 </div>
                             @endforeach
                             
@@ -265,23 +238,6 @@
                         <h5>Répartition par type</h5>
                     </div>
                     <div class="card-body">
-
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Type</th>
-                                    <th>Nombre de documents</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($documentsByType as $type)
-                                    <tr>
-                                        <td>{{ $type->r_libelle }}</td>
-                                        <td>{{ $type->documents_count }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
 
                         <div class="card-body">
                             <canvas id="typeChart"></canvas>
