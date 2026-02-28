@@ -111,10 +111,27 @@ class RechercheAvanceeController extends Controller
                     $q->where('r_libelle', 'LIKE', '%' . $search . '%')
                     ->orWhere('r_num_doc', 'LIKE', '%' . $search . '%')
                     ->orWhere('r_description', 'LIKE', '%' . $search . '%');
+
+                    // 🔹 Recherche dans les champs dynamiques
+                    $q->orWhereHas('fieldValues', function ($qf) use ($search) {
+                        $qf->where('value', 'LIKE', "%{$search}%");
+                    });
                 });
             }
 
-            
+            // 🏢 Filtre par service + sous dossiers
+            if ($request->filled('service_id')) {
+
+                $dossiers = Dossier::where('service_id', $request->service_id)->get();
+                $allIds = [];
+
+                foreach ($dossiers as $dossier) {
+                    $allIds[] = $dossier->id;
+                    $allIds = array_merge($allIds, $dossier->getAllChildrenIds());
+                }
+
+                $query->whereIn('r_dossier', $allIds);
+            }
 
             // 🔹 Filtre par service
             if ($request->service_id) {

@@ -122,24 +122,35 @@
                                                                 </li>
                                                             @endforeach
                                                         </ul>
+                                                        
                                                     @endif
                                                     
                                                     <div class="row" >
                                                         <div class="col-md-6" >
                                                             <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6> <a hidden href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>
                                                         </div>
-                                                        <div class="col-md-6 " >
+                                                       {{--  <div class="col-md-6 " >
                                                             <h6 class="mb-0 float-end">Service: {{ $doc->dossier?->service?->r_nom }}</h6>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                     
                                                     <p class="mb-0 text-secondary f-s-13">
                                                         Code : <strong>{{ $doc->r_num_doc }}</strong>
                                                     </p>
-                                                    <p class="f-s-13 text-end mb-0">
+                                                    <p class="mb-0 text-secondary f-s-13">
+                                                         <small class="text-muted">
+                                                            <mark>Type : {{ $doc->documentType->r_libelle ?? '-' }} |
+                                                            Service : {{ $doc->dossier->service->r_nom ?? '-' }} |
+                                                            Auteur : {{ $doc->user->name ?? '-' }}  {{ $doc->user->firstname ?? '-' }} |
+                                                            Date : {{ $doc->created_at->format('d/m/Y à H:i') }}</mark>
+                                                        </small>
+                                                    </p>
+
+                                                    {{-- <p class="f-s-13 text-end mb-0">
                                                         <span>Saisi par: {{ $doc->user->name }} {{ $doc->user->firstanme }}<span><br>
                                                         <i class="ti ti-calendar-event me-1"></i>{{ $doc->created_at }}
-                                                    </p>
+                                                    </p> --}}
+
 
                                                     <div class="card-body">
                                                         <ul class="nav nav-tabs tab-outline-primary" id="Outline" role="tablist">
