@@ -35,7 +35,7 @@
                                     @foreach ($types as $type)
                                         <tr>
                                             <td>{{ $type->r_libelle }}</td>
-                                            <td>  {{  $type->r_duree_conservation }} mois</td>
+                                            <td>  {{  $type->r_duree_conservation }} an(s)</td>
                                             <td class="fw-semibold">{{ $type->r_description }}</td>
 
                                             <td class="text-center">

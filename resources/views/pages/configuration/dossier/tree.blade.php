@@ -254,7 +254,6 @@
                             // --- Mettre à jour le champ caché pour le formulaire si besoin ---
                             let selectedFolderId = this.dataset.id;
                             document.getElementById('folder_id').value = selectedFolderId;
-                            console.log("Dossier sélectionné :", selectedFolderId);
                         });
 
                     });

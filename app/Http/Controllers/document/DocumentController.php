@@ -3,23 +3,16 @@
 namespace App\Http\Controllers\document;
 
 use App\Http\Controllers\configuration\DossierController;
-use App\Http\Controllers\configuration\DroitAccesController;
 use App\Http\Controllers\configuration\EmplacementPhysiqueController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\NumDocController;
 use App\Http\Controllers\TypeDocumentController;
-use App\Http\Controllers\users\usersController;
-use App\Models\Conteneur;
 use App\Models\Document;
 use App\Models\Dossier;
-use App\Models\DroitAcces;
-use App\Models\FormField;
 use App\Models\Service;
-use App\Models\TypeDocument;
-use App\Models\User;
+use App\Services\TypeDocumentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
@@ -103,8 +96,10 @@ class DocumentController extends Controller
         }
     }
 
-    public function store(Request $request)
-    {
+    public function store(Request $request, TypeDocumentService $typeDocumentService)
+    {   
+        $type_doc = $typeDocumentService->findOne($request->type_document);
+
         $request->validate([
             'libelle' => 'required|string|max:255',
             'fichiers.*' => 'required|mimes:pdf|max:5120',
@@ -121,7 +116,8 @@ class DocumentController extends Controller
             'r_utilisateur'   => Auth::id(),
             'r_emplacement'   => json_decode($request->emplacement)->id ?? null,
             'r_conteneur'     => $request->conteneur,
-            'document_type_id'=> $request->type_id ?? null,
+            'date_conservation_fin'     => now()->addYears(5),
+            'document_type_id'=> $request->type_document ?? null,
         ]);
 
         // ✅ 2️⃣ Enregistrer les fichiers dans document_files

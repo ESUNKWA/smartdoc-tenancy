@@ -45,7 +45,10 @@
 
                             <form method="GET" action="{{ route('recherche.avancee.get') }}" class="row mb-4">
                                 @csrf
-                                <div class="col-md-3">
+
+                                    
+
+                                <div class="col-md-4">
                                     <select name="service_id" class="form-control">
                                         <option value="">Tous les services</option>
                                         @foreach($services as $service)
@@ -54,7 +57,7 @@
                                     </select>
                                 </div>
 
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <select name="type_id" class="form-control">
                                         <option value="">Tous les types</option>
                                         @foreach($typedocs as $type)
@@ -63,24 +66,19 @@
                                     </select>
                                 </div>
 
-                                <div class="col-md-3">
-                                    <select name="user_id" class="form-control">
-                                        <option value="">Tous les auteurs</option>
-                                       
-                                    </select>
-                                </div>
-
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <input type="date" name="date_from" class="form-control mb-2">
+                                </div>
+                                <div class="col-md-2">
                                     <input type="date" name="date_to" class="form-control">
                                 </div>
 
-                                <div class="col-md-3">
-                                    <input type="text" name="search" class="form-control" placeholder="libellé document">
+                                <div class="col-md-10">
+                                    <input type="text" name="search" class="form-control" placeholder="recherche avancée">
                                 </div>
 
-                                <div class="col-md-12 mt-2">
-                                    <button class="btn btn-primary">Filtrer</button>
+                                <div class="col-md-2 mt-0">
+                                    <button class="btn btn-primary float-end"><i class="fa-solid fa-search fa-fw"></i> &nbsp; Réchercher</button>
                                 </div>
                             </form>
                         </div>
@@ -102,7 +100,7 @@
                                                 <div class="event-box mt-4 m-4">
                                                     <div class="row" >
                                                         <div class="col-md-6" >
-                                                            <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6> <a href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>
+                                                            <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6> <a hidden href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>
                                                         </div>
                                                         <div class="col-md-6 " >
                                                             <h6 class="mb-0 float-end">Service: {{ $doc->dossier?->service->r_nom }}</h6>

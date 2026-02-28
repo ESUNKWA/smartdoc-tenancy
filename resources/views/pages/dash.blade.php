@@ -26,6 +26,132 @@
         </div>
         <!-- Breadcrumb end -->
 
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-muted">Documents</h6>
+                        <h2 class="fw-bold">{{ $totalDocuments }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-muted">Dossiers</h6>
+                        <h2 class="fw-bold">{{ $totalDossiers }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-muted">Utilisateurs</h6>
+                        <h2 class="fw-bold">{{ $totalUsers }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-muted">Ajoutés ce mois</h6>
+                        <h2 class="fw-bold text-success">{{ $documentsThisMonth }}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Documents récents</h5>
+            </div>
+            <div class="card-body">
+
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Libellé</th>
+                            <th>Ajouté par</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($recentDocuments as $doc)
+                            <tr>
+                                <td>{{ $doc->r_libelle }}</td>
+                                <td>{{ $doc->user->name }}</td>
+                                <td>{{ $doc->created_at->format('d/m/Y') }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Répartition par type</h5>
+            </div>
+            <div class="card-body">
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Nombre de documents</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($documentsByType as $type)
+                            <tr>
+                                <td>{{ $type->r_libelle }}</td>
+                                <td>{{ $type->documents_count }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Actions rapides</h5>
+            </div>
+            <div class="card-body text-center">
+
+                <a href="{{ route('document.create') }}" class="btn btn-primary m-2">
+                    ➕ Ajouter un document
+                </a>
+
+                <a href="{{ route('dossier.create') }}" class="btn btn-success m-2">
+                    📁 Créer un dossier
+                </a>
+
+                <a href="{{ route('recherche.avancee.get') }}" class="btn btn-secondary m-2">
+                    🔎 Rechercher un document
+                </a>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
         <div class="row widget-container">
             <!-- Ecommerce card start -->
             <div class="col-md-7">

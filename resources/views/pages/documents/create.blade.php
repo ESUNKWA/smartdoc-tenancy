@@ -45,12 +45,6 @@
                         @csrf
 
                         <div class="col-md-6">
-
-                            
-                            {{-- Affichage du formulaire dynamique --}}
-                            <div class="alert alert-border-primary" id="container_form_dynamik" role="alert" hidden>
-                                <div id="dynamic-fields" class="row"></div>
-                            </div>
                             
 
                             <div class="col-md-12 mb-3">
@@ -58,7 +52,7 @@
                                 <select class="select-basic-multiple-four w-100 select_primary " id="type_document" name="type_document" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($typedocuments as $typedocument)
-                                        <option value="{{ $typedocument }}" class="" data-form='@json($typedocument->formFields)' >{{ $typedocument->r_libelle }}</option>
+                                        <option value="{{ $typedocument->id }}" class="" data-form='@json($typedocument->formFields)' >{{ $typedocument->r_libelle }}</option>
                                     @endforeach
                                 </select>
                                 @error('emplacement')
@@ -66,10 +60,21 @@
                                 @enderror
                             </div>
 
+                            {{-- Affichage du formulaire dynamique --}}
+                            <div class="alert alert-border-primary" id="container_form_dynamik" role="alert" hidden>
+                                <div id="dynamic-fields" class="row"></div>
+                            </div>
+
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label" for="code">Numéro/Référence du document <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="code" name="code" placeholder="" required>
+                            </div>
                             <div class="col-md-12 mb-3">
                                 <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
                             </div>
+
                             <div class="col-md-12 mb-2">
                                 <label for="fichierInput" class="form-label">Charger les documents PDF</label>
                                 <input type="file" class="form-control"name="fichier[]" id="fichierInput" accept="application/pdf">
@@ -86,15 +91,13 @@
                                     <tbody></tbody>
                                 </table>
                             </div>
+                          
                             <div class="col-md-12 mb-2">
                                 <label for="emplacement" class="form-label">Rayon </label>
                                 <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($emplacements as $emplacement)
-                                        <option value="{{ $emplacement->id }}"
-                                            {{ $emplacement->document_type_id == $emplacement->id ? 'selected' : '' }}>
-                                            {{ $emplacement->r_libelle }}
-                                        </option>
+                                        <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
                                     @endforeach
                                     
                                 </select>

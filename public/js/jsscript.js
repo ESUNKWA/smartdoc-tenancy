@@ -53,7 +53,7 @@ $(function(){
         fields.forEach(function(field) {
 
             let html = `
-                <div class="col-md-12 mb-3">
+                <div class="col-md-6 mb-3">
                     <label class="fw-bold">${field.label}</label>
             `;
 

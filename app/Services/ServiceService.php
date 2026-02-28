@@ -2,7 +2,7 @@
 namespace App\Services;
 use App\Models\Service;
 
-class SrvService{
+class ServiceService{
 
     public function getAllServices(){
         try {

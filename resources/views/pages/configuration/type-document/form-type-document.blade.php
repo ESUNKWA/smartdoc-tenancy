@@ -51,7 +51,7 @@
                         </div>
 
                         <div class="col-md-12">
-                            <label for="r_duree_conservation" class="form-label">Durée de conservation(mois)</label>
+                            <label for="r_duree_conservation" class="form-label">Durée de conservation(année)</label>
                             <input type="number" min="1" class="form-control" id="r_duree_conservation" name="r_duree_conservation"
                                 autocomplete="off"  value="{{ old('r_duree_conservation', optional($type_document)->r_duree_conservation) }}" required>
                         </div>
