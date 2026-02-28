@@ -152,7 +152,7 @@ Route::get('/', function(){
 });
 
 Route::view('demo', 'pages.blog_details')->name('demo');
-Route::view('dynamik-form', 'pages.dynamique_forms.add_dynamik_forms')->name('demo');
+//Route::view('dynamik-form', 'pages.dynamique_forms.add_dynamik_forms')->name('demo');
 
 
 
