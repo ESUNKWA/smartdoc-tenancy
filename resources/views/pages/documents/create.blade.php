@@ -92,7 +92,7 @@
                                     <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($emplacements as $emplacement)
                                         <option value="{{ $emplacement->id }}"
-                                            {{ $document->document_type_id == $emplacement->id ? 'selected' : '' }}>
+                                            {{ $emplacement->document_type_id == $emplacement->id ? 'selected' : '' }}>
                                             {{ $emplacement->r_libelle }}
                                         </option>
                                     @endforeach
