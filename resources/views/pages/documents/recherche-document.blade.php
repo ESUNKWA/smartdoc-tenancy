@@ -129,7 +129,7 @@
                                                             <h6 class="mb-0">Libellé: {{ $doc->r_libelle }}</h6> <a hidden href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>
                                                         </div>
                                                         <div class="col-md-6 " >
-                                                            <h6 class="mb-0 float-end">Service: {{ $doc->dossier?->service->r_nom }}</h6>
+                                                            <h6 class="mb-0 float-end">Service: {{ $doc->dossier?->service?->r_nom }}</h6>
                                                         </div>
                                                     </div>
                                                     
