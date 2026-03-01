@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Document;
 use App\Models\Service;
 use App\Models\TypeDocument;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
@@ -113,6 +114,15 @@ class Dossier extends Model
         }
 
         return implode(' > ', array_reverse($path));
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope('service', function (Builder $builder) {
+            if (Auth::check()) {
+                $builder->where('service_id', Auth::user()->service_id);
+            }
+        });
     }
 
 }

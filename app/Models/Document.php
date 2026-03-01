@@ -7,11 +7,15 @@ use App\Models\DocumentFieldValue;
 use App\Models\DocumentFile;
 use App\Models\Dossier;
 use App\Models\EmplacementPhysique;
+use App\Models\Partage;
+use App\Models\Service;
 use App\Models\TypeDocument;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 class Document extends Model
 {
@@ -35,7 +39,8 @@ class Document extends Model
         'r_conteneur',
         'document_type_id',
         'date_conservation_fin',
-        'est_archive'
+        'est_archive',
+        'service_id'
     ];
 
     public static function boot()
@@ -109,5 +114,23 @@ class Document extends Model
     {
         return $this->hasMany(DocumentFile::class, 'document_id');
     }
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class, 'service_id');
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope('service', function (Builder $builder) {
+
+            if (Auth::check() && Auth::user()->role !== 'admin') {
+                $builder->where('service_id', Auth::user()->service_id);
+            }
+
+        });
+    }
+
+    
 
 }

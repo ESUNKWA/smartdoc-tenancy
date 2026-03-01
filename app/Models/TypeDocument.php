@@ -5,12 +5,15 @@ namespace App\Models;
 use App\Models\Document;
 use App\Models\Dossier;
 use App\Models\FormField;
+use App\Models\Service;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class TypeDocument extends Model
 {
     protected $table = 't_type_documents';
-     protected $fillable = ['r_libelle', 'r_description', 'r_duree_conservation'];
+     protected $fillable = ['r_libelle', 'r_description', 'r_duree_conservation', 'service_id'];
 
       /**
      * Un type de document a plusieurs champs dynamiques.
@@ -31,5 +34,19 @@ class TypeDocument extends Model
     public function dossier()
     {
         return $this->hasOne(Dossier::class);
+    }
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class, 'service_id');
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope('service', function (Builder $builder) {
+            if (Auth::check()) {
+                $builder->where('service_id', Auth::user()->service_id);
+            }
+        });
     }
 }

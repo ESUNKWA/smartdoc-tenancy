@@ -44,7 +44,7 @@ class DossierController extends Controller
 // Affiche les dossiers racine
     public function index()
     {
-        $dossiers = Dossier::whereNull('parent')->where('service_id', Auth::user()->service_id)->get();
+        $dossiers = Dossier::whereNull('parent')->get();
         return view('pages.configuration.dossier.dossier', compact('dossiers'));
     }
 

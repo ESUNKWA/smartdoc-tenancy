@@ -118,6 +118,7 @@ class DocumentController extends Controller
             'r_conteneur'     => $request->conteneur,
             'date_conservation_fin'     => now()->addYears(5),
             'document_type_id'=> $request->type_document ?? null,
+            'service_id' => Auth::user()->service_id
         ]);
 
         // ✅ 2️⃣ Enregistrer les fichiers dans document_files

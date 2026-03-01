@@ -6,6 +6,7 @@ use App\Http\Controllers\configuration\DossierController;
 use App\Models\TypeDocument;
 use App\Services\DossierService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TypeDocumentController extends Controller
@@ -42,7 +43,12 @@ class TypeDocumentController extends Controller
                 'r_libelle' => 'required|unique:t_type_documents,r_libelle'
             ]);
 
-            $document = TypeDocument::create($request->all());
+            $document = TypeDocument::create([
+                'r_libelle' => $request->r_libelle,
+                'r_duree_conservation' => $request->r_duree_conservation,
+                'r_description'=> $request->r_description,
+                'service_id' => Auth::user()->service_id
+            ]);
 
             $dossierService->store($request, $document->id);
 
@@ -73,7 +79,12 @@ class TypeDocumentController extends Controller
                 'r_libelle' => 'required|unique:t_type_documents,r_libelle,' . $type_document->id
             ]);
 
-            $type_document->update($request->all());
+            $type_document->update([
+                'r_libelle' => $request->r_libelle,
+                'r_duree_conservation' => $request->r_duree_conservation,
+                'r_description'=> $request->r_description,
+                'service_id' => Auth::user()->service_id
+            ]);
 
             $dossierService->update($request, $type_document->id);
 

@@ -58,8 +58,10 @@
 
                         <div class="col-md-12">
                             <label for="r_description" class="form-label">Description</label>
-                            <textarea class="form-control" id="r_description" name="r_description"
-                                autocomplete="off" value="{{ old('r_description', optional($type_document)->r_description) }}"></textarea>
+                            <textarea class="form-control"
+                            id="r_description"
+                            name="r_description"
+                            autocomplete="off">{{ old('r_description', optional($type_document)->r_description) }}</textarea>
 
                         </div>
 
