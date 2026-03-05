@@ -14,6 +14,7 @@ use App\Http\Controllers\document\PartageDocController;
 use App\Http\Controllers\document\RechercheAvanceeController;
 use App\Http\Controllers\document\ValidationDocController;
 use App\Http\Controllers\FormFieldController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\TypeDocumentController;
 use App\Http\Controllers\UserRoleController;
@@ -23,7 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 // routes/web.php
 
-//Route::middleware(['auth','role:SuperAdmin|admin'])->group(function () {
+Route::middleware(['auth','role:SuperAdmin|admin'])->group(function () {
 
     // Gestion des utilisateurs et rôles
     Route::get('/users', [UserRoleController::class, 'index'])->name('users.index');
@@ -38,13 +39,14 @@ use Illuminate\Support\Facades\Route;
 
     // Rôles et permissions
     Route::resource('roles', RolePermissionController::class);
-   
+   Route::resource('permissions', PermissionController::class);
+
     //Route: types de documents
     Route::resource('type-document', TypeDocumentController::class);
 
     //Route: services
     Route::resource('services', ServiceController::class);
-//});
+});
 
 Route::middleware(['auth'])->group(function () {
 

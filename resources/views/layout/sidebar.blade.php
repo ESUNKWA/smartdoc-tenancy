@@ -81,6 +81,7 @@
                     <ul class="collapse" id="users">
                         <li><a href="{{ route('services.index') }}">Services</a></li>
                         <li><a href="{{ route('roles.index') }}">Rôles</a></li>
+                        <li><a href="{{ route('permissions.index') }}">Permissions</a></li>
                         <li><a href="{{ route('users.index') }}">Utilisateurs</a></li>
                     </ul>
 
