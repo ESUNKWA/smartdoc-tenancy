@@ -72,7 +72,7 @@
 
             </li>
 
-            @role([ 'admin', 'SuperAdmin'])
+           {{--  @role([ 'admin', 'SuperAdmin']) --}}
                 <li>
                     <a class="" data-bs-toggle="collapse" href="#users" aria-expanded="false">
                         <i class="ph-duotone  ph-users"></i>
@@ -85,7 +85,7 @@
                     </ul>
 
                 </li>   
-             @endrole
+            {{--  @endrole --}}
         </ul>
     </div>
 
