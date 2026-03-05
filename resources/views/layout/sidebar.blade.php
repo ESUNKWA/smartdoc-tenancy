@@ -1,6 +1,6 @@
 <!-- Menu Navigation starts -->
 <nav>
-    <div class="app-logo" style="text-align: center;">
+    <div class="app-logo d-none d-md-block" style="text-align: center;">
 
         <img src="{{ asset('assets/images/smart_doc/logo_editik.png') }}"
         class="img-responsive" alt="" srcset="" style="height: 80px;
