@@ -32,6 +32,7 @@
                                     <th class="d-none d-sm-table-cell" style="width: 30%;">Email</th>
                                     <th>Service</th>
                                     <th style="width: 15%;">Statut</th>
+                                     <th>Rôles</th>
                                     <th style="width: 15%;">Action</th>
                                 </tr>
                                 </thead>
@@ -50,8 +51,12 @@
                                                     <span class="badge bg-danger">Inactif</span>
                                                 @endif
                                             </td>
+                                            <td>{{ $user->getRoleNames()->join(', ') }}</td>
                                             <td class="text-center">
                                                 <div class="btn-group">
+                                                    <a href="{{ route('users.editRole',$user) }}" class="btn btn-light-warning icon-btn b-r-4 me-1" data-bs-toggle="tooltip" title="Gérer les rôles">
+                                                        <i class="fa-solid fa-key fa-fw" ></i>
+                                                    </a>
                                                     <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{ route('edit.users', ['user' => $user]) }}" data-bs-toggle="tooltip" title="Edit">
                                                     <i class="fa fa-pencil-alt"></i>
                                                     </a>

@@ -15,14 +15,14 @@ class ArchiveController extends Controller
     }
 
     public function fin_de_conservation(){
-        $documents = Document::with(['documentType', 'dossier', 'emplacement', 'conteneur'])
+        $documents = Document::with(['documentType', 'dossier', 'emplacement', 'conteneur', 'files'])
         ->where([
             'r_status' => 'expired',
             'est_archive' => false
         ])
         ->get();
         $idsDocs = $documents->pluck('id');
-
+       
         return view('pages.documents.doc-fin-conservation', compact('documents', 'idsDocs'));
 
     }

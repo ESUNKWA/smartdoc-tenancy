@@ -143,19 +143,14 @@
                                     </select>
                                 </div>
                                 <div class="col-lg-6 mb-2">
-                                    <label class="form-label">Accéssibilité</label>
-                                    <div class="space-x-2">
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" id="accessibilite1" name="accessibilite" value="prive">
-                                        <label class="form-check-label" for="accessibilite1">Privé</label>
-                                    </div>
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" id="accessibilite2" name="accessibilite" value="public">
-                                        <label class="form-check-label" for="accessibilite2">Public</label>
-                                    </div>
-                                    </div>
+                                    <label class="form-label">Visibilité</label>
+                                    <select class="select-basic-multiple-four w-100 select_primary " name="visibility">
+                                        <option value="service">Visible au service</option>
+                                        <option value="private">Privé (moi seul)</option>
+                                        <option value="public">Public (tout le monde)</option>
+                                    </select>
                                 </div>
-                                <div class="col-lg-6 mb-2">
+                                {{-- <div class="col-lg-6 mb-2">
                                     <label class="form-label">Droit d'accès au document</label>
                                     <div class="space-x-2">
                                         @foreach ($droits as $droit)
@@ -168,7 +163,7 @@
                                         @endforeach
 
                                     </div>
-                                </div>
+                                </div> --}}
                                 <div class="col-md-12 mb-2">
                                     <label for="description" class="form-label">Description</label>
                                     <textarea class="form-control" id="description" name="description"

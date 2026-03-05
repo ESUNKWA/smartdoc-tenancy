@@ -1,5 +1,6 @@
 <?php
 
+
 use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\configuration\ConteneurController;
@@ -13,34 +14,51 @@ use App\Http\Controllers\document\PartageDocController;
 use App\Http\Controllers\document\RechercheAvanceeController;
 use App\Http\Controllers\document\ValidationDocController;
 use App\Http\Controllers\FormFieldController;
+use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\TypeDocumentController;
+use App\Http\Controllers\UserRoleController;
 use App\Http\Controllers\users\usersController;
 use Illuminate\Support\Facades\Route;
 
 
 // routes/web.php
 
+//Route::middleware(['auth','role:SuperAdmin|admin'])->group(function () {
 
+    // Gestion des utilisateurs et rôles
+    Route::get('/users', [UserRoleController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}/edit-role', [UserRoleController::class, 'edit'])->name('users.editRole');
+    Route::put('/users/{user}/update-role', [UserRoleController::class, 'update'])->name('users.updateRole');
 
+    //Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
+    Route::get('/users/create', [usersController::class, 'create'])->name('create.users');
+    Route::post('/users/store', [usersController::class, 'store'])->name('store.users');
+    Route::put('/users/update/{user}', [usersController::class, 'update'])->name('update.users');
+    Route::get('/users/edit/{user}', [usersController::class, 'edit'])->name('edit.users');
+
+    // Rôles et permissions
+    Route::resource('roles', RolePermissionController::class);
+   
+    //Route: types de documents
+    Route::resource('type-document', TypeDocumentController::class);
+
+    //Route: services
+    Route::resource('services', ServiceController::class);
+//});
 
 Route::middleware(['auth'])->group(function () {
+
+    
 
     //Dashboard
     Route::get('/dash', [Dashboard::class, 'dash'])->name('dash');
 
 
-    //Route: types de documents
-    Route::resource('type-document', TypeDocumentController::class);
-
-    Route::resource('services', ServiceController::class);
+    
    
 
-    //user
-    Route::get('/users/list', [usersController::class, 'index'])->name('users.list');
-    Route::get('/users/create', [usersController::class, 'create'])->name('create.users');
-    Route::post('/users/store', [usersController::class, 'store'])->name('store.users');
-    Route::put('/users/update/{user}', [usersController::class, 'update'])->name('update.users');
-    Route::get('/users/edit/{user}', [usersController::class, 'edit'])->name('edit.users');
+    
+    
 
     //Login
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');

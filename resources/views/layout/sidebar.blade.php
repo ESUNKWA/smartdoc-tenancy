@@ -72,19 +72,20 @@
 
             </li>
 
-            <li>
-                <a class="" data-bs-toggle="collapse" href="#users" aria-expanded="false">
-                    <i class="ph-duotone  ph-users"></i>
-                    Gestion des utilisateurs
-                </a>
-                <ul class="collapse" id="users">
-                    <li><a href="{{ url('services') }}">Services</a></li>
-                    <li><a href="">Profil</a></li>
-                    <li><a href="{{ url('/users/list') }}">Utilisateurs</a></li>
-                </ul>
+            @role([ 'admin', 'SuperAdmin'])
+                <li>
+                    <a class="" data-bs-toggle="collapse" href="#users" aria-expanded="false">
+                        <i class="ph-duotone  ph-users"></i>
+                        Gestion des utilisateurs
+                    </a>
+                    <ul class="collapse" id="users">
+                        <li><a href="{{ route('services.index') }}">Services</a></li>
+                        <li><a href="{{ route('roles.index') }}">Rôles</a></li>
+                        <li><a href="{{ route('users.index') }}">Utilisateurs</a></li>
+                    </ul>
 
-            </li>
-
+                </li>   
+             @endrole
         </ul>
     </div>
 

@@ -11,7 +11,7 @@
             <div class="col-6 col-sm-8 d-flex align-items-center justify-content-end header-right p-0">
                 <div class="text-center mt-2">
                     <h6 class="mb-0">{{ Auth::user()->name }} {{ Auth::user()->firstname }}</h6>
-                    <p class="f-s-12 mb-0 text-secondary">{{ Auth::user()->email }}</p>
+                    <p class="f-s-12 mb-0 text-secondary">{{ auth()->user()->getRoleNames() }}</p>
                 </div>
                 <ul class="d-flex align-items-center">
 
@@ -34,7 +34,7 @@
                                         </div>
                                         <div class="text-center mt-2">
                                             <h6 class="mb-0">{{ Auth::user()->name }} {{ Auth::user()->firstname }}</h6>
-                                            <p class="f-s-12 mb-0 text-secondary">{{ Auth::user()->email }}</p>
+                                            <p class="f-s-12 mb-0 text-secondary">{{ auth()->user()->getRoleNames() }}</p>
                                         </div>
                                     </li>
 

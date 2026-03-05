@@ -59,6 +59,7 @@
                                     <thead>
                                     <tr>
                                         <th>Document</th>
+                                        <th>Fichiers</th>
                                         <th>Type de document</th>
                                         <th>Dossier</th>
                                         <th>Rayons</th>
@@ -71,13 +72,16 @@
                                         @foreach($documents as $key => $value)
                                     <tr>
                                         
-                                        <td class="text-dark f-w-500">{{$value->r_nom_fichier}}</td>
+                                        <td class="text-dark f-w-500">{{$value->r_libelle}}</td>
                                         <td>
-                                            {{$value->documentType->r_libelle}}
+                                            @foreach($value->files as $file)
+                                                <span class="badge bg-light text-dark mb-1 me-1"> <i class="ti ti-file"></i> {{$file->r_nom_fichier}}</span>
+                                            @endforeach
                                         </td>
+                                        <td>{{$value->documentType->r_libelle}}</td>
                                         <td>{{$value->dossier->r_nom}}</td>
-                                        <td>{{$value->emplacement->r_nom}}</td>
-                                        <td>{{$value->conteneur->r_nom}}</td>
+                                        <td>{{$value->emplacement ? $value->emplacement->r_libelle : 'N/A'}}</td>
+                                        <td>{{$value->conteneur ? $value->conteneur->r_libelle : 'N/A'}}</td>
                                         <td>
                                             <span class="badge bg-success">{{$value->r_status}}
                                             </span>

@@ -120,7 +120,7 @@ class Document extends Model
         return $this->belongsTo(Service::class, 'service_id');
     }
 
-    protected static function booted()
+    /* protected static function booted()
     {
         static::addGlobalScope('service', function (Builder $builder) {
 
@@ -128,6 +128,39 @@ class Document extends Model
                 $builder->where('service_id', Auth::user()->service_id);
             }
 
+        });
+    } */
+
+    protected static function booted()
+    {
+        static::addGlobalScope('visibility', function ($query) {
+
+            if (!auth()->check()) return;
+
+            $user = auth()->user();
+
+            // SuperAdmin voit tout
+            if ($user->hasRole('SuperAdmin')) {
+                return;
+            }
+
+            $query->where(function ($q) use ($user) {
+
+                // Document public
+                $q->where('visibility', 'public')
+
+                // Document service
+                ->orWhere(function ($sub) use ($user) {
+                    $sub->where('visibility', 'service')
+                        ->where('service_id', $user->service_id);
+                })
+
+                // Document privé (propriétaire uniquement)
+                ->orWhere(function ($sub) use ($user) {
+                    $sub->where('visibility', 'private')
+                        ->where('r_utilisateur', $user->id);
+                });
+            });
         });
     }
 

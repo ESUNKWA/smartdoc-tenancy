@@ -74,21 +74,6 @@ class DocumentController extends Controller
             $typedocuments = (new TypeDocumentController)->getAll();
            
             return   view('pages.documents.create', compact('emplacements', 'typedocuments'));
-            
-            /* $current_dossier = Dossier::with('parents')->find($dossier->id);
-            $type_doc = TypeDocument::where('r_libelle', $current_dossier->r_nom)->first();
-
-            $fields = null;
-            $type_id = $type_doc->id;
-        
-            $fields = FormField::where('type_document_id', $type_id)->get();
-         
-            $dossiers = ( new DossierController )->list();
-            $droits   = ( new DroitAccesController )->list();
-            $emplacements = (new EmplacementPhysiqueController)->list();
-           
-            return   view('pages.documents.add-document', compact('fields','dossiers', 'droits', 'emplacements', 'type_id', 'current_dossier')); */
-
 
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
@@ -114,6 +99,7 @@ class DocumentController extends Controller
             'r_description'   => $request->description,
             'r_accessibilite' => $request->accessibilite,
             'r_utilisateur'   => Auth::id(),
+            'visibility' => $request->visibility,
             'r_emplacement'   => json_decode($request->emplacement)->id ?? null,
             'r_conteneur'     => $request->conteneur,
             'date_conservation_fin'     => now()->addYears(5),
@@ -256,6 +242,7 @@ class DocumentController extends Controller
                 'r_description' => $request->description,
                 'r_droit_acces' => implode(",",$checkboxValues),
                 'r_nom_fichier' => $fileName,
+                'visibility' => $request->visibility,
                 'r_accessibilite' => $request->accessibilite,
                 'r_utilisateur' => Auth::user()->id,
                 'r_emplacement' => json_decode($request->emplacement)->id,

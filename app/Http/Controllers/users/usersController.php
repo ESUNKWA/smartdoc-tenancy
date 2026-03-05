@@ -18,8 +18,8 @@ class usersController extends Controller
     public function index()
     {
         try {
+            
             $users = User::with('service')->get();
-             //dd( $users);
             return view('pages.users.users', ['users' => $users]);
         } catch (\Throwable $e) {
             Log::debug($e->getMessage());
@@ -166,14 +166,14 @@ class usersController extends Controller
                     ->withInput(); // Garde les anciennes valeurs
             }
             $user = User::find($user);
-
+            
             $user->update([
                 'name' => $request->username,
                 'firstname' => $request->firstname,
                 'service_id' => $request->service_id
             ]);
-
-            return redirect()->to('users/list');
+            $user->assignRole('admin');
+            return redirect()->to('users');
             return back()->with("success", "Modification effectuée avec succès");
 
         } catch (\Throwable $e) {
