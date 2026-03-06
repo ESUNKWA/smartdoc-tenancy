@@ -6,6 +6,9 @@
 
     <!-- Data Table css-->
     <link rel="stylesheet" type="text/css" href="{{asset('assets/vendor/datatable/jquery.dataTables.min.css')}}">
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+    
 @endsection
 
 @section('main-content')
@@ -19,7 +22,10 @@
                 <div class="card ">
                     <div class="card-header">
                         <h5>Liste des utilisateurs</h5>
-                        <a href="{{ route('create.users') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
+                        @can('utilisateur.creer')
+                            <a href="{{ route('create.users') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
+                        @endcan
+                        
                     </div>
                     <div class="card-body p-0">
                         <div class="app-datatable-default overflow-auto">
@@ -33,7 +39,9 @@
                                     <th>Service</th>
                                     <th style="width: 15%;">Statut</th>
                                      <th>Rôles</th>
-                                    <th style="width: 15%;">Action</th>
+                                    @can('utilisateur.assigner.role')
+                                        <th style="width: 15%;" class="no-export">Action</th>
+                                    @endcan
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -52,19 +60,23 @@
                                                 @endif
                                             </td>
                                             <td>{{ $user->getRoleNames()->join(', ') }}</td>
-                                            <td class="text-center">
-                                                <div class="btn-group">
-                                                    <a href="{{ route('users.editRole',$user) }}" class="btn btn-light-warning icon-btn b-r-4 me-1" data-bs-toggle="tooltip" title="Gérer les rôles">
-                                                        <i class="fa-solid fa-key fa-fw" ></i>
-                                                    </a>
-                                                    <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{ route('edit.users', ['user' => $user]) }}" data-bs-toggle="tooltip" title="Edit">
-                                                    <i class="fa fa-pencil-alt"></i>
-                                                    </a>
-                                                    <a type="button" class="btn btn-light-danger icon-btn b-r-4 delete-btn" data-bs-toggle="tooltip" title="Delete">
-                                                    <i class="fa fa-trash"></i>
-                                                    </a>
-                                                </div>
-                                            </td>
+
+                                            @can('utilisateur.assigner.role')
+                                                <td class="text-center">
+                                                    <div class="btn-group">
+                                                        <a href="{{ route('users.editRole',$user) }}" class="btn btn-light-warning icon-btn b-r-4 me-1" data-bs-toggle="tooltip" title="Gérer les rôles">
+                                                            <i class="fa-solid fa-key fa-fw" ></i>
+                                                        </a>
+                                                        <a type="button" class="btn btn-light-success icon-btn b-r-4 me-1" href="{{ route('edit.users', ['user' => $user]) }}" data-bs-toggle="tooltip" title="Edit">
+                                                        <i class="fa fa-pencil-alt"></i>
+                                                        </a>
+                                                        <a type="button" class="btn btn-light-danger icon-btn b-r-4 delete-btn" data-bs-toggle="tooltip" title="Delete">
+                                                        <i class="fa fa-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            @endcan 
+                                            
                                         </tr>
                                     @endforeach
 
@@ -88,4 +100,12 @@
 
     <!-- js-->
     <script src="{{asset('assets/js/data_table.js')}}"></script>
+
+    {{-- <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script> --}}
 @endsection

@@ -18,7 +18,9 @@
                 <div class="card ">
                     <div class="card-header">
                         <h5>Services</h5>
-                        <a href="{{ route('services.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
+                        @can('service.creer')
+                            <a href="{{ route('services.create') }}" type="button" class="btn btn-primary btn-sm float-end" ><i class="fa fa-plus" ></i> Nouveau</a>
+                        @endcan
                     </div>
                     <div class="card-body p-0">
                         <div class="app-datatable-default overflow-auto">

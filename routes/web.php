@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Route;
 
 // routes/web.php
 
-Route::middleware(['auth','role:SuperAdmin|admin'])->group(function () {
+Route::middleware(['auth','role:SuperAdmin|admin|consultation|responsable'])->group(function () {
 
     // Gestion des utilisateurs et rôles
     Route::get('/users', [UserRoleController::class, 'index'])->name('users.index');
@@ -44,12 +44,12 @@ Route::middleware(['auth','role:SuperAdmin|admin'])->group(function () {
     //Route: types de documents
     Route::resource('type-document', TypeDocumentController::class);
 
-    //Route: services
-    Route::resource('services', ServiceController::class);
+    
 });
 
 Route::middleware(['auth'])->group(function () {
-
+    //Route: services
+    Route::resource('services', ServiceController::class);
     
 
     //Dashboard

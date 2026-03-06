@@ -28,7 +28,7 @@
                                 <small><b>Centralisez, gérez, retrouvez vos documents en un clic.</b></small>
                                 <br>
                                 <br>
-                                <a style="font-size: 20px; color:chocolate; font-weight: bold;" href="{{url('demo')}}">Voir la démo  <i class="ti ti-chevrons-right f-s-20"></i></a>
+                                <a style="font-size: 20px; color:chocolate; font-weight: bold;" class="d-none d-md-block" href="{{url('demo')}}">Voir la démo  <i class="ti ti-chevrons-right f-s-20"></i></a>
                             </div>
 
                         </div>

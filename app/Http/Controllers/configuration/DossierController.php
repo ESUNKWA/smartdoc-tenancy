@@ -20,7 +20,7 @@ class DossierController extends Controller
     public function tree()
     {
         $dossiers = Dossier::whereNull('parent')
-        ->where('service_id', Auth::user()->service_id)
+        //->where('service_id', Auth::user()->service_id)
         ->with(['documents', 'childrenRecursive'])
         ->get();
 

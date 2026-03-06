@@ -58,21 +58,23 @@
 
             </li>
 
-            <li>
-                <a class="" data-bs-toggle="collapse" href="#configuration" aria-expanded="false">
-                    <i class="ph-duotone  ph-sliders"></i>
-                    Configuration
-                </a>
-                <ul class="collapse" id="configuration">
-                    <li><a href="{{ url('type-document') }}">types de documents</a></li>                    
-                    <li><a href="{{ route('emplacement.physique') }}">Rayons</a></li>
-                    <li><a href="{{ route('conteneur') }}">Boîtes d'archives</a></li>
-                    <li><a href="{{ route('droit.acces.list') }}">Accès documents</a></li>
-                </ul>
+            @hasanyrole('admin|SuperAdmin|responsable')
+                <li>
+                    <a class="" data-bs-toggle="collapse" href="#configuration" aria-expanded="false">
+                        <i class="ph-duotone  ph-sliders"></i>
+                        Configuration
+                    </a>
+                    <ul class="collapse" id="configuration">
+                        <li><a href="{{ url('type-document') }}">types de documents</a></li>                    
+                        <li><a href="{{ route('emplacement.physique') }}">Rayons</a></li>
+                        <li><a href="{{ route('conteneur') }}">Boîtes d'archives</a></li>
+                        <li><a href="{{ route('droit.acces.list') }}">Accès documents</a></li>
+                    </ul>
 
-            </li>
+                </li>
+             @endhasanyrole
 
-           @role([ 'admin', 'SuperAdmin'])
+           @hasanyrole('admin|SuperAdmin|responsable')
                 <li>
                     <a class="" data-bs-toggle="collapse" href="#users" aria-expanded="false">
                         <i class="ph-duotone  ph-users"></i>
@@ -80,13 +82,15 @@
                     </a>
                     <ul class="collapse" id="users">
                         <li><a href="{{ route('services.index') }}">Services</a></li>
-                        <li><a href="{{ route('roles.index') }}">Rôles</a></li>
-                        <li><a href="{{ route('permissions.index') }}">Permissions</a></li>
+                        @hasanyrole('SuperAdmin')
+                            <li><a href="{{ route('roles.index') }}">Rôles</a></li>
+                            <li><a href="{{ route('permissions.index') }}">Permissions</a></li>
+                         @endhasanyrole
                         <li><a href="{{ route('users.index') }}">Utilisateurs</a></li>
                     </ul>
 
                 </li>   
-            @endrole
+            @endhasanyrole
         </ul>
     </div>
 

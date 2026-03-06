@@ -1,7 +1,50 @@
 //  **------Tabel 1**
 $(function() {
-    $('#example').DataTable(); 
+    $('#example').DataTable({
+     
+        pageLength: 5,
+        lengthMenu: [5, 10, 25, 50],
+    }); 
     $('#example1').DataTable(); 
+
+    $('#exampleged').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            {
+                extend: 'excel',
+                title: 'Liste des utilisateurs',
+                messageTop: 'Export généré le ' + new Date().toLocaleDateString(),
+                filename: 'export_utilisateurs',
+                exportOptions: {
+                    columns: ':not(.no-export)'
+                },
+                
+            },
+            {
+                extend: 'pdfHtml5',
+                title: 'Liste des utilisateurs',
+                messageTop: 'Export généré le ' + new Date().toLocaleDateString(),
+                filename: 'export_utilisateurs',
+                exportOptions: {
+                    columns: ':not(.no-export)'
+                }
+            },
+            {
+                extend: 'csv',
+                title: 'Liste des utilisateurs',
+                messageTop: 'Export généré le ' + new Date().toLocaleDateString(),
+                exportOptions: {
+                    columns: ':not(.no-export)'
+                }
+            },
+            
+        ],
+        exportOptions: {
+            columns: ':not(:last-child)'
+        },
+        pageLength: 5
+    }); 
+    
 });
 $(function() {
     $('#example2').DataTable( {
