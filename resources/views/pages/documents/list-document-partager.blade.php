@@ -51,25 +51,24 @@
                                     font-weight: bold;" >@isset($title) {{ $title }} @endisset</caption>
                                 <thead>
                                 <tr>
-                                    <th class="text-center" style="width: 30%;"><i class="fa fa-users"></i>&nbsp;Collaborations</th>
-                                    <th class="text-center" hidden>Destinataire</th>
-                                    <th class="text-center">Document</th>
+                                    <th class="" style=""><i class="fa fa-user"></i>&nbsp;Emetteur</th>
+                                    <th class="" style=""><i class="fa fa-users"></i>&nbsp;Collaborations</th>
+                                    <th class="">Document</th>
                                     <th class="d-none d-sm-table-cell">Traitement à faire</th>
-                                    <th class="d-none d-sm-table-cell" style="width: 15%;" >Status</th>
+                                    <th class="d-none d-sm-table-cell" style="" >Status</th>
                                     <th style="width: 10%;">Action</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                     @isset($documents)
                                         @foreach ($documents as $document)
+                                      
                                             <tr>
                                                 <td class="text-left">
-                                                    <a href="#" title="Source du document">{{ $document->emetteur_partage->name }} {{ $document->emetteur_partage->firstname }}</a>
-                                                    &nbsp;<i class="fa fa-arrow-right"></i>&nbsp;<a href="#" title="Destinataire">{{ $document->destinateur_partage->name }} {{ $document->destinateur_partage->firstname }}</a>
-
+                                                    aa
                                                 </td>
-                                                <td class="text-left" hidden><i class="fa fa-user"></i>&nbsp;<a href="#">{{ $document->destinateur_partage->name }} {{ $document->destinateur_partage->firstname }}</a></td>
-                                                <td class="text-left">{{ $document->document->r_libelle }}</td>
+                                                <td class="text-left"></td>
+                                                <td class="fw-semibold">{{ $document->r_libelle }}</td>
                                                 <td class="fw-semibold">{{ $document->r_commentaire }}</td>
                                                 <td class="fw-semibold">
                                                     @if ($document->r_status == 'valider')
@@ -85,7 +84,7 @@
                                                     <div class="btn-group">
                                                         <a type="button" class="btn btn-sm btn-primary" href="{{ route('traitement.document', ['id_document' => $document->id]) }}"
                                                             data-bs-toggle="tooltip" title="Traiter le document" @if ($whereclause == 'r_envoyer_par')
-                                                                hidden
+                                                                
                                                             @endif>
                                                             <i class="fa fa-file-lines"></i>
                                                         </a>

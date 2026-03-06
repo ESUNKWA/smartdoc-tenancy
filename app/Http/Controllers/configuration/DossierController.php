@@ -25,7 +25,7 @@ class DossierController extends Controller
         ->get();
 
         $documentNotAffetedFolder = Document::whereNull('r_dossier')->with(['files','documentType.formFields.fieldValues'])->get();
-        //dd($documentNotAffetedFolder);
+        //dd($documentNotAffetedFolder[0]->files);
         
         return view('pages.configuration.dossier.tree', compact('dossiers', 'documentNotAffetedFolder'));
     }

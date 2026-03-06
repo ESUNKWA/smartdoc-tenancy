@@ -85,11 +85,41 @@ class DocumentController extends Controller
     {   
         $type_doc = $typeDocumentService->findOne($request->type_document);
 
-        $request->validate([
+        $request->validate(
+        [
+            'type_document' => 'required|string',
             'libelle' => 'required|string|max:255',
             'fichiers.*' => 'required|mimes:pdf|max:5120',
-            //'dossier' => 'required|exists:t_dossiers,id',
-        ]);
+            'type_archivage' => 'required|in:courante,definitive',
+            'emplacement' => 'required_if:type_archivage,definitive',
+            'conteneur' => 'required_if:type_archivage,definitive',
+        ],
+
+        [
+            'type_document.required' => 'Veuillez sélectionner un type de document.',
+            'libelle.required' => 'Le libellé du document est obligatoire.',
+            'libelle.max' => 'Le libellé ne doit pas dépasser 255 caractères.',
+
+            'fichiers.*.required' => 'Veuillez ajouter un fichier.',
+            'fichiers.*.mimes' => 'Le fichier doit être au format PDF.',
+            'fichiers.*.max' => 'Le fichier ne doit pas dépasser 5 Mo.',
+
+            'type_archivage.required' => 'Veuillez choisir un type d\'archivage.',
+            'type_archivage.in' => 'Le type d\'archivage sélectionné est invalide.',
+
+            'emplacement.required_if' => 'Veuillez sélectionner un rayon pour l\'archivage définitif.',
+            'conteneur.required_if' => 'Veuillez sélectionner une boîte d\'archive pour l\'archivage définitif.',
+        ],
+
+        [
+            'type_document' => 'type de document',
+            'libelle' => 'libellé',
+            'fichiers' => 'fichier',
+            'type_archivage' => 'type d\'archivage',
+            'emplacement' => 'rayon',
+            'conteneur' => 'boîte d\'archive'
+        ]
+        );
 
         // ✅ 1️⃣ Création du document (UNE SEULE FOIS)
         $document = Document::create([
@@ -100,6 +130,7 @@ class DocumentController extends Controller
             'r_accessibilite' => $request->accessibilite,
             'r_utilisateur'   => Auth::id(),
             'visibility' => $request->visibility,
+            'r_type_archivage' => $request->type_archivage ?? null,
             'r_emplacement'   => json_decode($request->emplacement)->id ?? null,
             'r_conteneur'     => $request->conteneur,
             'date_conservation_fin'     => now()->addYears(5),

@@ -40,7 +40,9 @@ class Document extends Model
         'document_type_id',
         'date_conservation_fin',
         'est_archive',
-        'service_id'
+        'service_id',
+        'r_type_archivage',
+        'visibility'
     ];
 
     public static function boot()

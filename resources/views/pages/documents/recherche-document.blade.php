@@ -37,6 +37,17 @@
 
                         <div class="container mt-2">
 
+                            {{-- Message de succès --}}
+                            @if(session('success'))
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    {{ session('success') }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            @endif
+
+                            {{-- Messages d'erreurs --}}
+                            
+
                             @if ($errors->any())
                                 <div class="alert alert-light-border-danger d-flex align-items-center justify-content-between">
                                     <ul>
@@ -127,7 +138,18 @@
                                                     
                                                     <div class="row" >
                                                         <div class="col-md-6" >
-                                                            <h6 class="mb-0"><i class="fa-solid fa-file fa-fw"></i> &nbsp;Libellé: {{ $doc->r_libelle }}</h6> <a hidden href="{{ route('document.edit', ['document' => $doc->id ]) }}" type="button" class="btn btn-primary" >Editer</a>
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <h6 class="mb-0" title="{{ $doc->r_libelle }}" >
+                                                                    <i class="fa-solid fa-file fa-fw"></i> &nbsp;Libellé: {{ $doc->r_libelle }}
+                                                                </h6>
+                                                                <a href="{{ route('document.edit', ['document' => $doc->id ]) }}" title="Editer le document" class="btn btn-light-primary icon-btn b-r-22 btn-sm">
+                                                                    <i class="fa-solid fa-pencil fa-fw"></i>
+                                                                </a>
+                                                                
+                                                                <button type="button" class="btn btn-light-danger icon-btn b-r-22 btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $doc->id }}" data-libelle="{{ $doc->r_libelle }}" data-path="{{ $doc->files->first()->r_chemin ?? '' }}" data-type="{{ $doc->documentType->r_libelle ?? '' }}" title="Partager le document">
+                                                                    <i class="fa-solid fa-share-alt-square fa-fw" ></i>
+                                                                </button>
+                                                            </div>                                                        
                                                         </div>
                                                        {{--  <div class="col-md-6 " >
                                                             <h6 class="mb-0 float-end">Service: {{ $doc->dossier?->service?->r_nom }}</h6>
@@ -175,8 +197,8 @@
                                                                 <ul>
                                                                     @foreach($doc->files as $value)
                                                                         <li onclick='showDocument(@json($value), @json($doc))' style="cursor:pointer;" class="mb-2">
-                                                                            <i class="ph-duotone ph-file-text text-success fs-18"></i>
-                                                                            &nbsp;{{ $value->r_nom_fichier }}
+                                                                            <i class="fa-solid fa-file-pdf fa-fw text-success"></i>
+                                                                            &nbsp;{{ $value->r_nom_fichier }} &nbsp;<i class="fa-solid fa-eye text-secondary"></i>
                                                                         </li>
                                                                     @endforeach
                                                                     
@@ -262,15 +284,7 @@
                                     <div class="col-md-7" >
                                         <div id="tab-1" class="tabs-content active">
                                             <div class="card">
-                                                <div class="card-header">
-                                                    
-                                                        <span id="current_doc_libelle" ></span>
-                                                        <button type="button" class="btn btn-light-reddit b-r-22 d-inline-flex-center btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                                            <i class="fa fa-users" ></i> &nbsp;Partager le document
-                                                        </button>
-                                                        <span class="float-end" > <small>Ref: <span class="badge bg-primary" >-------</span></small></span>
                                                 
-                                                </div>
                                                 <div class="card-body" id="rename_keybody">
                                                 
                                                         <div class="accordion app-accordion accordion-flush accordion-secondary"
@@ -307,57 +321,7 @@
                                                                                     <p id="boite_archive" ><p>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="col-lg-6">
-                                                                                <div class="row">
-                                                                                    @isset ($current_file)
-                                                                                        <div class="col-lg-6">
-                                                                                            <div class="mb-4">
-                                                                                                <label class="form-label">Accéssibilité</label>
-                                                                                                <div class="space-x-2">
-                                                                                                    <div class="form-check form-check-inline">
-                                                                                                        <input class="form-check-input" disabled type="radio" id="accessibilite1" name="accessibilite" value="prive" @if ($current_file->r_accessibilite == 'prive')
-                                                                                                            @checked(true) @endif >
-                                                                                                        <label class="form-check-label" for="accessibilite1">Privé</label>
-                                                                                                    </div>
-                                                                                                    <div class="form-check form-check-inline">
-                                                                                                        <input class="form-check-input" disabled type="radio" id="accessibilite2" name="accessibilite" value="public" @if ($current_file->r_accessibilite == 'public')
-                                                                                                        @checked(true) @endif>
-                                                                                                        <label class="form-check-label" for="accessibilite2">Public</label>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    @endisset
-
-                                                                                    @isset ($curent_file_acces)
-                                                                                        <div class="col-lg-6">
-                                                                                            <label class="form-label">Droits</label>
-
-                                                                                            @foreach ($curent_file_acces as $acces)
-                                                                                                <div class="form-check form-check-inline">
-                                                                                                    <input class="form-check-input" disabled type="checkbox" value="{{ $acces['id'] }}" name="droit_acces[]"
-                                                                                                        @checked($acces['authorize'])>
-                                                                                                    <label class="form-check-label text-{{ $acces['r_color'] }}" for="droit-acces{{ $acces['id'] }}">{{ $acces['droit'] }}</label>
-                                                                                                </div>
-                                                                                            @endforeach
-                                                                                        </div>
-                                                                                    @endisset
-                                                                                </div>
-
-                                                                                <div class="row">
-                                                                                    <div class="col-lg-12">
-                                                                                        <a type="button" href="" class="btn btn-light-primary icon-btn b-r-22" title="Editer le document">
-                                                                                            <i class="fa fa-pencil-alt"></i>
-                                                                                        </a>
-                                                                                        <a type="button" onclick="" {{-- href="{{ route('document.destroy', ['document' => $current_file->id]) }}" --}} class="btn btn-light-danger icon-btn b-r-22 me-1" title="Suprimer le document">
-                                                                                            <i class="fa fa-times"></i>
-                                                                                        </a>
-                                                                                        <a type="button" class="btn btn-light-success icon-btn b-r-22 me-1" title="Archiver">
-                                                                                            <i class="fa fa-folder-open"></i>
-                                                                                        </a>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
+                                                                            
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -423,7 +387,10 @@
                             <div class="row">
                                 <div class="col-lg-12 mb-4">
                                     <label class="form-label" for="user">Transmètre à</label>
-                                    <select class="select2Modal form-select" id="user" name="user" style="width: 100%;" data-placeholder="">
+                                    <select class="select2Modal form-select" id="user" 
+                                            name="user[]"
+                                            multiple="multiple"
+                                            style="width: 100%;" data-placeholder="">
                                         <option value="0">--Selectionnez le destinataire--</option>
                                         @foreach ($users as $user)
                                             <option value="{{ $user->id }}">{{ $user->name }} {{ $user->firstname }}</option>
@@ -437,11 +404,6 @@
                                     <textarea class="form-control" name="commentaire" id="commentaire" cols="30" rows="3"></textarea>
                                 </div>
                             </div>
-                            <blockquote class="blockquote mb-0">
-                                <iframe id="documentViewer2" src="" width="100%" height="600px" style="border:1px solid #ccc; border-radius:8px;">
-                                    Ce navigateur ne supporte pas l'affichage des PDF.
-                                </iframe>
-                            </blockquote>
 
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-light-danger"
@@ -468,5 +430,23 @@
     <!--js-->
    <script src="{{asset('assets/js/select.js')}}"></script>
    <!-- Page JS Plugins -->
-{{--     <script src="https://cdnjs.cloudflare.com/ajax/libs/nestable2/1.6.0/jquery.nestable.min.js" ></script>
- --}}@endsection
+    <script>
+        $(document).ready(function() {
+            $('#exampleModal').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget); // bouton qui a déclenché le modal
+
+            var documentId = button.data('id');
+            var documentLibelle = button.data('libelle');
+            var documentPath = button.data('path');
+            var documentType = button.data('type');
+
+            var modal = $(this);
+
+            modal.find('#document_id').val(documentId);
+            modal.find('#document_libelle').val(documentLibelle);
+            modal.find('#document_path').val(documentPath);
+            modal.find('#document_type').val(documentType);
+        });
+    });
+    </script>
+@endsection

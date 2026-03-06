@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\document;
 
-use App\Models\User;
-use App\Models\Partage;
-use App\Models\Document;
-use App\Models\Conteneur;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Conteneur;
+use App\Models\Document;
+use App\Models\Partage;
+use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class PartageDocController extends Controller
@@ -34,87 +35,158 @@ class PartageDocController extends Controller
         try {
             $whereclause = $request->checkdoc == 'partager'? 'r_envoyer_par' : 'r_destinataire';
             $title = $request->checkdoc == 'partager' ? 'Liste des documents que j\'ai paratgés' : 'Liste des documents reçus';
-            $documents = Partage::with([
-                'document', 'emetteur_partage', 'destinateur_partage'
-                ])->where($whereclause, Auth::user()->id)->get();
-
+            $documents = Document::with([
+                'partage',
+                'partage.emetteur_partage',
+                'partage.destinateur_partage',
+                'files',
+                ])->whereHas('partage')->get();
+           
             return view('pages.documents.list-document-partager', ['documents' => $documents, 'title' => $title, 'whereclause' => $whereclause]);
         } catch (\Throwable $e) {
             throw $e;
         }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+   
+
     public function store(Request $request)
     {
-
-        $destinataire = User::find($request->user);
-        $emetteur = Auth::user()->name.' '.Auth::user()->firstname;
-        $message = <<<EOT
-        Bonjour ,
-
-        Vous avez reçu un nouveau document intitulé **{$request->document_libelle}** dans votre espace GED pour action.
-
-        📌 Détails :
-        - Référence : {$request->document_libelle}
-        - Type de document : {$request->document_type}
-        - Envoyé par : {$emetteur}
-        - Date de réception :
-
-        ✅ Action requise : {$request->commentaire}
-
-        ➡️ Vous pouvez y accéder directement via le lien ci-dessous :
-
-        EOT;
-
         try {
-            // Définir les règles de validation
+            // 1️⃣ Validation des champs
             $rules = [
                 'document_id' => 'required',
-                'user' => 'required',
-                'commentaire' => 'required',
+                'user' => 'required|array|min:1',
+                'commentaire' => 'required|string|max:500',
             ];
 
-            // Personnaliser les messages d'erreurs (optionnel)
             $messages = [
                 'document_id.required' => 'Le document est obligatoire.',
-                'user.required' => 'Le destinataire est obligatoire',
-                'commentaire.required' => 'Veuillez Saisir l\'action à faire par le destinataire'
+                'user.required' => 'Veuillez sélectionner au moins un destinataire.',
+                'commentaire.required' => 'Veuillez saisir l\'action à faire par le destinataire.',
             ];
 
-            // Créer une instance de Validator
             $validator = Validator::make($request->all(), $rules, $messages);
 
-            // Vérifier si la validation échoue
             if ($validator->fails()) {
                 return redirect()->back()
-                    ->withErrors($validator) // Retourne les erreurs
-                    ->withInput(); // Garde les anciennes valeurs
+                    ->withErrors($validator)
+                    ->withInput();
             }
 
-            $newPartage = Partage::create([
-                'r_envoyer_par' => Auth::user()->id,
-                'r_destinataire' => $request->user,
-                'r_document' => $request->document_id,
-                'r_commentaire' => $request->commentaire
-            ]);
+            $emetteur = Auth::user()->name.' '.Auth::user()->firstname;
+            $partagesCrees = 0; // compteur des partages créés
+            $partagesExistants = []; // destinataires déjà partagés
 
-            
+            // 2️⃣ Parcourir tous les destinataires
+            foreach ($request->user as $userId) {
+                $destinataire = User::find($userId);
+                if (!$destinataire) continue;
 
+                // 3️⃣ Vérifier si le document a déjà été partagé avec cette personne
+                $exists = Partage::where('r_document', $request->document_id)
+                    ->where('r_destinataire', $destinataire->id)
+                    ->exists();
 
-            $response = Http::post('https://sendmail.ekwatech.com/api/send-mail', [ // Remplace par l'URL de l'API réelle
-                'recipients' => [$destinataire->email],
-                'subject' => '🔔 Nouveau document à traiter dans votre espace GED',
-                'body' => $message,
-            ]);
+                if ($exists) {
+                    $partagesExistants[] = $destinataire->name . ' ' . $destinataire->firstname;
+                    continue; // passer au destinataire suivant
+                }
+
+                // 4️⃣ Créer le partage en base
+                Partage::create([
+                    'r_envoyer_par' => Auth::id(),
+                    'r_destinataire' => $destinataire->id,
+                    'r_document' => $request->document_id,
+                    'r_commentaire' => $request->commentaire
+                ]);
+
+                $partagesCrees++;
+            }
+
+            // 5️⃣ Préparer le message de retour
+            $message = "{$partagesCrees} partage(s) créé(s) avec succès.";
+            if (count($partagesExistants) > 0) {
+                $message .= " Document déjà partagé avec : " . implode(', ', $partagesExistants);
+            }
+
+            return back()->with("success", $message);
+
+        } catch (\Throwable $e) {
+            Log::error($e->getMessage());
+            return back()->withErrors(['error' => 'Une erreur est survenue lors du partage du document.']);
+        }
+    }
+
+    public function store2(Request $request)
+    {
+        try {
+            // 1️⃣ Validation des champs
+            $rules = [
+                'document_id' => 'required',
+                'user' => 'required|array|min:1',
+                'commentaire' => 'required|string|max:500',
+            ];
+
+            $messages = [
+                'document_id.required' => 'Le document est obligatoire.',
+                'user.required' => 'Veuillez sélectionner au moins un destinataire.',
+                'commentaire.required' => 'Veuillez saisir l\'action à faire par le destinataire.',
+            ];
+
+            $validator = Validator::make($request->all(), $rules, $messages);
+
+            if ($validator->fails()) {
+                return redirect()->back()
+                    ->withErrors($validator)
+                    ->withInput();
+            }
+
+            $emetteur = Auth::user()->name.' '.Auth::user()->firstname;
+
+            // 2️⃣ Parcourir tous les destinataires
+            foreach ($request->user as $userId) {
+                $destinataire = User::find($userId);
+                if(!$destinataire) continue;
+
+                // 3️⃣ Créer le partage en base
+                Partage::create([
+                    'r_envoyer_par' => Auth::id(),
+                    'r_destinataire' => $destinataire->id,
+                    'r_document' => $request->document_id,
+                    'r_commentaire' => $request->commentaire
+                ]);
+
+                // 4️⃣ Préparer le message
+                $message = <<<EOT
+                Bonjour {$destinataire->name},
+
+                Vous avez reçu un nouveau document intitulé **{$request->document_libelle}** dans votre espace GED.
+
+                📌 Détails :
+                - Référence : {$request->document_libelle}
+                - Type de document : {$request->document_type}
+                - Envoyé par : {$emetteur}
+                - Date de réception : {date('d/m/Y H:i')}
+
+                ✅ Action requise : {$request->commentaire}
+
+                ➡️ Accéder au document : [Lien vers le document]
+                EOT;
+
+                // 5️⃣ Envoyer la notification (exemple via HTTP API)
+                Http::post('https://sendmail.ekwatech.com/api/send-mail', [ // Remplace 'url' par ton endpoint réel
+                    'recipients' => [$destinataire->email],
+                    'subject' => '🔔 Nouveau document à traiter dans votre GED',
+                    'body' => $message,
+                ]);
+            }
 
             return back()->with("success", "Document partagé avec succès");
 
         } catch (\Throwable $e) {
-            throw $e;
-            Log::debug($e->getMessage());
+            Log::error($e->getMessage());
+            return back()->withErrors(['error' => 'Une erreur est survenue lors du partage du document.']);
         }
     }
 

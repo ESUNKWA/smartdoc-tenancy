@@ -84,6 +84,15 @@
         padding: 2px 5px;
     }
 
+    .file-row{
+        padding:6px;
+        border-radius:5px;
+        transition: background 0.2s;
+    }
+
+    .file-row:hover{
+        background:#f5f5f5;
+    }
 
     
 </style>

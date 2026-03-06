@@ -28,7 +28,7 @@
                         </div>
                     @endif
 
-                     @if ($errors->any())
+                     {{-- @if ($errors->any())
                         <div class="alert alert-light-border-danger d-flex align-items-center justify-content-between">
                             <ul>
                                 @foreach ($errors->all() as $error)
@@ -37,7 +37,7 @@
                             </ul>
                             <i class="ti ti-x" data-bs-dismiss="alert"></i>
                         </div>
-                    @endif
+                    @endif --}}
 
                     
 
@@ -49,13 +49,14 @@
 
                             <div class="col-md-12 mb-3">
                                 <label for="type_document" class="form-label">Type de document </label>
-                                <select class="select-basic-multiple-four w-100 select_primary " id="type_document" name="type_document" style="width: 100%;" data-placeholder="">
-                                    <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
+                                <select class="select-basic-multiple-four w-100 select_primary "
+                                id="type_document" name="type_document" style="width: 100%;" data-placeholder="">
+                                    <option disabled selected>---Sélectionner le type de document---</option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($typedocuments as $typedocument)
-                                        <option value="{{ $typedocument->id }}" class="" data-form='@json($typedocument->formFields)' >{{ $typedocument->r_libelle }}</option>
+                                        <option value="{{ $typedocument->id }}" class="" data-form='@json($typedocument->formFields)' {{ old('type_document') == $typedocument->id ? 'selected' : '' }} >{{ $typedocument->r_libelle }}</option>
                                     @endforeach
                                 </select>
-                                @error('emplacement')
+                                @error('type_document')
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
@@ -68,11 +69,18 @@
 
                             <div class="col-md-12 mb-3">
                                 <label class="form-label" for="code">Numéro/Référence du document <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="code" name="code" placeholder="" required>
+                                <input type="text" class="form-control" id="code" name="code" placeholder="" autocomplete="off" value="{{ old('code') }}" >
+                                @error('code')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
+                            
                             <div class="col-md-12 mb-3">
                                 <label class="form-label" for="libelle">Libellé du document <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="libelle" name="libelle" placeholder="" required>
+                                <input type="text" class="form-control" id="libelle" name="libelle" value="{{ old('libelle') }}" placeholder="" autocomplete="off">
+                                @error('libelle')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
 
                             <div class="col-md-12 mb-2">
@@ -91,11 +99,23 @@
                                     <tbody></tbody>
                                 </table>
                             </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Type d'archivage</label>
+                                <select class="select-basic-multiple-four w-100 select_primary " name="type_archivage" >
+                                    <option disabled selected>disabled {{ old('type_archivage') ? '' : 'selected' }} ---Sélectionner le type d'archivage---</option>
+                                    <option value="courante">Archivage courante</option>
+                                    <option value="definitive">Archivage définitive</option>
+                                </select>
+                                @error('type_archivage')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
                           
-                            <div class="col-md-12 mb-2">
+                            <div class="col-md-12 mb-3">
                                 <label for="emplacement" class="form-label">Rayon </label>
                                 <select class="select-basic-multiple-four w-100 select_primary " id="emplacement" name="emplacement" style="width: 100%;" data-placeholder="">
-                                    <option></option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
+                                    <option disabled selected>---Sélectionner l'emplacement---</option><!-- Required for data-placeholder attribute to work with Select2 plugin -->
                                     @foreach ($emplacements as $emplacement)
                                         <option value="{{ $emplacement }}" class="" data-id="{{ $emplacement }}">{{ $emplacement->r_nom }}</option>
                                     @endforeach
@@ -105,13 +125,17 @@
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
-                            <div class="col-md-12 mb-2">
+                            <div class="col-md-12 mb-3">
                                 <label class="form-label" for="conteneur">Boîte d'archive <span class="text-danger">*</span></label>
                                 <select class="select-basic-multiple-four w-100 select_primary" id="conteneur" name="conteneur" style="width: 100%;" data-placeholder="">
+                                    
                                 </select>
+                                @error('conteneur')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
                             
-                            <div class="col-md-12 mb-2">
+                            <div class="col-md-12 mb-3">
                                 <label class="form-label">Visibilité</label>
                                 <select class="select-basic-multiple-four w-100 select_primary " name="visibility">
                                     <option value="service">Visible au service</option>
@@ -119,7 +143,8 @@
                                     <option value="public">Public (tout le monde)</option>
                                 </select>
                             </div>
-                            <div class="col-md-12 mb-2">
+
+                            <div class="col-md-12 mb-3">
                                 <label for="description" class="form-label">Description</label>
                                 <textarea class="form-control" id="description" name="description"
                                     autocomplete="off" value=""></textarea>
