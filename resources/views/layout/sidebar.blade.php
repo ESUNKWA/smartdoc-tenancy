@@ -28,7 +28,7 @@
             </li>
             <li class="no-sub">
                 <a class="" href="{{route('show.partage.document')}}">
-                    <i class="ph-duotone  ph-users"></i> Partages
+                    <i class="fa-solid fa-share fa-fw"></i>Partages
                 </a>
             </li>
 

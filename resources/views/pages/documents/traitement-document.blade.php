@@ -65,12 +65,7 @@
 
                                 <div class="mt-2">
                                     <span class="text-muted">Date :</span>
-                                    {{ $document->created_at }}
-                                </div>
-
-                                <div>
-                                    <span class="text-muted">Fonction :</span>
-                                    Product Designer
+                                    {{ $document->created_at->format('d/m/Y à H:i') }}
                                 </div>
 
                                 <hr>
@@ -229,13 +224,11 @@
 
                                     @foreach ($document->files as $file)
                                         <li>
-                                                <a href="{{ asset('storage/' . $file->r_chemin) }}"
-                                                target="_blank"
-                                                class="">
-
+                                            <a href="javascript:void(0);"
+                                            class="file-link"
+                                            data-file="{{ asset('storage/' . $file->r_chemin) }}">
                                                 <i class="fa-solid fa-file"></i>
                                                 {{ $file->r_nom_fichier }} &nbsp;&nbsp;<i class="fa-solid fa-eye text-secondary"></i>
-
                                             </a>
                                         </li>
                                     @endforeach
@@ -245,8 +238,8 @@
 
                             <div class="card-body">
 
-                                <iframe
-                                    src=""
+                                <iframe id="documentViewer"
+                                    style="border: 1px solid #ddd;"
                                     width="100%"
                                     height="650px">
                                 </iframe>
@@ -355,5 +348,11 @@ $(document).ready(function(){
 
 });
 
+
+/* Afficher les documents dans l'iframe */
+$('.file-link').click(function() {
+        var fileUrl = $(this).data('file');
+        $('#documentViewer').attr('src', fileUrl);
+    });
 </script>
 @endsection
