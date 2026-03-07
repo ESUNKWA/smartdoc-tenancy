@@ -69,7 +69,7 @@ class usersController extends Controller
             // Définir les règles de validation
             $rules = [
                 'username' => 'required|string|max:255',
-                //'email' => 'required|email|unique:users,email',
+                'email' => 'required|email|unique:users,email',
                 //'password' => 'required|min:4|confirmed',
             ];
 
@@ -77,7 +77,7 @@ class usersController extends Controller
             $messages = [
                 'username.required' => 'Le champ nom est obligatoire.',
                 'email.required' => 'L\'adresse email est obligatoire.',
-                //'email.unique' => 'Cet email existe déjà.',
+                'email.unique' => 'Cet email existe déjà.',
                 //'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
             ];
 
@@ -91,14 +91,14 @@ class usersController extends Controller
                     ->withInput(); // Garde les anciennes valeurs
             }
 
-            /* $user = User::create([
+            $user = User::create([
                 'name' => $request->username,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'firstname' => $request->firstname,
                 'status' => 'enable',
                 'service_id' => $request->service_id
-            ]); */
+            ]);
 
             $message = <<<EOT
             Bonjour {$request->username} {$request->firstname},
