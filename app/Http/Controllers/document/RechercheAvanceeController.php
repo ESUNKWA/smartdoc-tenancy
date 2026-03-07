@@ -79,7 +79,6 @@ class RechercheAvanceeController extends Controller
     {
         $services = $serviceService->getAllServices();
         $typedocs = $typedocs->getAll();
-        $droits   = ( new DroitAccesController )->list();
         $emplacements = (new EmplacementPhysiqueController)->list();
         $users = (new usersController)->list(Auth::user()->id);
         $documents = null; // 👈 Par défaut aucun document
@@ -164,7 +163,6 @@ class RechercheAvanceeController extends Controller
         return view('pages.documents.recherche-document', compact(
             'services',
             'typedocs',
-            'droits',
             'emplacements',
             'documents',
             'users'
