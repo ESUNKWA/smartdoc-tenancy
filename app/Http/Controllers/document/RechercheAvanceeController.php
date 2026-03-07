@@ -170,68 +170,6 @@ class RechercheAvanceeController extends Controller
     }
 
 
-    public function index2(ServiceService $serviceService, TypeDocumentService $typedocs)
-    {
-        try {
-
-            $services = $serviceService->getAllServices();
-            $typedocs = $typedocs->getAll();
-            
-
-            $droits   = ( new DroitAccesController )->list();
-            $emplacements = (new EmplacementPhysiqueController)->list();
-            return view('pages.documents.recherche-document', compact('droits', 'emplacements', 'services', 'typedocs'));
-        } catch (\Throwable $e) {
-            Log::debug($e->getMessage());
-            dd($e->getMessage());
-        }
-    }
-
-
-    public function search_documents(Request $request, ServiceService $serviceService){
-        try {
-
-            $searchTerm = $request->libelle;
-
-            $documents = Document::with(['emplacement', 'conteneur', 'documentType'])
-                ->whereRaw("search_vector @@ plainto_tsquery('french', ?)", [$searchTerm])
-                ->orWhereHas('fieldValues', function ($query) use ($searchTerm) {
-                     $query->where('value', 'ILIKE', "%$searchTerm%");
-                })
-                ->orWhereHas('documentType', function ($query) use ($searchTerm) {
-                    $query->where('r_libelle', 'ILIKE', "%$searchTerm%");
-                })
-                ->get();
-
-
-           /* $documents = DB::select("
-                SELECT DISTINCT d.*
-                FROM t_documents d
-                JOIN t_type_documents dt ON d.document_type_id = dt.id
-                JOIN document_field_values dfv ON dfv.document_id = d.id
-                WHERE 
-                    d.search_vector @@ plainto_tsquery('french', ?) OR
-                    dt.r_libelle ILIKE ? OR
-                    dfv.value ILIKE ?
-            ", [
-                $searchTerm, 
-                "%$searchTerm%", 
-                "%$searchTerm%"
-            ]); */
-
-
-
-
-            return view('pages.documents.recherche-document', [
-                'documents' => $documents,
-                'libelle' => $searchTerm
-            ]);
-
-        } catch (\Throwable $e) {
-            return $e->getMessage();
-        }
-    }
-
     public function show_document($id_document, $searchTerm)
     {
         try {

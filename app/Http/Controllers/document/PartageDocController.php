@@ -48,75 +48,7 @@ class PartageDocController extends Controller
         }
     }
 
-   
 
-    public function store2(Request $request)
-    {
-        try {
-            // 1️⃣ Validation des champs
-            $rules = [
-                'document_id' => 'required',
-                'user' => 'required|array|min:1',
-                'commentaire' => 'required|string|max:500',
-            ];
-
-            $messages = [
-                'document_id.required' => 'Le document est obligatoire.',
-                'user.required' => 'Veuillez sélectionner au moins un destinataire.',
-                'commentaire.required' => 'Veuillez saisir l\'action à faire par le destinataire.',
-            ];
-
-            $validator = Validator::make($request->all(), $rules, $messages);
-
-            if ($validator->fails()) {
-                return redirect()->back()
-                    ->withErrors($validator)
-                    ->withInput();
-            }
-
-            $emetteur = Auth::user()->name.' '.Auth::user()->firstname;
-            $partagesCrees = 0; // compteur des partages créés
-            $partagesExistants = []; // destinataires déjà partagés
-
-            // 2️⃣ Parcourir tous les destinataires
-            foreach ($request->user as $userId) {
-                $destinataire = User::find($userId);
-                if (!$destinataire) continue;
-
-                // 3️⃣ Vérifier si le document a déjà été partagé avec cette personne
-                $exists = Partage::where('r_document', $request->document_id)
-                    ->where('r_destinataire', $destinataire->id)
-                    ->exists();
-
-                if ($exists) {
-                    $partagesExistants[] = $destinataire->name . ' ' . $destinataire->firstname;
-                    continue; // passer au destinataire suivant
-                }
-
-                // 4️⃣ Créer le partage en base
-                Partage::create([
-                    'r_envoyer_par' => Auth::id(),
-                    'r_destinataire' => $destinataire->id,
-                    'r_document' => $request->document_id,
-                    'r_commentaire' => $request->commentaire
-                ]);
-
-                $partagesCrees++;
-            }
-
-            // 5️⃣ Préparer le message de retour
-            $message = "{$partagesCrees} partage(s) créé(s) avec succès.";
-            if (count($partagesExistants) > 0) {
-                $message .= " Document déjà partagé avec : " . implode(', ', $partagesExistants);
-            }
-
-            return back()->with("success", $message);
-
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
-            return back()->withErrors(['error' => 'Une erreur est survenue lors du partage du document.']);
-        }
-    }
 
     public function store(Request $request)
     {
