@@ -43,13 +43,16 @@ Route::middleware(['auth','role:SuperAdmin|admin|consultation|responsable'])->gr
 
     //Route: types de documents
     Route::resource('type-document', TypeDocumentController::class);
-
     
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:SuperAdmin|admin|responsable'])->group(function () {
     //Route: services
     Route::resource('services', ServiceController::class);
+});
+
+Route::middleware(['auth'])->group(function () {
+    
     
 
     //Dashboard

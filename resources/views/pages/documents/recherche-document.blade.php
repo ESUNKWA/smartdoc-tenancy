@@ -108,9 +108,9 @@
                                    
                                 <div class="row">
 
-                                    <div class="col-md-5" >
+                                    <div class="col-lg-5" >
 
-                                        <div class="event-container slide" style="overflow-y:auto; height:770px;">
+                                        <div class="event-container slide" style="overflow-y:auto; height:100%;">
                                             @foreach($documents as $doc)
 
 
@@ -281,7 +281,7 @@
 
                                     </div>
 
-                                    <div class="col-md-7" >
+                                    <div class="col-lg-7" >
                                         <div id="tab-1" class="tabs-content active">
                                             <div class="card">
                                                 

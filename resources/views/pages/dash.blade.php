@@ -26,11 +26,6 @@
         </div>
         <!-- Breadcrumb end -->
 
-        
-
-        
-
-
         <div class="card">
             <div class="card-header">
                 <h5>Actions rapides</h5>
@@ -51,15 +46,7 @@
                 
             </div>
         </div>
-
-
-
-
-
-
-
-
-
+        
 
         <div class="row widget-container">
             <!-- Ecommerce card start -->

@@ -129,7 +129,7 @@ class RechercheAvanceeController extends Controller
                     $allIds[] = $dossier->id;
                     $allIds = array_merge($allIds, $dossier->getAllChildrenIds());
                 }
-
+              
                 $query->whereIn('r_dossier', $allIds);
             }
 

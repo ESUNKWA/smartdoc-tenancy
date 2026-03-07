@@ -68,16 +68,19 @@
 
             <div class="row">
 
-                <div class="mb-3 d-flex justify-content-end">
+                
+
+               
+
+               @isset($parent)
+               
+               <div class="mb-0 d-flex justify-content-end">
                     <a href="{{ isset($parent) ? route('folders.create', $parent) : route('folders.create') }}" 
                     class="btn btn-success">
                     <i class="ph ph-folder-plus"></i> Nouveau dossier
                     </a>
                 </div>
 
-               
-
-               @isset($parent)
                     <ul class="app-line-breadcrumbs mb-3">
 
                         <li>

@@ -50,7 +50,7 @@ class PartageDocController extends Controller
 
    
 
-    public function store(Request $request)
+    public function store2(Request $request)
     {
         try {
             // 1️⃣ Validation des champs
@@ -118,7 +118,7 @@ class PartageDocController extends Controller
         }
     }
 
-    public function store2(Request $request)
+    public function store(Request $request)
     {
         try {
             // 1️⃣ Validation des champs
@@ -175,9 +175,9 @@ class PartageDocController extends Controller
                 EOT;
 
                 // 5️⃣ Envoyer la notification (exemple via HTTP API)
-                Http::post('https://sendmail.ekwatech.com/api/send-mail', [ // Remplace 'url' par ton endpoint réel
+                Http::post(env('EKWATECH_EMAIL_API'), [ // Remplace 'url' par ton endpoint réel
                     'recipients' => [$destinataire->email],
-                    'subject' => '🔔 Nouveau document à traiter dans votre GED',
+                    'subject' => '🔔 Nouveau document à traiter dans votre espace GED',
                     'body' => $message,
                 ]);
             }
