@@ -18,7 +18,7 @@
             <div class="col-12">
                 <div class="card ">
                     <div class="card-header">
-                        Traitement du document [ <b>{{ $document->r_libelle }}</b> ]
+                        Traitement du document [ <b>{{ $document->r_libelle }} - Ref: {{ $document->r_num_doc }}</b> ]
                     </div>
                     <div class="card-body p-0">
 
@@ -253,7 +253,7 @@
 
                                             <div>
                                                 <strong>
-                                                    {{ $doc->destinateur_partage->name }}
+                                                    <i class="fa-solid fa-user fa-fw"></i> {{ $doc->destinateur_partage->name }}
                                                     {{ $doc->destinateur_partage->firstname }} &nbsp;
                                                     @if ($doc->r_status == 'valider')
                                                         <i class="fa-solid fa-check-circle fa-fw text-success" title="Validé"></i>
@@ -276,6 +276,7 @@
                                             </div>
 
                                         </td>
+                                        
                                     @empty
                                         <td class="text-center">
                                             <span class="badge bg-secondary">Aucun partage</span>

@@ -8,7 +8,8 @@ class Partage extends Model
 {
     protected $table = 't_partages';
     protected $fillable = [
-        'r_envoyer_par', 'r_destinataire', 'r_document', 'r_commentaire', 'r_commentaire_destinataire', 'r_status', 'r_signature'
+        'r_envoyer_par', 'r_destinataire', 'r_document', 'r_commentaire', 
+        'r_commentaire_destinataire', 'r_status', 'r_signature', 'r_date_signature'
     ];
 
     // Déclare une relation "belongsTo" avec le parent
