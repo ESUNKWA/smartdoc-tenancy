@@ -65,6 +65,7 @@ class usersController extends Controller
             $serviceName = $serviceService->findOneService($request->service_id)->r_nom;
             $app_url = env('APP_URL');
             $password = Str::random(6);
+            $date = date('d/m/Y H:i');
             // Définir les règles de validation
             $rules = [
                 'username' => 'required|string|max:255',
@@ -102,7 +103,7 @@ class usersController extends Controller
             $message = <<<EOT
             Bonjour {$request->username} {$request->firstname},
 
-            Bienvenue sur votre espace GED 🎉
+            Bienvenue sur votre espace GED
 
             Votre compte vient d'être créé avec succès.
 
@@ -111,7 +112,7 @@ class usersController extends Controller
             - Email(Identifiant) : {$request->email}
             - Mot de passe : {$password}
             - Service : {$serviceName}
-            - Date de création : {date('d/m/Y H:i')}
+            - Date de création : {$date}
 
             🔐 Vous pouvez maintenant accéder à votre espace pour :
             - Consulter vos documents
