@@ -39,23 +39,21 @@
                             </div>
                         </form>
 
-                        <div class="clearfix">&nbsp;</div>
-                        <h5> Liste des documents partagés</h5>
                     </div>
                     <div class="card-body p-0">
                         <div class="app-datatable-default overflow-auto ">
                             <table id="example" class="display app-data-table default-data-table">
-                                <caption style="caption-side: top;
+                                <caption class="text-primary" style="caption-side: top;
                                     text-align: left;
                                     padding-bottom: 10px;
-                                    font-weight: bold;" >@isset($title) {{ $title }} @endisset</caption>
+                                    font-weight: bold; " >@isset($title) {{ $title }} @endisset</caption>
                                 <thead>
                                 <tr>
+                                    <th class="">Document(s)</th>
+                                    <th class="d-none d-sm-table-cell" style="" >Fichiers(s)</th>
                                     <th class="" style=""><i class="fa fa-user"></i>&nbsp;Emetteur</th>
                                     <th class="" style=""><i class="fa fa-users"></i>&nbsp;Destinataires</th>
-                                    <th class="">Document</th>
                                     <th class="d-none d-sm-table-cell">Traitement à faire</th>
-                                    <th class="d-none d-sm-table-cell" style="" >Files</th>
                                     <th style="width: 10%;">Action</th>
                                 </tr>
                                 </thead>
@@ -64,6 +62,21 @@
                                         @foreach ($documents as $document)
                                           
                                             <tr>
+                                                <td class="fw-semibold">
+                                                    {{ $document->r_libelle }}
+                                                    <small class="text-muted d-block text-danger">(Ref: {{ $document->r_num_doc }})</small>
+                                                </td>
+
+                                                <td class="text-left">
+                                                    @if ($document->files)
+                                                        @foreach ($document->files as $file)
+                                                           <i class="fa-solid fa-file fa-fw"></i> <a href="{{ asset('storage/' . $file->r_chemin) }}" target="_blank">{{ $file->r_nom_fichier }}</a><br>
+                                                        @endforeach
+                                                    @else
+                                                        <span class="text-muted">Aucun fichier</span>
+                                                    @endif
+                                                </td>
+
                                                 <td class="text-left">
                                                     @if ($document->partage)
                                                         @foreach ($document->partage as $partage)
@@ -76,7 +89,7 @@
                                                 <td class="text-left">
                                                     @if ($document->partage)
                                                         @foreach ($document->partage as $partage)
-                                                            <span>{{ $partage->destinateur_partage->name }} {{ $partage->destinateur_partage->firstname }}</span>
+                                                            - <span>{{ $partage->destinateur_partage->name }} {{ $partage->destinateur_partage->firstname }}</span>
                                                             @if ($partage->r_status == 'valider')
                                                                 <i class="fa-solid fa-check-circle fa-fw text-success" title="Validé"></i>
                                                             @elseif ($partage->r_status == 'en attente')
@@ -90,18 +103,18 @@
                                                         <span class="text-muted">Aucun destinataire</span>
                                                     @endif
                                                 </td>
-                                                <td class="fw-semibold">{{ $document->r_libelle }}</td>
-                                                <td class="fw-semibold">{{ $document->r_commentaire }}</td>
                                                 
-                                                <td class="text-left">
-                                                    @if ($document->files)
-                                                        @foreach ($document->files as $file)
-                                                           <i class="fa-solid fa-file fa-fw"></i> <a href="{{ asset('storage/' . $file->r_chemin) }}" target="_blank">{{ $file->r_nom_fichier }}</a><br>
+                                                <td class="fw-semibold">
+                                                    @if ($document->partage)
+                                                        @foreach ($document->partage as $partage)
+                                                            <span>{{ $partage->r_commentaire }}</span><br>
                                                         @endforeach
                                                     @else
-                                                        <span class="text-muted">Aucun fichier</span>
+                                                        <span class="text-muted">Aucun commentaire</span>
                                                     @endif
                                                 </td>
+                                                
+                                                
                                                 <td class="text-center">
                                                     <div class="btn-group">
                                                         <a type="button" class="btn btn-sm btn-primary" href="{{ route('traitement.document', ['id_document' => $document->id]) }}"
@@ -137,4 +150,5 @@
 
     <!-- js-->
     <script src="{{asset('assets/js/data_table.js')}}"></script>
+    
 @endsection

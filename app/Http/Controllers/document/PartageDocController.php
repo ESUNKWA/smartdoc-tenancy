@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\document;
 
 use App\Http\Controllers\Controller;
-use App\Models\Conteneur;
 use App\Models\Document;
 use App\Models\Partage;
 use App\Models\User;

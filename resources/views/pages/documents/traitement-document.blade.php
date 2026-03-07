@@ -45,143 +45,259 @@
 
                 <!-- Filemanager start -->
                 <div class="row">
-                    <div class="col-lg-4 overflow-auto">
-                        <div class="card">
+
+                    <!-- COLONNE GAUCHE : INFORMATIONS + VALIDATION -->
+                    <div class="col-lg-5">
+
+                        <!-- INFORMATION EMETTEUR -->
+                        <div class="card mb-3">
                             <div class="card-header">
-                                <h5>Dossiers</h5>
+                                <strong>Informations de transmission</strong>
                             </div>
+
                             <div class="card-body">
 
-                                <div class="block-content block-content-full block-content-sm bg-body-light">
-                                    <span class="fs-sm fw-medium text-muted" >Transmit par:</span>
-                                    <div class="fw-semibold mb-1"><span></span></div>
-                                    <div class="fs-sm fw-medium">le <b>{{ $document->created_at }}</b></div>
-                                    <div class="fs-sm fw-medium text-muted">Fonction: <b>Product Designer</b></div>
-                                    <div class="col-lg-12">
-                                        <span class="float-left" >Traitement à faire:</span>
-                                        <textarea class="form-control" disabled>{{ $document->r_commentaire }}</textarea>
-                                    </div>
+                                <p class="text-muted mb-1">Transmis par</p>
+                                <strong>
+                                    {{ $document->partage[0]->emetteur_partage->name }}
+                                    {{ $document->partage[0]->emetteur_partage->firstname }}
+                                </strong>
 
-                                    <div class="mt-4" id="accordion" role="tablist" aria-multiselectable="true">
-                                        <div class="block block-bordered block-rounded mb-2">
-                                          <div class="block-header" role="tab" id="accordion_h1">
-                                            <a class="fw-semibold" data-bs-toggle="collapse" data-bs-parent="#accordion" href="#accordion_q1" aria-expanded="true" aria-controls="accordion_q1">Emplacement physique</a>
-                                          </div>
-                                          <div id="accordion_q1" class="collapse show" role="tabpanel" aria-labelledby="accordion_h1" data-bs-parent="#accordion">
-                                            <div class="block-content">
-                                                <span class="fs-sm fw-medium text-muted" ><i class="fa fa-home"></i> &nbsp;Localisation:</span>
-                                                <div class="fw-semibold mb-1"> </div>
-
-                                                <div class="clearfix">&nbsp;</div>
-
-                                                <span class="fs-sm fw-medium text-muted" ><i class="fa fa-align-justify"></i> &nbsp;Rayon:</span>
-                                                <div class="fw-semibold mb-1"> </div>
-
-                                                <div class="clearfix">&nbsp;</div>
-
-                                                <span class="fs-sm fw-medium text-muted" ><i class="fa fa-folder-open"></i> &nbsp;Boîte d'archive:</span>
-                                                <div class="fw-semibold mb-1"> </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                    </div>
+                                <div class="mt-2">
+                                    <span class="text-muted">Date :</span>
+                                    {{ $document->created_at }}
                                 </div>
 
-                                <form class="mt-4" action="{{ route('validation.document.partager') }}" method="POST">
+                                <div>
+                                    <span class="text-muted">Fonction :</span>
+                                    Product Designer
+                                </div>
+
+                                <hr>
+
+                                <label class="text-muted">Traitement à faire</label>
+                                <textarea class="form-control" disabled>
+                                {{ $document->partage[0]->r_commentaire }}
+                                </textarea>
+
+                            </div>
+                        </div>
+
+
+                        <!-- LOCALISATION -->
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <strong>Localisation du document</strong>
+                            </div>
+
+                            <div class="card-body">
+
+                                <p>
+                                    <i class="fa fa-home"></i>
+                                    <span class="text-muted">Localisation :</span>
+                                </p>
+
+                                <p>
+                                    <i class="fa fa-align-justify"></i>
+                                    <span class="text-muted">Rayon :</span>
+                                </p>
+
+                                <p>
+                                    <i class="fa fa-folder-open"></i>
+                                    <span class="text-muted">Boîte d'archive :</span>
+                                </p>
+
+                            </div>
+                        </div>
+
+
+                        <!-- FORMULAIRE VALIDATION -->
+                        <div class="card mb-3">
+
+                            <div class="card-header">
+                                <strong>Validation du document</strong>
+                            </div>
+
+                            <div class="card-body">
+
+                                <form action="{{ route('validation.document.partager') }}" method="POST">
                                     @csrf
-                                    <div class="col-lg-12" hidden>
-                                        @foreach ($document->partage as $partage)
-                                                
-                                            @if ($partage->r_destinataire == Auth::user()->id)
-                                                <input type="number" name="id" value="{{ $partage->id }}">
-                                            @endif
-                                               
-                                        @endforeach
-                                        
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <div class="mb-4">
-                                            <label class="form-label" for="statut">Statut <span class="text-danger">*</span></label>
-                                            <select class="select2 form-select" id="statut" name="statut" style="width: 100%;" data-placeholder="">
-                                            <option>--Selectionner le statut--</option>
-                                                <option value="valider" {{ $document->r_status == 'valider' ? 'selected' : ''}}>Valider</option>
-                                                <option value="rejeter" {{ $document->r_status == 'rejeter' ? 'selected' : ''}}>Rejeter</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <label class="form-label" for="commentaire">Commentaire <span class="text-danger">*</span></label>
-                                        <textarea class="form-control" name="commentaire" rows="3">@isset($document->r_commentaire_destinataire)
-                                            {{ trim($document->r_commentaire_destinataire) }}
-                                        @endisset</textarea>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary mt-2" @if ()
-                                        
-                                    @endif >Enregistrer</button>
+
+                                    @foreach ($document->partage as $docPartager)
+
+                                        @if ($docPartager->r_destinataire == Auth::user()->id)
+
+                                            <input type="hidden" name="id" value="{{ $docPartager->id }}">
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Statut</label>
+
+                                                <select class="form-select" name="statut">
+
+                                                    <option>-- Selectionner --</option>
+
+                                                    <option value="valider"
+                                                        {{ $docPartager->r_status == 'valider' ? 'selected' : '' }}>
+                                                        Valider
+                                                    </option>
+
+                                                    <option value="rejeter"
+                                                        {{ $docPartager->r_status == 'rejeter' ? 'selected' : '' }}>
+                                                        Rejeter
+                                                    </option>
+
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-3">
+
+                                                <label class="form-label">Commentaire</label>
+
+                                                <textarea class="form-control"
+                                                        name="commentaire"
+                                                        rows="3">
+
+                                            {{ $docPartager->r_commentaire_destinataire }}
+
+                                                </textarea>
+
+                                            </div>
+
+
+                                            <!-- SIGNATURE -->
+                                            <div class="mb-3">
+
+                                                <label class="form-label">Signature</label>
+
+                                                <canvas id="signature-pad"
+                                                        style="border:1px solid #ccc;width:100%;height:200px;">
+                                                </canvas>
+
+                                                <input type="hidden"
+                                                    name="signature"
+                                                    id="signature">
+
+                                                <div class="mt-2">
+
+                                                    <button type="button"
+                                                            id="clear-signature"
+                                                            class="btn btn-sm btn-danger">
+                                                        Effacer
+                                                    </button>
+
+                                                    <button type="button"
+                                                            id="save-signature"
+                                                            class="btn btn-sm btn-success">
+                                                        Signer
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <button type="submit"
+                                                    class="btn btn-primary w-100"
+                                                    @if ($docPartager->r_status == 'valider' || $docPartager->r_status == 'rejeter') hidden @endif>
+
+                                                Enregistrer la validation
+
+                                            </button>
+
+                                        @endif
+
+                                    @endforeach
 
                                 </form>
+
                             </div>
                         </div>
+
                     </div>
-                    <div class="col-lg-3 overflow-auto">
-                        <div class="content-wrapper">
-                            <!-- tab-1  -->
-                            <div id="tab-1" class="tabs-content active">
-                                <div class="card">
-                                    <div class="card-body" id="rename_keybody">
-                                        @if ($document->partage)
-                                            @foreach ($document->partage as $partage)
-                                                <span>{{ $partage->destinateur_partage->name }} {{ $partage->destinateur_partage->firstname }}</span>
-                                                @if ($partage->r_status == 'valider')
-                                                    <i class="fa-solid fa-check-circle fa-fw text-success" title="Validé"></i>
-                                                @elseif ($partage->r_status == 'en attente')
-                                                    <i class="fa-solid fa-clock fa-fw text-warning" title="En attente de traitement"></i>
-                                                @else
-                                                    <i class="fa-solid fa-times-circle fa-fw text-danger" title="Rejeté"></i>
-                                                @endif
-                                                <br>
-                                            @endforeach
-                                        @else
-                                            <span class="text-muted">Aucun destinataire</span>
-                                        @endif
-                                        <hr>
-                                        @if ($document->files)
-                                            @foreach ($document->files as $file)
-                                                <i class="fa-solid fa-file fa-fw"></i> <a href="{{ asset('storage/' . $file->r_chemin) }}" target="_blank">{{ $file->r_nom_fichier }}</a><br>
-                                            @endforeach
-                                        @else
-                                            <span class="text-muted">Aucun fichier</span>
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
+
+
+                    <!-- COLONNE DROITE : DOCUMENT -->
+                    <div class="col-lg-7">
                         
-                    </div>
-                    <div class="col-lg-5 overflow-auto">
-                        <div class="content-wrapper">
-                            <!-- tab-1  -->
-                            <div id="tab-1" class="tabs-content active">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <div class="block-content block-content-full block-content-sm bg-body-light">
-                                            <span><small><b>{{ $document->created_at }}</b></small></span>
-                                            <span class="float-end" > <small> <span class="badge bg-info" >{{ $document->r_num_doc }}</span></small></span>
-                                        </div>
-                                    </div>
-                                    <div class="card-body" id="rename_keybody">
-                                        <blockquote class="blockquote mb-0">
-                                            <iframe src=" @isset ($document->document)
-                                            {{ asset('storage/'.$document->r_chemin) }}
-                                            @endisset" width="100%" height="600px">
-                                                Ce navigateur ne supporte pas l'affichage des PDF.
-                                            </iframe>
-                                        </blockquote>
-                                    </div>
-                                </div>
+                        <div class="card">
+
+                            <div class="card-header d-flex justify-content-between">
+                                
+                                <h5 class="card-title mb-0">Fichiers du document</h5>
+                                <ul>
+
+                                    @foreach ($document->files as $file)
+                                        <li>
+                                                <a href="{{ asset('storage/' . $file->r_chemin) }}"
+                                                target="_blank"
+                                                class="">
+
+                                                <i class="fa-solid fa-file"></i>
+                                                {{ $file->r_nom_fichier }} &nbsp;&nbsp;<i class="fa-solid fa-eye text-secondary"></i>
+
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                               
                             </div>
+
+                            <div class="card-body">
+
+                                <iframe
+                                    src=""
+                                    width="100%"
+                                    height="650px">
+                                </iframe>
+
+                                <hr>
+                                
+                                <table>
+                                    <tr>
+                                    @forelse ($document->partage as $doc)
+                                        <td class="text-center align-top">
+
+                                            <div>
+                                                <strong>
+                                                    {{ $doc->destinateur_partage->name }}
+                                                    {{ $doc->destinateur_partage->firstname }} &nbsp;
+                                                    @if ($doc->r_status == 'valider')
+                                                        <i class="fa-solid fa-check-circle fa-fw text-success" title="Validé"></i>
+                                                    @elseif ($doc->r_status == 'en attente')
+                                                        <i class="fa-solid fa-clock fa-fw text-warning" title="En attente de traitement"></i>
+                                                    @else
+                                                        <i class="fa-solid fa-times-circle fa-fw text-danger" title="Rejeté"></i>
+                                                    @endif
+                                                </strong>
+                                            </div>
+
+                                            <div class="mt-2">
+                                                @if(!empty($doc->r_signature))
+                                                    <img src="{{ asset('storage/'.$doc->r_signature) }}"
+                                                        alt="Signature"
+                                                        style="width:120px;border:1px solid #ddd;padding:3px;border-radius:4px;">
+                                                @else
+                                                    <span class="badge bg-warning">Non signé</span>
+                                                @endif
+                                            </div>
+
+                                        </td>
+                                    @empty
+                                        <td class="text-center">
+                                            <span class="badge bg-secondary">Aucun partage</span>
+                                        </td>
+                                    @endforelse
+                                </tr>
+                                </table>
+                                   
+                                    
+                            </div>
+
                         </div>
+
                     </div>
+
                 </div>
                 <!-- Filemanager end -->
             </div>
@@ -208,6 +324,36 @@
     <script src="{{ asset('js/jsscript_selct2.js') }}" ></script>
 
 <!-- Page JS Plugins -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nestable2/1.6.0/jquery.nestable.min.js" ></script>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<script>
 
+$(document).ready(function(){
+
+    var canvas = document.getElementById('signature-pad');
+    var signaturePad = new SignaturePad(canvas);
+
+    // Effacer signature
+    $('#clear-signature').click(function(){
+        signaturePad.clear();
+        alert("Signature effacée");
+    });
+
+    // Enregistrer signature
+    $('#save-signature').click(function(){
+
+        if(signaturePad.isEmpty()){
+            alert("Veuillez signer avant d'enregistrer");
+            return;
+        }
+
+        var dataURL = signaturePad.toDataURL();
+
+        $('#signature').val(dataURL);
+
+        $('#form-signature').submit();
+    });
+
+});
+
+</script>
 @endsection
