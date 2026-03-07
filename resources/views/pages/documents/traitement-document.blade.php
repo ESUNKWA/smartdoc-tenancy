@@ -115,7 +115,9 @@
                                             {{ trim($document->r_commentaire_destinataire) }}
                                         @endisset</textarea>
                                     </div>
-                                    <button type="submit" class="btn btn-primary mt-2" >Enregistrer</button>
+                                    <button type="submit" class="btn btn-primary mt-2" @if ()
+                                        
+                                    @endif >Enregistrer</button>
 
                                 </form>
                             </div>
