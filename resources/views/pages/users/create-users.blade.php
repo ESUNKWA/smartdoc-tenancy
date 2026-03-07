@@ -53,7 +53,7 @@
                             </div>
 
                             <div class="col-md-4">
-                                <label for="firstname" class="form-label">Prenoms</label>
+                                <label for="firstname" class="form-label">Service</label>
                                 <select name="service_id" class="form-control">
                                     <option value="">---Sélectionner un service---</option>
                                     @foreach ($services as $service)
@@ -72,7 +72,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <label for="password" class="form-label">Mot de passe</label>
                                 <input type="password" class="form-control" id="password" name="password" autocomplete="off" required>
                                 <div class="invalid-feedback">
@@ -85,7 +85,7 @@
                                 <div class="invalid-feedback">
                                     Adresse email obligatoire
                                 </div>
-                            </div>
+                            </div> --}}
 
                             <div class="col-12">
                                 <button class="btn btn-primary" type="submit">Enregistrer</button>

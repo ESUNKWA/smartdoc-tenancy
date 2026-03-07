@@ -44,6 +44,16 @@ class TypeDocument extends Model
     protected static function booted()
     {
         static::addGlobalScope('service', function (Builder $builder) {
+
+        if (!auth()->check()) return;
+
+            $user = auth()->user();
+
+            // SuperAdmin voit tout
+            if ($user->hasRole('SuperAdmin') || $user->hasRole('admin')) {
+                return;
+            }
+
             if (Auth::check()) {
                 $builder->where('service_id', Auth::user()->service_id);
             }

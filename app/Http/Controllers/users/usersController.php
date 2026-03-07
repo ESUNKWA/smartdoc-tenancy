@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\users;
 
-use App\Models\User;
-use App\Models\Service;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Models\Service;
+use App\Models\User;
+use App\Services\EmailService;
+use App\Services\ServiceService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class usersController extends Controller
 {
@@ -53,16 +56,20 @@ class usersController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, EmailService $emailService, ServiceService $serviceService)
     {
+        
 
         try {
 
+            $serviceName = $serviceService->findOneService($request->service_id)->r_nom;
+            $app_url = env('APP_URL');
+            $password = Str::random(6);
             // Définir les règles de validation
             $rules = [
                 'username' => 'required|string|max:255',
                 'email' => 'required|email|unique:users,email',
-                'password' => 'required|min:4|confirmed',
+                //'password' => 'required|min:4|confirmed',
             ];
 
             // Personnaliser les messages d'erreurs (optionnel)
@@ -70,7 +77,7 @@ class usersController extends Controller
                 'username.required' => 'Le champ nom est obligatoire.',
                 'email.required' => 'L\'adresse email est obligatoire.',
                 'email.unique' => 'Cet email existe déjà.',
-                'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
+                //'password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
             ];
 
             // Créer une instance de Validator
@@ -88,12 +95,46 @@ class usersController extends Controller
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'firstname' => $request->firstname,
-                'status' => 'enable'
+                'status' => 'enable',
+                'service_id' => $request->service_id
             ]);
 
+            $message = <<<EOT
+            Bonjour {$request->username} {$request->firstname},
+
+            Bienvenue sur votre espace GED 🎉
+
+            Votre compte vient d'être créé avec succès.
+
+            📌 Informations de votre compte :
+            - Nom : {$request->username}
+            - Email(Identifiant) : {$request->email}
+            - Mot de passe : {$password}
+            - Service : {$serviceName}
+            - Date de création : {date('d/m/Y H:i')}
+
+            🔐 Vous pouvez maintenant accéder à votre espace pour :
+            - Consulter vos documents
+            - Déposer des fichiers
+            - Suivre vos validations
+
+            ➡️ Accéder à la plateforme : {$app_url}
+
+            Si vous n'êtes pas à l'origine de cette inscription, merci de contacter l'administrateur.
+
+            Cordialement,  
+            L'équipe GED
+            EOT;
+
+            $emailService->send(
+                $request->email,
+                '🔔 Votre compte GED a été créé avec succès',
+                $message
+            );
             return back()->with("success", "Enregistrement effectué avec succès");
 
         } catch (\Throwable $e) {
+            return $e->getMessage();
             Log::debug($e->getMessage());
         }
     }

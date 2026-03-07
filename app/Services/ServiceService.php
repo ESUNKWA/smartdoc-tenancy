@@ -14,4 +14,13 @@ class ServiceService{
         
     }
 
+    public function findOneService($id){
+        try {
+            $service = Service::findOrFail($id);
+            return $service;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
 }
