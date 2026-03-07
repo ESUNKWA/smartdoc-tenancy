@@ -247,9 +247,9 @@
                                 <hr>
                                 
                                 <table>
-                                    <tr>
+                                    <tr class="align-top" >
                                     @forelse ($document->partage as $doc)
-                                        <td class="text-center align-top">
+                                        <td class="align-top" width="45%">
 
                                             <div>
                                                 <strong>
@@ -265,11 +265,17 @@
                                                 </strong>
                                             </div>
 
+                                            @if (!empty($doc->r_date_signature))
+                                                <small class="text-muted">le : {{ \Carbon\Carbon::parse($doc->r_date_signature)->format('d/m/Y H:i') }}</small>
+                                            @else
+                                                <small class="text-muted">Non signé</small>
+                                            @endif
+
                                             <div class="mt-2">
                                                 @if(!empty($doc->r_signature))
                                                     <img src="{{ asset('storage/'.$doc->r_signature) }}"
                                                         alt="Signature"
-                                                        style="width:120px;border:1px solid #ddd;padding:3px;border-radius:4px;">
+                                                        style="width:150px;border:1px solid #ddd;padding:3px;border-radius:4px;">
                                                 @else
                                                     <span class="badge bg-warning">Non signé</span>
                                                 @endif
