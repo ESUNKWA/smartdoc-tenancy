@@ -33,14 +33,15 @@ class PartageDocController extends Controller
     public function documentPartages(Request $request)
     {
         try {
-            $whereclause = $request->checkdoc == 'partager'? 'r_envoyer_par' : 'r_destinataire';
-            $title = $request->checkdoc == 'partager' ? 'Liste des documents que j\'ai paratgés' : 'Liste des documents reçus';
+            $whereclause = $request->checkdoc == 'partager' ? 'r_envoyer_par' : 'r_destinataire';
+            $title = $request->checkdoc == 'partager' ? 'Documents partagés par moi' : 'Documents partagés avec moi';
             $documents = Document::with([
-                'partage',
                 'partage.emetteur_partage',
                 'partage.destinateur_partage',
                 'files',
-                ])->whereHas('partage')->get();
+            ])
+            ->whereHas('partage', fn($q) => $q->where($whereclause, auth()->id()))
+            ->get();
            
             return view('pages.documents.list-document-partager', ['documents' => $documents, 'title' => $title, 'whereclause' => $whereclause]);
         } catch (\Throwable $e) {
@@ -196,12 +197,17 @@ class PartageDocController extends Controller
     public function show(int $id_document)
     {
         try {
-            $document = Partage::with(['document', 'emetteur_partage', 'destinateur_partage'])->where('id', $id_document)->first();
-            $conteneur = Conteneur::with(['document', 'emplacement_physqiue'])->where('id', $document->document->r_conteneur)->first();
-
+            $document = Document::with([
+                'partage.emetteur_partage',
+                'partage.destinateur_partage',
+                'files',
+                'conteneur',
+                'emplacement',
+            ])->where('id', $id_document)->first();
+            // $conteneur = Conteneur::with(['document', 'emplacement_physqiue'])->where('id', $document->document->r_conteneur)->first();
+            
             return view('pages.documents.traitement-document', [
-                'document' => $document,
-                'conteneur' => $conteneur
+                'document' => $document
             ]);
         } catch (\Throwable $th) {
             throw $th;

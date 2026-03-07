@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\document;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use App\Models\Partage;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class ValidationDocController extends Controller
 {
@@ -35,6 +36,7 @@ class ValidationDocController extends Controller
             }
 
             $partage = Partage::find(intval($request->id));
+            
             $partage->update([
                 'r_status' => $request->statut,
                 'r_commentaire_destinataire' => $request->commentaire

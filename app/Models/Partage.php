@@ -26,4 +26,6 @@ class Partage extends Model
     {
         return $this->belongsTo(User::class, 'r_destinataire', 'id');
     }
+
+    
 }

@@ -52,34 +52,56 @@
                                 <thead>
                                 <tr>
                                     <th class="" style=""><i class="fa fa-user"></i>&nbsp;Emetteur</th>
-                                    <th class="" style=""><i class="fa fa-users"></i>&nbsp;Collaborations</th>
+                                    <th class="" style=""><i class="fa fa-users"></i>&nbsp;Destinataires</th>
                                     <th class="">Document</th>
                                     <th class="d-none d-sm-table-cell">Traitement à faire</th>
-                                    <th class="d-none d-sm-table-cell" style="" >Status</th>
+                                    <th class="d-none d-sm-table-cell" style="" >Files</th>
                                     <th style="width: 10%;">Action</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                     @isset($documents)
                                         @foreach ($documents as $document)
-                                      
+                                          
                                             <tr>
                                                 <td class="text-left">
-                                                    aa
-                                                </td>
-                                                <td class="text-left"></td>
-                                                <td class="fw-semibold">{{ $document->r_libelle }}</td>
-                                                <td class="fw-semibold">{{ $document->r_commentaire }}</td>
-                                                <td class="fw-semibold">
-                                                    @if ($document->r_status == 'valider')
-                                                        <span class="badge bg-success">Validé</span>
-                                                    @elseif ($document->r_status == 'en attente')
-                                                        <span class="badge bg-warning">En attente de traitement</span>
+                                                    @if ($document->partage)
+                                                        @foreach ($document->partage as $partage)
+                                                            <span>{{ $partage->emetteur_partage->name }} {{ $partage->emetteur_partage->firstname }}</span><br>
+                                                        @endforeach
                                                     @else
-                                                        <span class="badge bg-danger">Rejeté</span>
+                                                        <span class="text-muted">Aucun émetteur</span>
                                                     @endif
                                                 </td>
-
+                                                <td class="text-left">
+                                                    @if ($document->partage)
+                                                        @foreach ($document->partage as $partage)
+                                                            <span>{{ $partage->destinateur_partage->name }} {{ $partage->destinateur_partage->firstname }}</span>
+                                                            @if ($partage->r_status == 'valider')
+                                                                <i class="fa-solid fa-check-circle fa-fw text-success" title="Validé"></i>
+                                                            @elseif ($partage->r_status == 'en attente')
+                                                                <i class="fa-solid fa-clock fa-fw text-warning" title="En attente de traitement"></i>
+                                                            @else
+                                                                <i class="fa-solid fa-times-circle fa-fw text-danger" title="Rejeté"></i>
+                                                            @endif
+                                                            <br>
+                                                        @endforeach
+                                                    @else
+                                                        <span class="text-muted">Aucun destinataire</span>
+                                                    @endif
+                                                </td>
+                                                <td class="fw-semibold">{{ $document->r_libelle }}</td>
+                                                <td class="fw-semibold">{{ $document->r_commentaire }}</td>
+                                                
+                                                <td class="text-left">
+                                                    @if ($document->files)
+                                                        @foreach ($document->files as $file)
+                                                           <i class="fa-solid fa-file fa-fw"></i> <a href="{{ asset('storage/' . $file->r_chemin) }}" target="_blank">{{ $file->r_nom_fichier }}</a><br>
+                                                        @endforeach
+                                                    @else
+                                                        <span class="text-muted">Aucun fichier</span>
+                                                    @endif
+                                                </td>
                                                 <td class="text-center">
                                                     <div class="btn-group">
                                                         <a type="button" class="btn btn-sm btn-primary" href="{{ route('traitement.document', ['id_document' => $document->id]) }}"
