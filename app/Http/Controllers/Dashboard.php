@@ -9,6 +9,7 @@ use App\Models\TypeDocument;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class Dashboard extends Controller
@@ -16,6 +17,7 @@ class Dashboard extends Controller
     public function dash(){
 
         try {
+            
 
             // KPI principaux
             $totalDocuments = Document::count();
@@ -58,7 +60,7 @@ class Dashboard extends Controller
 
             // Par type
             $documentsByType = TypeDocument::withCount('documents')->get();
-            //dd($monthlyStats);
+        //dd($documentsByType);
             // Top utilisateur
             $topUser = User::withCount('documents')
                 ->orderByDesc('documents_count')

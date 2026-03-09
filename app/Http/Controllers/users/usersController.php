@@ -94,7 +94,7 @@ class usersController extends Controller
             $user = User::create([
                 'name' => $request->username,
                 'email' => $request->email,
-                'password' => Hash::make($request->password),
+                'password' => Hash::make($password),
                 'firstname' => $request->firstname,
                 'status' => 'enable',
                 'service_id' => $request->service_id

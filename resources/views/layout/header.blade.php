@@ -32,9 +32,11 @@
                                                 <img src="{{asset('assets/images/avtar/woman.jpg')}}" alt="" class="img-fluid b-r-10">
                                             </span>
                                         </div>
+                                        
                                         <div class="text-center mt-2">
                                             <h6 class="mb-0">{{ Auth::user()->name }} {{ Auth::user()->firstname }}</h6>
                                             <p class="f-s-12 mb-0 text-secondary">{{ auth()->user()->getRoleNames() }}</p>
+                                            <p class="f-s-12 mb-0 text-secondary">{{ auth()->user()->service->r_nom ?? 'Service non défini' }}</p>
                                         </div>
                                     </li>
 
